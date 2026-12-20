@@ -6,6 +6,7 @@ import { pipeline } from "node:stream/promises";
 import type { ReadableStream } from "node:stream/web";
 import { type GitHubAuthMethod, RateLimited, SourceUnreachable } from "@dark-matter/contracts";
 import { x as extractTar } from "tar";
+import { trimTrailingSlashes } from "./base-url";
 import { describeFetchError } from "./fetch-error";
 import type { SecretStore } from "./secrets";
 
@@ -208,7 +209,7 @@ export class GitHubAccess {
     options: GitHubOptions,
     private readonly secrets: SecretStore,
   ) {
-    this.api = (options.api ?? GITHUB_API).replace(/\/+$/, "");
+    this.api = trimTrailingSlashes(options.api ?? GITHUB_API);
     this.#ghToken = options.ghToken ?? runGhAuthToken;
   }
 

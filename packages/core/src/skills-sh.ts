@@ -10,6 +10,7 @@ import {
   SourceUnreachable,
 } from "@dark-matter/contracts";
 import { z } from "zod";
+import { trimTrailingSlashes } from "./base-url";
 import type { Clock } from "./clock";
 import { describeFetchError } from "./fetch-error";
 import { type Importer, installedName } from "./importer";
@@ -73,7 +74,7 @@ export class SkillsSh {
 
   constructor(options: SkillsShServiceOptions) {
     this.#options = options;
-    this.#api = (options.api ?? SKILLS_SH).replace(/\/+$/, "");
+    this.#api = trimTrailingSlashes(options.api ?? SKILLS_SH);
   }
 
   async search(raw: string): Promise<SkillsShSearch> {
