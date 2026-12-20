@@ -49,8 +49,10 @@ function run() {
     const file = `${dir}/package.json`;
     writeFileSync(file, readFileSync(file, "utf8").replace(/"version": "[^"]*"/, `"version": "${version}"`));
   }
-  git("add", ...PACKAGES.map((dir) => `${dir}/package.json`));
-  git("commit", "--no-verify", "-m", `chore(release): v${version}`);
+  const files = PACKAGES.map((dir) => `${dir}/package.json`);
+  git("add", ...files);
+  // `--only` the version files: anything else already staged stays staged, out of the release commit.
+  git("commit", "--no-verify", "--only", "-m", `chore(release): v${version}`, "--", ...files);
   git("tag", "-a", `v${version}`, "-m", `v${version}`);
   console.log(`bump-version: released v${version} (push with: git push --follow-tags)`);
 }
