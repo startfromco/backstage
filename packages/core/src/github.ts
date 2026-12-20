@@ -1,11 +1,8 @@
 import { execFile } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import { delimiter } from "node:path";
-import { Readable } from "node:stream";
-import { pipeline } from "node:stream/promises";
-import type { ReadableStream } from "node:stream/web";
 import { type GitHubAuthMethod, RateLimited, SourceUnreachable } from "@dark-matter/contracts";
-import { x as extractTar } from "tar";
+import { extract as extractTar } from "tar";
 import { trimTrailingSlashes } from "./base-url";
 import { describeFetchError } from "./fetch-error";
 import type { SecretStore } from "./secrets";
@@ -195,8 +192,9 @@ export class GitHubSession {
     const response = await this.#get(`/repos/${fullName}/tarball/${sha}`, `${fullName}@${sha.slice(0, 7)}`);
     if (!response.body) throw new SourceUnreachable(fullName, "GitHub sent an empty archive");
     await mkdir(dir, { recursive: true });
-    // node-tar refuses absolute paths and `..` entries, so nothing lands outside `dir`.
-    await pipeline(Readable.fromWeb(response.body as ReadableStream), extractTar({ cwd: dir, strip: 1 }));
+    // node-tar refuses absolute paths, `..` entries and writes through symlinks, so nothing lands outside `dir`.
+    // It detects the gzip itself.
+    await extractTar({ input: response.body, cwd: dir, strip: 1 });
   }
 }
 

@@ -15,13 +15,7 @@ import { SkillsShGetInput } from "./skills-sh";
  * (a Copy, a Shared MCP Server) before it lets one through.
  */
 export type RequestCategory =
-  | "skill.add"
-  | "skill.remove"
-  | "skill.onOff"
-  | "mcpServer.add"
-  | "mcpServer.remove"
-  | "mcpServer.onOff"
-  | "import";
+  "skill.add" | "skill.remove" | "skill.onOff" | "mcpServer.add" | "mcpServer.remove" | "mcpServer.onOff" | "import";
 
 /**
  * How the core treats a mutation from a client other than the app.
@@ -31,9 +25,7 @@ export type RequestCategory =
  * The app's own calls always pass straight through.
  */
 export type OperationPolicy =
-  | { kind: "read" }
-  | { kind: "appOnly" }
-  | { kind: "requestable"; category: RequestCategory; input: z.ZodType };
+  { kind: "read" } | { kind: "appOnly" } | { kind: "requestable"; category: RequestCategory; input: z.ZodType };
 
 const read = { kind: "read" } as const;
 const appOnly = { kind: "appOnly" } as const;

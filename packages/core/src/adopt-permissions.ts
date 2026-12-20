@@ -15,12 +15,7 @@ import { fromHomeRelative } from "./home-path";
  * Agent manages itself. Named like the Inventory's kinds.
  */
 export type AdoptSubject =
-  | "globalSkill"
-  | "untrackedSkill"
-  | "managedSkill"
-  | "globalMcpServer"
-  | "untrackedMcpServer"
-  | "managedMcpServer";
+  "globalSkill" | "untrackedSkill" | "managedSkill" | "globalMcpServer" | "untrackedMcpServer" | "managedMcpServer";
 
 /** Which of the Owning Agent's two Adopt Permissions decides each subject. */
 const permissionFor: Record<AdoptSubject, AdoptPermissionKind> = {
