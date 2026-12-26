@@ -63,6 +63,13 @@ overrides:
   # Build-time only (electron-builder); patched releases in the same major.
   cross-spawn@7: ^7.1.1
   semver@7: ^7.8.6
+  # Also build-time only, but the fixes are in newer majors than electron-builder
+  # asks for. node-gyp 12 cannot drive tar 8, so it moves up with it; it wants
+  # Node >= 24.15, and only runs if `npmRebuild` is turned on.
+  minimatch@9: ^11.0.8
+  minimatch@10: ^11.0.8
+  node-gyp@12: ^13.2.0
+  tar@7: ^8.1.10
 
 allowBuilds:
   electron: true
