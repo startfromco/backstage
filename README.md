@@ -7,23 +7,23 @@
 **One place to manage every Agent Skill and MCP Server on your computer, and to decide which ones each project's coding agents actually load.**
 
 [![CI](https://github.com/startfromco/dark-matter/actions/workflows/ci.yml/badge.svg)](https://github.com/startfromco/dark-matter/actions/workflows/ci.yml)
-![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange)
-![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey)
+![Status: early release](https://img.shields.io/badge/status-early%20release-orange)
+![Platform: macOS and Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey)
 ![Built with Electron + TypeScript](https://img.shields.io/badge/Electron%20%2B%20TypeScript-3178c6)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/app-dark.png">
-  <img alt="The Dark Matter desktop app: a sidebar with Inbox, Library, Projects, Install Skills and Computer sections next to the All Skills page" src="docs/images/app-light.png" width="860">
+  <img alt="The Dark Matter desktop app: a sidebar with the Inbox, Library, Projects and Install Skills sections, next to the All Skills page with its counts, alerts and Skills grouped by Namespace" src="docs/images/app-light.png" width="860">
 </picture>
 
-<sub>The app today (a real screenshot, not a mock-up): the shell, navigation and empty Library. Scanning, adopting and importing are next.</sub>
+<sub>The All Skills page, with sample data.</sub>
 
 </div>
 
 ---
 
 > [!NOTE]
-> **Dark Matter is pre-alpha.** The foundation is in place and runs end to end (desktop app, headless core, typed RPC, tests, CI), but the features below under [Roadmap](#roadmap) are not built yet. The design is public and settled enough to critique. [Feedback and ideas are very welcome](https://github.com/startfromco/dark-matter/issues).
+> **Dark Matter is an early release.** The desktop app does everything under [Features](#features) except agent control, which has its consent rules in the core but no CLI or MCP server yet. Expect rough edges. [Feedback and ideas are very welcome](https://github.com/startfromco/dark-matter/issues).
 
 ## The problem
 
@@ -48,18 +48,18 @@ Dark Matter keeps **one Library** of Skills and MCP Servers at `~/.dark-matter`,
 - **On / Off per project.** Turn a Skill or server off for a project without losing it.
 - **Files are the source of truth.** Everything Dark Matter owns is small, readable JSON under `~/.dark-matter`. SQLite is only a disposable cache: delete it and nothing is lost. ([ADR-0005](docs/adr/0005-files-are-truth-sqlite-is-cache.md))
 
-## Planned features
+## Features
 
-|                              |                                                                                                                                                                                                                                           |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Scan**                     | A read-only sweep that shows every Skill and MCP Server each supported agent can currently see, on the whole machine.                                                                                                                     |
-| **Adopt**                    | Move what a Scan finds in global folders into the Library, with the original location recorded so it can be undone.                                                                                                                       |
-| **Import**                   | Pull Skills from a GitHub repo or a [skills.sh](https://skills.sh) listing, pinned to an exact commit, with update checks.                                                                                                                |
-| **Per-project control**      | Add, Link, Copy and toggle Skills and MCP Servers per Project and per Agent.                                                                                                                                                              |
-| **Collections & Favourites** | Add a whole starter set to a project in one action.                                                                                                                                                                                       |
-| **Inbox & Scheduled Scan**   | Everything awaiting your decision in one place, with a daily scan that flags new global Skills.                                                                                                                                           |
-| **Activity Log**             | Every change, scan and failure, and which client asked for it.                                                                                                                                                                            |
-| **Agent control**            | Let an agent manage its own project's Skills through a consent-gated MCP server and `dm` CLI. You approve each plan, or grant low-risk changes per project. ([ADR-0006](docs/adr/0006-agent-control-one-surface-consent-as-guardrail.md)) |
+|                              |                                                                                                                                                                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Scan**                     | A read-only sweep that shows every Skill and MCP Server each supported agent can currently see, on the whole machine.                                                                                                                                         |
+| **Adopt**                    | Move what you tick from global folders into the Library, with the original location recorded so it can be undone. Off for each Agent until you allow it in Settings, except `.agents`. ([ADR-0007](docs/adr/0007-adopt-and-agent-config-edits-are-opt-in.md)) |
+| **Import**                   | Pull Skills from a GitHub repo or a [skills.sh](https://skills.sh) listing, pinned to an exact commit, with update checks.                                                                                                                                    |
+| **Per-project control**      | Add, Link, Copy and toggle Skills and MCP Servers per Project and per Agent.                                                                                                                                                                                  |
+| **Collections & Favourites** | Add a whole starter set to a project in one action.                                                                                                                                                                                                           |
+| **Inbox & Scheduled Scan**   | Everything awaiting your decision in one place, with a daily scan that flags new global Skills.                                                                                                                                                               |
+| **Activity Log**             | Every change, scan and failure, and which client asked for it.                                                                                                                                                                                                |
+| **Agent control** (planned)  | Let an agent manage its own project's Skills through a consent-gated MCP server and `dm` CLI. You approve each plan, or grant low-risk changes per project. ([ADR-0006](docs/adr/0006-agent-control-one-surface-consent-as-guardrail.md))                     |
 
 Supported agents in v1: **Claude Code, Cursor, OpenCode, Codex** and the generic **`.agents`** convention.
 
@@ -69,12 +69,12 @@ Supported agents in v1: **Claude Code, Cursor, OpenCode, Codex** and the generic
 - [x] Single-writer core with lockfile, supervised restarts, and an authenticated loopback WebSocket
 - [x] App shell with the full navigation, light and dark themes
 - [x] CI on macOS and Linux: lint, typecheck, unused-code check, unit tests, build and an end-to-end smoke test
-- [ ] Scan and the Inbox
-- [ ] Adopt, with undo
-- [ ] Projects, Project Skills (Link / Copy) and On / Off
-- [ ] MCP Servers, with secrets in the keychain
-- [ ] Import from GitHub and skills.sh
-- [ ] Collections, Favourites, Scheduled Scan, Activity Log
+- [x] Scan and the Inbox
+- [x] Adopt, with undo
+- [x] Projects, Project Skills (Link / Copy) and On / Off
+- [x] MCP Servers, with secrets in the keychain
+- [x] Import from GitHub and skills.sh
+- [x] Collections, Favourites, Scheduled Scan, Activity Log
 - [ ] `dm` CLI and the MCP shim for agent control
 
 Follow along or pick something up in [Issues](https://github.com/startfromco/dark-matter/issues).
@@ -127,7 +127,7 @@ pnpm build && pnpm test:e2e   # builds, then drives the real app with Playwright
 
 ## Contributing
 
-Contributions are welcome, especially while the architecture is still taking shape.
+Contributions are welcome, from bug reports to features.
 
 1. Read the [`GLOSSARY.md`](GLOSSARY.md) first. Using the same words as the code and the docs makes everything easier.
 2. Skim the [ADRs](docs/adr) to see what has already been decided and why.
