@@ -229,6 +229,10 @@ describe("Deleting a Library Skill", () => {
     const { key } = await sourcedSkill();
     await trpc.skill.delete.mutate({ key });
     clock.set(localTime(10, 8));
+    // That starts a Scheduled Scan. Let it finish, or the Scan inside `adopt` joins it and misses the new Skill.
+    await expect
+      .poll(async () => (await trpc.activity.list.query({})).entries)
+      .toContainEqual(expect.objectContaining({ action: "scan.run", client: "scheduled-scan" }));
     await fixture.skill(".claude/skills/pdf", { name: "pdf", description: "PDFs" });
     await adopt("~/.claude/skills/pdf");
     await trpc.skill.delete.mutate({ key: "local/pdf" });
