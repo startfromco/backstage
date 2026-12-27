@@ -55,8 +55,12 @@ export class Scheduler {
   readonly #options: SchedulerOptions;
   #running: Promise<void> | null = null;
   #stop: (() => void) | null = null;
-  /** The slot the last run was for, so a run that recorded nothing isn't retried every minute. */
-  #attempted: number | null = null;
+  /**
+   * When this process last started a run. It wins over `lastRun`, which is the
+   * run's latest entry: a run that recorded nothing isn't retried every minute,
+   * and one that finished after the next slot (the computer slept) doesn't stand in for it.
+   */
+  #startedAt: Date | null = null;
 
   constructor(options: SchedulerOptions) {
     this.#options = options;
@@ -67,7 +71,7 @@ export class Scheduler {
     const last = this.#options.lastRun();
     if (!last) return false;
     const slot = slotAtOrBefore(this.#options.clock.now(), this.#options.time());
-    return last.at < slot && this.#attempted !== slot.getTime();
+    return (this.#startedAt ?? last.at) < slot;
   }
 
   start(): void {
@@ -78,7 +82,7 @@ export class Scheduler {
   /** Runs the daily jobs if they're due and not already running. */
   check(): void {
     if (this.#running || !this.due()) return;
-    this.#attempted = slotAtOrBefore(this.#options.clock.now(), this.#options.time()).getTime();
+    this.#startedAt = this.#options.clock.now();
     this.#running = this.#run().finally(() => {
       this.#running = null;
       this.#options.onChange();

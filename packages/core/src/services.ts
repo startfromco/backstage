@@ -413,7 +413,9 @@ export const createServices = async ({
     rescan: () => {
       // A change still in flight while the core stops doesn't Scan into a closed cache.
       if (closing) return;
-      void scans.refresh().catch((error: unknown) => log(`re-Scan after a change failed: ${String(error)}`));
+      void scans.refresh().catch((error: unknown) => {
+        if (!closing) log(`re-Scan after a change failed: ${String(error)}`);
+      });
     },
     bus,
     clock,
@@ -657,7 +659,7 @@ export const createServices = async ({
       stopExpiring();
       await liveRefresh?.close();
       await scheduler.stop();
-      await scans.settle();
+      await scans.close();
       cache.close();
     },
   };

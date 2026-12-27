@@ -32,6 +32,8 @@ export class Scans {
   #running: Promise<ScanResult> | null = null;
   /** The Scan someone asked for, from the moment they asked. */
   #asked: Promise<ScanResult> | null = null;
+  /** Set by `close()`: no Scan starts from then on. */
+  #closed = false;
 
   constructor(options: ScansOptions) {
     this.#options = options;
@@ -82,7 +84,12 @@ export class Scans {
    * first Scan nothing is read (the First run asks first).
    */
   catchUp(): void {
-    if (this.#running || this.#asked || (this.#latest === null && !this.#options.activity.hasAction("scan.run")))
+    if (
+      this.#closed ||
+      this.#running ||
+      this.#asked ||
+      (this.#latest === null && !this.#options.activity.hasAction("scan.run"))
+    )
       return;
     this.#running = this.#start(() => this.#scan());
     this.#running.catch((error: unknown) => log(`catch-up Scan failed: ${String(error)}`));
@@ -99,12 +106,22 @@ export class Scans {
     return this.#withCurrentAdoptability(await this.#running);
   }
 
-  /** Waits for a running Scan, so the cache isn't closed under it. */
+  /** Waits for a running Scan. */
   async settle(): Promise<void> {
     await this.#running?.catch(() => {});
   }
 
+  /**
+   * Waits for a running Scan and refuses to start another, including one
+   * already queued behind it, so the cache can be closed safely.
+   */
+  async close(): Promise<void> {
+    this.#closed = true;
+    await this.settle();
+  }
+
   #start(work: () => Promise<ScanResult>): Promise<ScanResult> {
+    if (this.#closed) throw new Error("the core is stopping");
     const run = work().finally(() => {
       this.#running = null;
       this.#options.onChange();
