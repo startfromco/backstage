@@ -101,7 +101,7 @@ describe("the overview alerts panel", () => {
     await rm(join(app, ".claude/skills/pdf"));
 
     await expect
-      .poll(async () => (await trpc.overview.get.query()).alerts, { timeout: 5000 })
+      .poll(async () => (await trpc.overview.get.query()).alerts)
       .toEqual([
         {
           id: `drift:${app}:acme/skills/pdf`,
@@ -113,7 +113,7 @@ describe("the overview alerts panel", () => {
         },
         expect.objectContaining({ id: "global-skills:~/.claude/skills", firstSeenAt: start.toISOString() }),
       ]);
-  }, 15_000);
+  });
 
   test("a finding that went away is new again when it comes back; ignored findings leave the panel", async () => {
     const start = new Date("2026-11-20T09:00:00.000Z");
@@ -151,7 +151,7 @@ describe("the overview stays live", () => {
     const sawOverview = () => seen.some((domains) => domains.includes("overview"));
 
     await rm(join(app, ".claude/skills/pdf"));
-    await expect.poll(sawOverview, { timeout: 5000 }).toBe(true);
+    await expect.poll(sawOverview).toBe(true);
     expect((await trpc.overview.get.query()).alerts.map((alert) => alert.issue)).toEqual(["pdf Link deleted"]);
 
     seen.splice(0);
@@ -162,7 +162,7 @@ describe("the overview stays live", () => {
     seen.splice(0);
     await trpc.inbox.ignore.mutate({ id: "global-skill:~/.agents/skills/lint" });
     await expect.poll(sawOverview).toBe(true);
-  }, 15_000);
+  });
 });
 
 describe("the Outdated card", () => {

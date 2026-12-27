@@ -3,12 +3,9 @@ import { lstat, mkdir, readdir, readFile, readlink, rename, rm, symlink, writeFi
 import { join } from "node:path";
 import type { AgentId, CoreEvent, Domain } from "@dark-matter/contracts";
 import type { CoreClient } from "@dark-matter/contracts/client";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 import { agentHome, gitRepo } from "./agent-home";
 import { bootCore, connect, tempHome } from "./harness";
-
-// Watcher effects are polled for up to 5 s, as long as Vitest's default test timeout: leave room past it.
-vi.setConfig({ testTimeout: 15_000 });
 
 const GITHUB_ENTRY = {
   source: "acme/skills",
@@ -78,7 +75,7 @@ describe("drift: a hand-deleted Link", () => {
 
     await rm(join(app, ".claude/skills/pdf"));
 
-    await expect.poll(() => saw("inbox"), { timeout: 5000 }).toBe(true);
+    await expect.poll(() => saw("inbox")).toBe(true);
     expect(await drift()).toEqual([
       {
         id: `drift:${app}:local/pdf`,
@@ -99,7 +96,7 @@ describe("drift: a hand-deleted Link", () => {
     const app = await project("code/app", ["claude-code", "codex"]);
     await trpc.project.addSkills.mutate({ skills: [{ path: app, key: "local/pdf" }] });
     await rm(join(app, ".claude/skills/pdf"));
-    await expect.poll(async () => (await drift()).length, { timeout: 5000 }).toBe(1);
+    await expect.poll(async () => (await drift()).length).toBe(1);
 
     await trpc.drift.restore.mutate({ id: `drift:${app}:local/pdf` });
 
@@ -114,7 +111,7 @@ describe("drift: a hand-deleted Link", () => {
     const app = await project("code/app", ["claude-code", "codex"]);
     await trpc.project.addSkills.mutate({ skills: [{ path: app, key: "local/pdf" }] });
     await rm(join(app, ".claude/skills/pdf"));
-    await expect.poll(async () => (await drift()).length, { timeout: 5000 }).toBe(1);
+    await expect.poll(async () => (await drift()).length).toBe(1);
 
     await trpc.drift.accept.mutate({ id: `drift:${app}:local/pdf` });
 
@@ -147,7 +144,7 @@ describe("drift: npx skills overwrote a Link", () => {
     await overwrite(fixture, join(app, ".claude/skills/pdf"));
 
     await expect
-      .poll(drift, { timeout: 5000 })
+      .poll(drift)
       .toEqual([
         expect.objectContaining({ kind: "replaced", paths: [".claude/skills/pdf"], actions: ["restore", "accept"] }),
       ]);
@@ -171,7 +168,7 @@ describe("drift: npx skills overwrote a Link", () => {
     const app = await project("code/app", ["claude-code"]);
     await trpc.project.addSkills.mutate({ skills: [{ path: app, key: "local/pdf" }] });
     await overwrite(fixture, join(app, ".claude/skills/pdf"));
-    await expect.poll(async () => (await drift()).length, { timeout: 5000 }).toBe(1);
+    await expect.poll(async () => (await drift()).length).toBe(1);
 
     await trpc.drift.accept.mutate({ id: `drift:${app}:local/pdf` });
 
@@ -196,7 +193,7 @@ describe("drift: a teammate's skills-lock.json change", () => {
       `${JSON.stringify({ version: 2, skills: { pdf: { ...entry, computedHash } } }, null, 2)}\n`,
     );
 
-    await expect.poll(drift, { timeout: 5000 }).toEqual([
+    await expect.poll(drift).toEqual([
       {
         id: `drift:${app}:lock:pdf`,
         kind: "lockAdded",
@@ -228,7 +225,7 @@ describe("drift: a teammate's skills-lock.json change", () => {
     await rm(join(app, ".agents/skills/pdf"), { recursive: true });
     await writeFile(join(app, "skills-lock.json"), `${JSON.stringify({ version: 2, skills: {} }, null, 2)}\n`);
     await expect
-      .poll(it.drift, { timeout: 5000 })
+      .poll(it.drift)
       .toEqual([
         expect.objectContaining({ kind: "lockRemoved", key: "acme/skills/pdf", actions: ["restore", "accept"] }),
       ]);
@@ -264,7 +261,7 @@ describe("live refresh", () => {
 
     await rename(app, `${app}-moved`);
 
-    await expect.poll(() => saw("project"), { timeout: 5000 }).toBe(true);
+    await expect.poll(() => saw("project")).toBe(true);
     expect((await trpc.project.list.query()).find((summary) => summary.path === app)).toMatchObject({ exists: false });
     expect(await drift()).toEqual([
       {
@@ -289,15 +286,15 @@ describe("live refresh", () => {
     const lock = await readJson(join(libraryHome, "library-lock.json"));
     lock.skills["acme/skills/pdf"].computedHash = await computeSkillFolderHash(folder);
     await writeFile(join(libraryHome, "library-lock.json"), JSON.stringify(lock));
-    await expect.poll(async () => (await trpc.library.list.query()).skills[0]?.modified, { timeout: 5000 }).toBe(false);
+    await expect.poll(async () => (await trpc.library.list.query()).skills[0]?.modified).toBe(false);
     const { saw } = await recordEvents(trpc);
 
     await writeFile(join(folder, "notes.md"), "mine\n");
 
-    await expect.poll(() => saw("library"), { timeout: 5000 }).toBe(true);
+    await expect.poll(() => saw("library")).toBe(true);
     expect((await trpc.library.list.query()).skills[0]?.modified).toBe(true);
     await rm(join(folder, "notes.md"));
-    await expect.poll(async () => (await trpc.library.list.query()).skills[0]?.modified, { timeout: 5000 }).toBe(false);
+    await expect.poll(async () => (await trpc.library.list.query()).skills[0]?.modified).toBe(false);
   });
 
   test("a hand edit to an MCP definition is validated: valid ones apply, invalid ones are held", async () => {
@@ -308,7 +305,7 @@ describe("live refresh", () => {
 
     await writeFile(file, JSON.stringify({ transport: "http", url: "https://example.com/mcp" }));
 
-    await expect.poll(() => saw("mcp"), { timeout: 5000 }).toBe(true);
+    await expect.poll(() => saw("mcp")).toBe(true);
     expect((await trpc.mcp.list.query()).servers).toEqual([
       expect.objectContaining({
         name: "github",
@@ -320,7 +317,7 @@ describe("live refresh", () => {
 
     await writeFile(file, '{ "transport": "carrier-pigeon" }');
 
-    await expect.poll(() => saw("mcp"), { timeout: 5000 }).toBe(true);
+    await expect.poll(() => saw("mcp")).toBe(true);
     expect((await trpc.mcp.list.query()).servers).toEqual([
       expect.objectContaining({
         name: "github",
@@ -340,11 +337,8 @@ describe("live refresh", () => {
     await fixture.skill(join(home, ".claude/skills/review"), { name: "review", description: "Reviews code" });
 
     await expect
-      .poll(
-        async () => (await trpc.inbox.list.query()).globalSkills.flatMap((group) => group.findings.map((f) => f.name)),
-        {
-          timeout: 5000,
-        },
+      .poll(async () =>
+        (await trpc.inbox.list.query()).globalSkills.flatMap((group) => group.findings.map((f) => f.name)),
       )
       .toEqual(["review"]);
   });
@@ -358,14 +352,14 @@ describe("live refresh", () => {
 
     await fixture.file(".cursor/mcp.json", JSON.stringify({ mcpServers: { github: { command: "gh-mcp" } } }));
 
-    await expect.poll(servers, { timeout: 5000 }).toEqual(["github"]);
+    await expect.poll(servers).toEqual(["github"]);
   });
 
   test("a hand edit to ~/.claude.json is pushed live, so a Personal entry shows modified", async () => {
     const { home, libraryHome, trpc, project } = await setup();
     await mkdir(join(libraryHome, "mcp"), { recursive: true });
     await writeFile(join(libraryHome, "mcp/notes.json"), JSON.stringify({ transport: "stdio", command: "notes" }));
-    await expect.poll(async () => (await trpc.mcp.list.query()).servers.length, { timeout: 5000 }).toBe(1);
+    await expect.poll(async () => (await trpc.mcp.list.query()).servers.length).toBe(1);
     const app = await project("code/app", ["claude-code"]);
     await trpc.project.addMcpServers.mutate({ servers: [{ path: app, name: "notes" }] });
     const { saw } = await recordEvents(trpc);
@@ -374,7 +368,7 @@ describe("live refresh", () => {
     claude.projects[app].mcpServers.notes.command = "notes-beta";
     await writeFile(join(home, ".claude.json"), JSON.stringify(claude));
 
-    await expect.poll(() => saw("project"), { timeout: 5000 }).toBe(true);
+    await expect.poll(() => saw("project")).toBe(true);
     expect((await trpc.project.mcpServers.query({ path: app }))[0]?.deliveries[0]?.status).toBe("modified");
   });
 
@@ -398,14 +392,14 @@ describe("live refresh", () => {
         },
       }),
     );
-    await expect.poll(async () => (await trpc.library.list.query()).skills.length, { timeout: 5000 }).toBe(1);
+    await expect.poll(async () => (await trpc.library.list.query()).skills.length).toBe(1);
     const { saw, clear } = await recordEvents(trpc);
     await new Promise((resolve) => setTimeout(resolve, 300));
     clear();
 
     await writeFile(join(authored, "notes.md"), "mine\n");
 
-    await expect.poll(() => saw("skill"), { timeout: 5000 }).toBe(true);
+    await expect.poll(() => saw("skill")).toBe(true);
   });
 
   test("a burst of changes is debounced into a few events", async () => {
@@ -416,7 +410,7 @@ describe("live refresh", () => {
 
     for (let i = 0; i < 40; i += 1) await symlink(join(app, "nowhere"), join(app, `.claude/skills/x${i}`));
 
-    await expect.poll(() => events.length, { timeout: 5000 }).toBeGreaterThan(0);
+    await expect.poll(() => events.length).toBeGreaterThan(0);
     await new Promise((resolve) => setTimeout(resolve, 500));
     const projectEvents = events.filter(
       (event) => event.domains.includes("project") && event.domains.includes("inbox"),

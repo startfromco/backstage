@@ -25,17 +25,33 @@ const reloadRecordingWidths = async (app: ElectronApplication, window: Page) => 
 
 const handleOf = (window: Page) => window.getByRole("separator", { name: "Resize sidebar" });
 
-/** Drags the sidebar's edge `dx` pixels to the right (left when negative). */
-const dragEdge = async (window: Page, dx: number) => {
+const dragEdge = async (window: Page, toX: number) => {
   const box = await handleOf(window).boundingBox();
   if (!box) throw new Error("No resize handle");
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   await window.mouse.move(x, y);
   await window.mouse.down();
-  await window.mouse.move(x + dx / 2, y);
-  await window.mouse.move(x + dx, y);
+  await window.mouse.move((x + toX) / 2, y);
+  await window.mouse.move(toX, y);
   await window.mouse.up();
+};
+
+/**
+ * Drags the sidebar's edge to `toX` and expects it to end at `width`. On a
+ * developer's machine the physical cursor crossing the test window can cut a
+ * drag short, so it is tried again there; CI has no such cursor and gets one try.
+ */
+const dragEdgeTo = async (window: Page, toX: number, width: number) => {
+  for (let retries = process.env.CI ? 0 : 5; ; retries--) {
+    await dragEdge(window, toX);
+    try {
+      await expect.poll(() => widthOf(window, "sidebar"), retries > 0 ? { timeout: 1_000 } : {}).toBe(width);
+      return;
+    } catch (error) {
+      if (retries === 0) throw error;
+    }
+  }
 };
 
 const savedSidebarWidth = async (fixtureHome: FixtureHome) =>
@@ -48,16 +64,13 @@ test("dragging the sidebar edge resizes it between its limits, and double-click 
   expect(await widthOf(window, "sidebar")).toBe(256);
   const contentBefore = await widthOf(window, "content-panel");
 
-  await dragEdge(window, 60);
-  await expect.poll(() => widthOf(window, "sidebar")).toBe(316);
+  await dragEdgeTo(window, 316, 316);
   // The content panel gives up exactly what the sidebar took.
   expect(await widthOf(window, "content-panel")).toBe(contentBefore - 60);
 
-  await dragEdge(window, 500);
-  await expect.poll(() => widthOf(window, "sidebar")).toBe(400);
+  await dragEdgeTo(window, 816, 400);
 
-  await dragEdge(window, -500);
-  await expect.poll(() => widthOf(window, "sidebar")).toBe(200);
+  await dragEdgeTo(window, -100, 200);
 
   await handleOf(window).dblclick();
   await expect.poll(() => widthOf(window, "sidebar")).toBe(256);
@@ -120,8 +133,7 @@ test("the chosen width is saved and the next launch opens at it", async ({ launc
   let window = await first.firstWindow();
   await expect(window.getByTestId("library-empty")).toBeVisible();
 
-  await dragEdge(window, 80);
-  await expect.poll(() => widthOf(window, "sidebar")).toBe(336);
+  await dragEdgeTo(window, 336, 336);
   await expect.poll(() => savedSidebarWidth(fixtureHome)).toBe(336);
   await first.close();
 

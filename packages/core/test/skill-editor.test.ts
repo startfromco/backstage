@@ -239,16 +239,20 @@ describe("Deleting a Library Skill", () => {
     expect(await readdir(join(libraryHome, "trash"))).toHaveLength(2);
 
     // 1 December (Nov 31) at 09:00: the first is 30 days old, the second 21.
-    clock.set(localTime(31, 9));
-
-    await expect.poll(async () => (await readdir(join(libraryHome, "trash"))).length, { timeout: 5000 }).toBe(1);
+    // A minute at a time: a tick is skipped while day 10's run is still finishing.
+    let minute = 0;
+    await expect
+      .poll(async () => {
+        clock.set(localTime(31, 9, minute++));
+        return (await readdir(join(libraryHome, "trash"))).length;
+      })
+      .toBe(1);
     const [left] = await readdir(join(libraryHome, "trash"));
     expect(left).toContain("local");
     await expect
       .poll(async () => (await trpc.activity.list.query({})).entries.find((entry) => entry.action === "trash.purge"))
       .toMatchObject({ client: "scheduled-scan", result: "ok", subjects: [{ kind: "skill", id: key }] });
-    // The first poll may take its full 5 s, Vitest's default test timeout.
-  }, 15_000);
+  });
 });
 
 describe("Restore from trash (story 44)", () => {

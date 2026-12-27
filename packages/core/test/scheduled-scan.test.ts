@@ -56,8 +56,13 @@ describe("the Scheduled Scan", () => {
     await settled();
     expect(await scheduledScans(trpc)).toHaveLength(1);
 
-    clock.set(localTime(21, 9, 0));
-    await expect.poll(async () => (await scheduledScans(trpc)).length).toBe(2);
+    const tick = ticking(clock, 21);
+    await expect
+      .poll(async () => {
+        tick();
+        return (await scheduledScans(trpc)).length;
+      })
+      .toBe(2);
   });
 
   test("a run missed while the app was closed runs on the next start, once", async () => {
@@ -130,21 +135,24 @@ describe("the Scheduled Scan", () => {
   });
 
   test("notifies about new Global Skills, not ones already seen or ignored", async () => {
-    const { clock, trpc, fixture, notifier } = await setup(localTime(20, 8));
+    const { env, clock, trpc, fixture, notifier } = await setup(localTime(20, 8));
     await fixture.skill(".agents/skills/known", { name: "known" });
     await fixture.skill(".agents/skills/left-alone", { name: "left-alone" });
     await trpc.scan.run.mutate();
     await trpc.inbox.ignore.mutate({ id: "global-skill:~/.agents/skills/left-alone" });
 
     clock.set(localTime(20, 9));
-    await expect.poll(() => scheduledScans(trpc)).toHaveLength(1);
+    await expect.poll(() => notified(env.DARK_MATTER_HOME)).not.toBeNull();
     expect(notifier.sent).toEqual([]);
 
     await fixture.skill(".agents/skills/pdf", { name: "pdf" });
     await fixture.skill(".agents/skills/docx", { name: "docx" });
-    clock.set(localTime(21, 9));
+    const tick = ticking(clock, 21);
     await expect
-      .poll(() => notifier.sent)
+      .poll(() => {
+        tick();
+        return notifier.sent;
+      })
       .toEqual([{ title: "2 new Global Skills found", body: "docx, pdf. Review them in the Inbox.", path: "/inbox" }]);
   });
 
@@ -153,47 +161,39 @@ describe("the Scheduled Scan", () => {
     await mkdir(join(home, ".agents/skills"), { recursive: true });
     await trpc.scan.run.mutate();
     clock.set(localTime(20, 9));
-    await expect.poll(() => scheduledScans(trpc), { timeout: 5000 }).toHaveLength(1);
-    await expect.poll(() => notified(env.DARK_MATTER_HOME), { timeout: 5000 }).not.toBeNull();
+    await expect.poll(() => scheduledScans(trpc)).toHaveLength(1);
+    await expect.poll(() => notified(env.DARK_MATTER_HOME)).not.toBeNull();
 
     // The Agent folders are watched, so the Scan cache has it long before the next run.
     await fixture.skill(".agents/skills/pdf", { name: "pdf" });
     await expect
-      .poll(async () => (await trpc.inbox.list.query()).globalSkills.flatMap((group) => group.findings), {
-        timeout: 5000,
-      })
+      .poll(async () => (await trpc.inbox.list.query()).globalSkills.flatMap((group) => group.findings))
       .toHaveLength(1);
     const tick = ticking(clock, 21);
 
     await expect
-      .poll(
-        () => {
-          tick();
-          return notifier.sent;
-        },
-        { timeout: 5000 },
-      )
+      .poll(() => {
+        tick();
+        return notifier.sent;
+      })
       .toEqual([{ title: "New Global Skill found", body: "pdf. Review it in the Inbox.", path: "/inbox" }]);
     // Notified once: the next run is quiet.
     const next = ticking(clock, 22);
     await expect
-      .poll(
-        async () => {
-          next();
-          return scheduledScans(trpc);
-        },
-        { timeout: 5000 },
-      )
+      .poll(async () => {
+        next();
+        return scheduledScans(trpc);
+      })
       .toHaveLength(3);
     expect(notifier.sent).toHaveLength(1);
-  }, 15_000);
+  });
 
   test("doesn't notify about findings that can't be adopted (ADR-0007)", async () => {
     const { home, env, clock, trpc, fixture, notifier } = await setup(localTime(20, 8));
     await mkdir(join(home, ".agents/skills"), { recursive: true });
     await trpc.scan.run.mutate();
     clock.set(localTime(20, 9));
-    await expect.poll(() => notified(env.DARK_MATTER_HOME), { timeout: 5000 }).not.toBeNull();
+    await expect.poll(() => notified(env.DARK_MATTER_HOME)).not.toBeNull();
 
     // Claude Code's Skills permission is off by default; `.agents` is on.
     await fixture.skill(".claude/skills/pdf", { name: "pdf" });
@@ -202,15 +202,12 @@ describe("the Scheduled Scan", () => {
     const tick = ticking(clock, 21);
 
     await expect
-      .poll(
-        () => {
-          tick();
-          return notifier.sent;
-        },
-        { timeout: 5000 },
-      )
+      .poll(() => {
+        tick();
+        return notifier.sent;
+      })
       .toEqual([{ title: "New Global Skill found", body: "csv. Review it in the Inbox.", path: "/inbox" }]);
-  }, 15_000);
+  });
 
   test("notifies about a Global Skill the startup Scan found after a restart", async () => {
     const { home, libraryHome } = await tempHome();
@@ -219,7 +216,7 @@ describe("the Scheduled Scan", () => {
     const first = await bootCore(env, { clock: firstClock });
     await connect(first).trpc.scan.run.mutate();
     firstClock.set(localTime(20, 9));
-    await expect.poll(() => scheduledScans(connect(first).trpc), { timeout: 5000 }).toHaveLength(1);
+    await expect.poll(() => scheduledScans(connect(first).trpc)).toHaveLength(1);
     await first.stop();
     await agentHome(home).skill(".agents/skills/pdf", { name: "pdf" });
 
@@ -228,16 +225,14 @@ describe("the Scheduled Scan", () => {
     const second = await bootCore(env, { clock, notifier });
     const { trpc } = connect(second);
     await expect
-      .poll(async () => (await trpc.inbox.list.query()).globalSkills.flatMap((group) => group.findings), {
-        timeout: 5000,
-      })
+      .poll(async () => (await trpc.inbox.list.query()).globalSkills.flatMap((group) => group.findings))
       .toHaveLength(1);
     clock.set(localTime(21, 9));
 
     await expect
-      .poll(() => notifier.sent, { timeout: 5000 })
+      .poll(() => notifier.sent)
       .toEqual([{ title: "New Global Skill found", body: "pdf. Review it in the Inbox.", path: "/inbox" }]);
-  }, 15_000);
+  });
 
   test("notifies about new Global MCP Servers and drift too (story 26)", async () => {
     const { home, libraryHome } = await tempHome();
@@ -261,9 +256,9 @@ describe("the Scheduled Scan", () => {
     await trpc.project.addSkills.mutate({ skills: [{ path: app, key: "local/pdf" }] });
     await trpc.scan.run.mutate();
     clock.set(localTime(20, 9));
-    await expect.poll(() => scheduledScans(trpc), { timeout: 5000 }).toHaveLength(1);
+    await expect.poll(() => scheduledScans(trpc)).toHaveLength(1);
     // The first run's baseline is saved once its findings are read: change nothing before that.
-    await expect.poll(() => notified(libraryHome), { timeout: 5000 }).not.toBeNull();
+    await expect.poll(() => notified(libraryHome)).not.toBeNull();
     expect(notifier.sent).toEqual([]);
 
     await agentHome(home).file(
@@ -274,13 +269,10 @@ describe("the Scheduled Scan", () => {
     const tick = ticking(clock, 21);
 
     await expect
-      .poll(
-        () => {
-          tick();
-          return notifier.sent;
-        },
-        { timeout: 5000 },
-      )
+      .poll(() => {
+        tick();
+        return notifier.sent;
+      })
       .toEqual([
         {
           title: "2 new Inbox findings",
@@ -288,7 +280,7 @@ describe("the Scheduled Scan", () => {
           path: "/inbox",
         },
       ]);
-  }, 15_000);
+  });
 
   test("never Adopts: it writes nothing outside state/, the Activity Log and what it has notified", async () => {
     const { clock, trpc, fixture, home } = await setup(localTime(20, 8));
@@ -302,6 +294,7 @@ describe("the Scheduled Scan", () => {
 
     clock.set(localTime(20, 9));
     await expect.poll(() => scheduledScans(trpc)).toHaveLength(1);
+    await expect.poll(() => notified(join(home, ".dark-matter"))).not.toBeNull();
 
     expect(await snapshotTree(home, except)).toEqual(before);
     expect(JSON.parse(await readFile(join(home, ".dark-matter/settings.json"), "utf8"))).toMatchObject({

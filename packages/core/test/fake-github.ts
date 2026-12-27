@@ -13,7 +13,24 @@ export interface FakeRequest {
   authorization: string | null;
 }
 
-const git = (cwd: string, args: string[]) =>
+/** What reads returned since the last write, per repo: each `git` is a process, and that adds up on a busy machine. */
+const reads = new Map<string, Map<string, string>>();
+const READ_ONLY = new Set(["rev-parse", "ls-tree", "for-each-ref"]);
+
+const git = (cwd: string, args: string[]): string => {
+  if (!READ_ONLY.has(args[0] ?? "")) {
+    reads.delete(cwd);
+    return runGit(cwd, args);
+  }
+  const cached = reads.get(cwd) ?? new Map<string, string>();
+  reads.set(cwd, cached);
+  const key = args.join("\0");
+  const output = cached.get(key) ?? runGit(cwd, args);
+  cached.set(key, output);
+  return output;
+};
+
+const runGit = (cwd: string, args: string[]) =>
   execFileSync("git", args, {
     cwd,
     encoding: "utf8",
