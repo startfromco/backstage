@@ -29,7 +29,7 @@ catalog:
   "@trpc/client": 11.37.2
   "@trpc/server": 11.37.2
   "@trpc/tanstack-react-query": 11.37.2
-  "@types/node": 24.19.2
+  "@types/node": 26.6.12
   "@types/react": 19.3.4
   "@types/react-dom": 19.3.0
   "@types/ws": 8.18.2
@@ -64,8 +64,8 @@ overrides:
   cross-spawn@7: ^7.1.1
   semver@7: ^7.8.6
   # Also build-time only, but the fixes are in newer majors than electron-builder
-  # asks for. node-gyp 12 cannot drive tar 8, so it moves up with it; it wants
-  # Node >= 24.15, and only runs if `npmRebuild` is turned on.
+  # asks for. node-gyp 12 cannot drive tar 8, so it moves up with it; it only
+  # runs if `npmRebuild` is turned on.
   minimatch@9: ^11.0.8
   minimatch@10: ^11.0.8
   node-gyp@12: ^13.2.0

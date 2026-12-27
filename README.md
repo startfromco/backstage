@@ -106,7 +106,7 @@ The reasoning behind each choice is written down as ADRs in [`docs/adr`](docs/ad
 
 ## Getting started
 
-You need **Node.js 24** (see [`.nvmrc`](.nvmrc)) and **pnpm 12.21 or newer**.
+You need **Node.js 26** (see [`.nvmrc`](.nvmrc)) and **pnpm 12.21 or newer**.
 
 ```sh
 git clone https://github.com/startfromco/dark-matter.git

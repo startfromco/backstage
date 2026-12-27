@@ -27,6 +27,7 @@ export default defineConfig({
   entry: { main: "src/main.ts" },
   format: "esm",
   platform: "node",
+  // The Node inside Electron, not the one in .nvmrc: Electron 45 ships Node 24.
   target: "node24",
   outDir: "dist",
   clean: true,
