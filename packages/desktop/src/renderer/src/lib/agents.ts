@@ -1,1 +1,1 @@
-export { agentName } from "@dark-matter/contracts";
+export { agentName } from "@backstage/contracts";

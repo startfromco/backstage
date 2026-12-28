@@ -1,7 +1,7 @@
-import type { Theme } from "@dark-matter/contracts";
+import type { Theme } from "@backstage/contracts";
 import { useSyncExternalStore } from "react";
 
-const storageKey = "dark-matter:theme";
+const storageKey = "backstage:theme";
 const media = window.matchMedia("(prefers-color-scheme: dark)");
 const listeners = new Set<() => void>();
 let current: Theme = "system";

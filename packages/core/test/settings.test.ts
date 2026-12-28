@@ -6,7 +6,7 @@ import { bootCore, connect, tempHome } from "./harness";
 describe("settings.json", () => {
   test("starts from the default preferences and writes nothing until something changes", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
 
     const settings = await connect(core).trpc.settings.get.query();
 
@@ -31,7 +31,7 @@ describe("settings.json", () => {
 
   test("saving a preference writes settings.json with sorted keys and no temp files left", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
     const { trpc } = connect(core);
 
     await trpc.settings.updatePreferences.mutate({ scheduledScanTime: "07:30" });
@@ -81,7 +81,7 @@ describe("settings.json", () => {
 
   test("saving one preference leaves the others as they were", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
     const { trpc } = connect(core);
 
     await trpc.settings.updatePreferences.mutate({ scheduledScanTime: "07:30" });
@@ -95,7 +95,7 @@ describe("settings.json", () => {
 
   test("a saved preference survives a restart", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
+    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
     const first = await bootCore(env);
     await connect(first).trpc.settings.updatePreferences.mutate({ activityRetention: "forever" });
     await first.stop();
@@ -106,7 +106,7 @@ describe("settings.json", () => {
 
   test("refuses a preference the schema doesn't allow", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
 
     await expect(
       connect(core).trpc.settings.updatePreferences.mutate({ scheduledScanTime: "25:00" }),
@@ -116,7 +116,7 @@ describe("settings.json", () => {
 
   test("the sidebar width saves and reads back after a restart", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
+    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
     const first = await bootCore(env);
     await connect(first).trpc.settings.updatePreferences.mutate({ sidebarWidth: 320 });
     await first.stop();
@@ -132,7 +132,7 @@ describe("settings.json", () => {
     ["not a whole number", 256.5],
   ])("refuses a sidebar width %s", async (_case, sidebarWidth) => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
 
     await expect(connect(core).trpc.settings.updatePreferences.mutate({ sidebarWidth })).rejects.toMatchObject({
       data: { code: "BAD_REQUEST" },

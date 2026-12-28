@@ -21,7 +21,7 @@ import {
   type SkillUpdate,
   type UpdateDiff,
   type UpdatesView,
-} from "@dark-matter/contracts";
+} from "@backstage/contracts";
 import type { ActivityLog, Wrote } from "./activity";
 import type { Clock } from "./clock";
 import type { StarredSourceCheck } from "./favourites";

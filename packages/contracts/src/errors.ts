@@ -50,7 +50,7 @@ export class ProjectNotFound extends TaggedError<"ProjectNotFound"> {
   }
 }
 
-/** A folder Dark Matter was asked to use isn't there (any more). */
+/** A folder Backstage was asked to use isn't there (any more). */
 export class PathGone extends TaggedError<"PathGone"> {
   readonly _tag = "PathGone";
   constructor(readonly path: string) {
@@ -73,7 +73,7 @@ export class InvalidAgentConfig extends TaggedError<"InvalidAgentConfig"> {
     readonly path: string,
     readonly problem: string,
   ) {
-    super(`${path} doesn't parse (${problem}), so Dark Matter won't edit it. Fix it first.`);
+    super(`${path} doesn't parse (${problem}), so Backstage won't edit it. Fix it first.`);
   }
 }
 
@@ -106,7 +106,7 @@ export class AgentConfigGuarded extends TaggedError<"AgentConfigGuarded"> {
   readonly _tag = "AgentConfigGuarded";
   constructor(readonly id: string) {
     super(
-      `The Agent Config Guard is on, so Dark Matter won't edit an Agent's global config (${id}). Turn it off in Settings first.`,
+      `The Agent Config Guard is on, so Backstage won't edit an Agent's global config (${id}). Turn it off in Settings first.`,
     );
   }
 }
@@ -152,10 +152,10 @@ export class PathTaken extends TaggedError<"PathTaken"> {
 }
 
 /**
- * A Name Conflict: a name is already taken where Dark Matter would put a Skill.
+ * A Name Conflict: a name is already taken where Backstage would put a Skill.
  * Either a Namespace rename would put two Library Skills under one key (`keys`),
  * or a Project Skill can't be delivered because `path` in an Agent folder is
- * taken by another Project Skill (Resolve first) or by something Dark Matter
+ * taken by another Project Skill (Resolve first) or by something Backstage
  * didn't put there. Nothing is overwritten.
  */
 export class NameConflict extends TaggedError<"NameConflict"> {
@@ -209,7 +209,7 @@ export class InvalidSkillsLock extends TaggedError<"InvalidSkillsLock"> {
     readonly path: string,
     readonly problem: string,
   ) {
-    super(`${path} can't be read (${problem}). Fix it by hand first; Dark Matter won't overwrite it.`);
+    super(`${path} can't be read (${problem}). Fix it by hand first; Backstage won't overwrite it.`);
   }
 }
 
@@ -371,7 +371,7 @@ export class McpSecretInShared extends TaggedError<"McpSecretInShared"> {
   }
 }
 
-/** A Personal MCP entry was edited by hand since Dark Matter wrote it (story 104); it's never overwritten or removed without asking. */
+/** A Personal MCP entry was edited by hand since Backstage wrote it (story 104); it's never overwritten or removed without asking. */
 export class McpEditedByHand extends TaggedError<"McpEditedByHand"> {
   readonly _tag = "McpEditedByHand";
   constructor(
@@ -424,7 +424,7 @@ export class CollectionItemNotFound extends TaggedError<"CollectionItemNotFound"
 export class AppOnly extends TaggedError<"AppOnly"> {
   readonly _tag = "AppOnly";
   constructor(readonly operation: string) {
-    super(`${operation} can only be done in the Dark Matter app`);
+    super(`${operation} can only be done in the Backstage app`);
   }
 }
 
@@ -435,7 +435,7 @@ export class AppOnly extends TaggedError<"AppOnly"> {
 export class RequestPending extends TaggedError<"RequestPending"> {
   readonly _tag = "RequestPending";
   constructor(readonly request: { id: string; summary: string }) {
-    super(`Waiting for approval in Dark Matter: ${request.summary} (Request ${request.id})`);
+    super(`Waiting for approval in Backstage: ${request.summary} (Request ${request.id})`);
   }
 }
 

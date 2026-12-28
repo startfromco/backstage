@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { InvalidSkillsLock, type LibraryLockEntry } from "@dark-matter/contracts";
+import { InvalidSkillsLock, type LibraryLockEntry } from "@backstage/contracts";
 import { z } from "zod";
 import { writeFileAtomic } from "./atomic";
 import { splitKey } from "./library";
@@ -10,7 +10,7 @@ import { splitKey } from "./library";
  * Copies (#28). Written exactly as the `skills` CLI 1.9.0 writes it
  * (`writeLocalLockUnlocked`): `{version, skills}` with skills sorted by name
  * (`Array.prototype.sort`), 2-space JSON plus a newline, no timestamps,
- * atomically. Entries Dark Matter didn't write are kept as they are.
+ * atomically. Entries Backstage didn't write are kept as they are.
  */
 export const projectLockPath = (project: string) => join(project, "skills-lock.json");
 
@@ -22,7 +22,7 @@ const LockShape = z.looseObject({
   skills: z.record(z.string(), z.looseObject({})),
 });
 
-/** One entry as read: only `source` and `computedHash` matter to Dark Matter. */
+/** One entry as read: only `source` and `computedHash` matter to Backstage. */
 export const ProjectLockEntry = z.looseObject({
   source: z.string().min(1),
   sourceType: z.string().optional().catch(undefined),

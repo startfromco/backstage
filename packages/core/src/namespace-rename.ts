@@ -11,7 +11,7 @@ import {
   type PlanStep,
   type RenameNamespaceInput,
   type RenameNamespacePlan,
-} from "@dark-matter/contracts";
+} from "@backstage/contracts";
 import type { ActivityLog } from "./activity";
 import { homeRelative } from "./home-path";
 import { type Library, splitKey } from "./library";

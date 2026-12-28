@@ -1,5 +1,5 @@
 import { EventEmitter, on } from "node:events";
-import type { CoreEvent, Domain } from "@dark-matter/contracts";
+import type { CoreEvent, Domain } from "@backstage/contracts";
 
 /** What the overview screens (#45) are computed from: when any of these change, so does `overview`. */
 const overviewInputs = new Set<Domain>(["scan", "inbox", "project", "library"]);

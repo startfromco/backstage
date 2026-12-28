@@ -11,7 +11,7 @@ const setup = async (listings: Parameters<typeof fakeSkillsSh>[0] = []) => {
   const skillsSh = await fakeSkillsSh(listings);
   const clock = fakeClock(new Date("2026-11-21T10:00:00Z"));
   const core = await bootCore(
-    { HOME: home, DARK_MATTER_HOME: libraryHome },
+    { HOME: home, BACKSTAGE_HOME: libraryHome },
     { clock, github: { api: github.api, ghToken: async () => null }, skillsSh: { api: skillsSh.api } },
   );
   const { trpc } = connect(core);
@@ -109,7 +109,7 @@ describe("skills.sh search", () => {
 
   test("skills.sh being down is a SourceUnreachable error", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
     const { trpc } = connect(core);
 
     await expect(trpc.skillsSh.search.query({ query: "pdf" })).rejects.toMatchObject({

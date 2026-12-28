@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { filterCommands, useCommands } from "./use-commands";
 
 const LIMIT = 50;
-const OPEN_EVENT = "dark-matter:open-command-palette";
+const OPEN_EVENT = "backstage:open-command-palette";
 
 /** Open the ⌘K command palette from anywhere (e.g. the toolbar search field). */
 export const openCommandPalette = () => window.dispatchEvent(new Event(OPEN_EVENT));

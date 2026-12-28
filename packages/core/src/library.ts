@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import type { LibraryLockFile, LibrarySkill } from "@dark-matter/contracts";
+import type { LibraryLockFile, LibrarySkill } from "@backstage/contracts";
 import { fromHomeRelative } from "./home-path";
 import type { OwnedFile } from "./owned-file";
 import { readFrontmatter } from "./scanner";

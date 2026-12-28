@@ -1,4 +1,4 @@
-import { AgentConfigGuarded, type ClientKind, UnknownFinding } from "@dark-matter/contracts";
+import { AgentConfigGuarded, type ClientKind, UnknownFinding } from "@backstage/contracts";
 import type { ActivityLog } from "./activity";
 import { editConfigFile } from "./config-edit";
 

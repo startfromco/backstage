@@ -1,4 +1,4 @@
-import type { LibrarySkill } from "@dark-matter/contracts";
+import type { LibrarySkill } from "@backstage/contracts";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { openList, openRow } from "@/components/list";

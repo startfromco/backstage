@@ -1,4 +1,4 @@
-import type { AgentId, ProjectDetail } from "@dark-matter/contracts";
+import type { AgentId, ProjectDetail } from "@backstage/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { FolderOpen, TriangleAlert } from "lucide-react";
@@ -58,7 +58,7 @@ function GoneBanner({ project }: { project: ProjectDetail }) {
         variant="outline"
         disabled={locate.isPending}
         onClick={async () => {
-          const newPath = await window.darkMatter.chooseFolder(`Locate ${project.name}`);
+          const newPath = await window.backstage.chooseFolder(`Locate ${project.name}`);
           if (newPath) locate.mutate({ path: project.path, newPath });
         }}
       >
@@ -69,7 +69,7 @@ function GoneBanner({ project }: { project: ProjectDetail }) {
   );
 }
 
-/** Which Agents the Project uses, and so which folders Dark Matter writes. */
+/** Which Agents the Project uses, and so which folders Backstage writes. */
 function AgentPicker({ project }: { project: ProjectDetail }) {
   const trpc = useTRPC();
   const setAgents = useMutation(trpc.project.setAgents.mutationOptions());
@@ -104,7 +104,7 @@ function AgentPicker({ project }: { project: ProjectDetail }) {
         })}
       </div>
       <p data-testid="project-folders" className="text-muted-foreground text-meta">
-        Dark Matter writes Project Skills to{" "}
+        Backstage writes Project Skills to{" "}
         {project.folders.map((folder, index) => (
           <span key={folder}>
             {index > 0 && " and "}
@@ -210,7 +210,7 @@ function ProjectPage() {
             size="sm"
             variant="outline"
             disabled={!data.exists}
-            onClick={() => void window.darkMatter.openFolder(data.path)}
+            onClick={() => void window.backstage.openFolder(data.path)}
           >
             <FolderOpen />
             Open in Finder

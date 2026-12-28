@@ -1,6 +1,6 @@
 import { type StatWatcher, unwatchFile, watchFile } from "node:fs";
 import { dirname, join } from "node:path";
-import type { Domain } from "@dark-matter/contracts";
+import type { Domain } from "@backstage/contracts";
 import { type AgentPathEnv, agentAdapters } from "./agents";
 import type { Clock } from "./clock";
 import type { EventBus } from "./events";

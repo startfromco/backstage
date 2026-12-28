@@ -6,7 +6,7 @@ import { allowAdoptEverywhere, bootCore, connect, tempHome } from "./harness";
 
 const setup = async () => {
   const { home, libraryHome } = await tempHome();
-  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
   const { trpc } = connect(core);
   await allowAdoptEverywhere(trpc);
   const fixture = { home, ...agentHome(home) };
@@ -217,7 +217,7 @@ describe("Adopt", () => {
     await fixture.skill(".codex/skills/docx", { name: "docx" });
     await fixture.globalLock({ pdf: { source: "acme/skills" } });
     await trpc.scan.run.mutate();
-    const except = [".dark-matter/state", ".dark-matter/activity"];
+    const except = [".backstage/state", ".backstage/activity"];
     const before = await snapshotTree(home, except);
 
     const plan = await trpc.adopt.plan.query({
@@ -229,11 +229,11 @@ describe("Adopt", () => {
       "These 2 Skills stop being visible to every Agent everywhere. Agents see a Library Skill again only when a Project adds it.",
     ]);
     expect(plan.steps).toEqual([
-      { kind: "move", from: "~/.agents/skills/pdf", to: "~/.dark-matter/skills/acme/skills/pdf" },
-      { kind: "move", from: "~/.codex/skills/docx", to: "~/.dark-matter/skills/local/docx" },
+      { kind: "move", from: "~/.agents/skills/pdf", to: "~/.backstage/skills/acme/skills/pdf" },
+      { kind: "move", from: "~/.codex/skills/docx", to: "~/.backstage/skills/local/docx" },
       {
         kind: "editFile",
-        path: "~/.dark-matter/library-lock.json",
+        path: "~/.backstage/library-lock.json",
         change: "record provenance for acme/skills/pdf, local/docx",
       },
       { kind: "removeLink", path: "~/.claude/skills/pdf", target: join(home, ".agents/skills/pdf") },
@@ -241,7 +241,7 @@ describe("Adopt", () => {
         kind: "editFile",
         path: "~/.agents/.skill-lock.json",
         change: "remove pdf",
-        backup: expect.stringMatching(/^~\/\.dark-matter\/backups\/skill-lock\.[0-9a-f]{12}\.json$/),
+        backup: expect.stringMatching(/^~\/\.backstage\/backups\/skill-lock\.[0-9a-f]{12}\.json$/),
       },
     ]);
   });
@@ -279,7 +279,7 @@ describe("Adopt", () => {
       client: "app",
       result: "ok",
       subjects: [{ kind: "skill", id: "local/pdf" }],
-      filesWritten: ["~/.dark-matter/skills/local/pdf", "~/.dark-matter/library-lock.json"],
+      filesWritten: ["~/.backstage/skills/local/pdf", "~/.backstage/library-lock.json"],
     });
   });
 });
@@ -387,7 +387,7 @@ describe("Adopt is all or nothing", () => {
     });
     const moves = plan.steps.flatMap((step) => (step.kind === "move" ? [step.from] : []));
     expect(moves).toEqual(["~/.claude/skills/alpha", "~/.cursor/skills/beta"]);
-    const before = await snapshotTree(home, [".dark-matter/state", ".dark-matter/activity"]);
+    const before = await snapshotTree(home, [".backstage/state", ".backstage/activity"]);
     // beta can't leave its folder: the second move fails after alpha moved and its symlink went.
     await chmod(join(home, ".cursor/skills"), 0o555);
     try {
@@ -396,7 +396,7 @@ describe("Adopt is all or nothing", () => {
       await chmod(join(home, ".cursor/skills"), 0o755);
     }
 
-    expect(await snapshotTree(home, [".dark-matter/state", ".dark-matter/activity"])).toEqual(before);
+    expect(await snapshotTree(home, [".backstage/state", ".backstage/activity"])).toEqual(before);
     expect(await exists(join(libraryHome, "library-lock.json"))).toBe(false);
     expect((await trpc.library.list.query()).skills).toEqual([]);
     const [entry] = (await trpc.activity.list.query({ actions: ["adopt.apply"] })).entries;

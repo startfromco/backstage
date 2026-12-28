@@ -1,6 +1,6 @@
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ActivityEntry } from "@dark-matter/contracts";
+import type { ActivityEntry } from "@backstage/contracts";
 import { describe, expect, test } from "vitest";
 import { bootCore, connect, tempHome } from "./harness";
 
@@ -13,7 +13,7 @@ const readLog = async (libraryHome: string, day: string) =>
 describe("the Activity Log", () => {
   test("records a change with its time, client, action, subjects, result and files written", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
     const { trpc } = connect(core);
     const before = Date.now();
 
@@ -28,7 +28,7 @@ describe("the Activity Log", () => {
         action: "settings.updatePreferences",
         subjects: [{ kind: "settings", id: "preferences" }],
         result: "ok",
-        filesWritten: ["~/.dark-matter/settings.json"],
+        filesWritten: ["~/.backstage/settings.json"],
       },
     ]);
     const entry = entries[0] as ActivityEntry;
@@ -39,7 +39,7 @@ describe("the Activity Log", () => {
 
   test("records a failed change with its error", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
     const { trpc } = connect(core);
     await writeFile(join(libraryHome, "settings.json"), "{ oops");
     await expect.poll(async () => (await trpc.ownedFiles.problems.query()).length).toBe(1);
@@ -58,7 +58,7 @@ describe("the Activity Log", () => {
 
   test("records discarding a hand edit", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
     const { trpc } = connect(core);
     await writeFile(join(libraryHome, "settings.json"), "{ oops");
     await expect.poll(async () => (await trpc.ownedFiles.problems.query()).length).toBe(1);
@@ -70,7 +70,7 @@ describe("the Activity Log", () => {
         action: "ownedFiles.discard",
         subjects: [{ kind: "settings", id: "settings.json" }],
         result: "ok",
-        filesWritten: ["~/.dark-matter/settings.json"],
+        filesWritten: ["~/.backstage/settings.json"],
       }),
     ]);
   });
@@ -90,7 +90,7 @@ describe("the Activity Log", () => {
     };
     await mkdir(join(libraryHome, "activity"), { recursive: true });
     await writeFile(join(libraryHome, "activity", `${olderTime.slice(0, 10)}.jsonl`), `${JSON.stringify(older)}\n`);
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
     const { trpc } = connect(core);
 
     await trpc.settings.updatePreferences.mutate({ startAtLogin: false });
@@ -105,7 +105,7 @@ describe("the Activity Log", () => {
 
   test("pushes an invalidation when an entry is recorded", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
     const { trpc } = connect(core);
     const domains: string[] = [];
     let started = false;
@@ -124,13 +124,13 @@ describe("the Activity Log", () => {
 describe("state/ is a disposable cache", () => {
   test("deleting state/ loses nothing: the next start rebuilds the cache and Activity index", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
+    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
     const first = await bootCore(env);
     const firstClient = connect(first);
     await firstClient.trpc.settings.updatePreferences.mutate({ scheduledScanTime: "06:00" });
     await firstClient.trpc.settings.updatePreferences.mutate({ activityRetention: 90 });
     const before = await firstClient.trpc.activity.list.query();
-    expect(await readdir(join(libraryHome, "state"))).toContain("dark-matter.db");
+    expect(await readdir(join(libraryHome, "state"))).toContain("backstage.db");
     await first.stop();
 
     await rm(join(libraryHome, "state"), { recursive: true });
@@ -146,7 +146,7 @@ describe("state/ is a disposable cache", () => {
 
   test("a corrupt cache is dropped and rebuilt", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
+    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
     const first = await bootCore(env);
     await connect(first).trpc.settings.updatePreferences.mutate({ startAtLogin: false });
     const before = await connect(first).trpc.activity.list.query();
@@ -154,7 +154,7 @@ describe("state/ is a disposable cache", () => {
 
     await rm(join(libraryHome, "state"), { recursive: true });
     await mkdir(join(libraryHome, "state"));
-    await writeFile(join(libraryHome, "state", "dark-matter.db"), "this is not a database");
+    await writeFile(join(libraryHome, "state", "backstage.db"), "this is not a database");
 
     const second = await bootCore(env);
     expect(await connect(second).trpc.activity.list.query()).toEqual(before);

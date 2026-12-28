@@ -17,9 +17,9 @@ import {
   type RequestStatus,
   type RequestsFile,
   RequestsNotReady,
-} from "@dark-matter/contracts";
-import { policyFor, type RequestCategory } from "@dark-matter/contracts/policy";
-import type { GuardedCall } from "@dark-matter/contracts/router";
+} from "@backstage/contracts";
+import { policyFor, type RequestCategory } from "@backstage/contracts/policy";
+import type { GuardedCall } from "@backstage/contracts/router";
 import type { ActivityLog } from "./activity";
 import { runAs } from "./caller";
 import type { Clock } from "./clock";

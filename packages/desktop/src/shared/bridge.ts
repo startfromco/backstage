@@ -1,7 +1,7 @@
-import type { CoreConnection } from "@dark-matter/contracts";
+import type { CoreConnection } from "@backstage/contracts";
 
-/** What the preload exposes to the renderer as `window.darkMatter`. */
-export interface DarkMatterBridge {
+/** What the preload exposes to the renderer as `window.backstage`. */
+export interface BackstageBridge {
   platform: string;
   /** Where the core is right now; waits while it (re)starts. */
   coreConnection(): Promise<CoreConnection>;

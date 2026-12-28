@@ -1,5 +1,5 @@
+import type { ProjectSkill } from "@backstage/contracts";
 import { Dialog } from "@base-ui/react/dialog";
-import type { ProjectSkill } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";

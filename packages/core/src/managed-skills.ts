@@ -1,6 +1,6 @@
 import { stat } from "node:fs/promises";
 import { basename, join } from "node:path";
-import type { ManagedSkill, OffScope } from "@dark-matter/contracts";
+import type { ManagedSkill, OffScope } from "@backstage/contracts";
 import { claudeDir, codexDir, opencodeDir } from "./agent-dirs";
 import type { AgentPathEnv } from "./agents";
 import { jsonc, toml } from "./config-edit";
@@ -65,7 +65,7 @@ export interface OffSwitches {
 export interface AgentManagedSkills {
   /** Folders holding its Agent-managed Skills. Only reads. */
   folders(env: AgentPathEnv): Promise<ManagedFolder[]>;
-  /** Null when the Agent has no off switch (Cursor), so Dark Matter never writes its settings. */
+  /** Null when the Agent has no off switch (Cursor), so Backstage never writes its settings. */
   off: OffSwitches | null;
 }
 

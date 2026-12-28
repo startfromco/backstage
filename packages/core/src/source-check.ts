@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { GitHubCheckStatus, SourceCheckStatus } from "@dark-matter/contracts";
+import type { GitHubCheckStatus, SourceCheckStatus } from "@backstage/contracts";
 import type { Clock } from "./clock";
 import type { GitHubSession, GitHubTreeEntry } from "./github";
 

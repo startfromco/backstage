@@ -23,7 +23,7 @@
 
 ## Why this matters
 
-Every list row in Dark Matter (Skills, Inbox findings, MCP Servers, Project Skills) stacks three lines: a title, a description, then a monospace line of keys and paths. Some add a fourth hint line. At 12–13px with nothing to separate them, a list of four Skills becomes a wall of grey text (the Inbox at `cabb160` shows ~140px per row). After this plan a row is a title with its chips, then **one** muted line where the description comes first and the identifier trails after a `·` in smaller monospace. Hints and errors keep their own line because they ask for action. All text stays in the DOM, so tests that read it still pass.
+Every list row in Backstage (Skills, Inbox findings, MCP Servers, Project Skills) stacks three lines: a title, a description, then a monospace line of keys and paths. Some add a fourth hint line. At 12–13px with nothing to separate them, a list of four Skills becomes a wall of grey text (the Inbox at `cabb160` shows ~140px per row). After this plan a row is a title with its chips, then **one** muted line where the description comes first and the identifier trails after a `·` in smaller monospace. Hints and errors keep their own line because they ask for action. All text stays in the DOM, so tests that read it still pass.
 
 ## Current state
 

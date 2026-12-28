@@ -1,9 +1,9 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { homedir } from "node:os";
-import { ConnectionParams, type CoreEvent, CoreFile, Unauthorized } from "@dark-matter/contracts";
-import { type CoreEnv, corePaths, resolveLibraryHome } from "@dark-matter/contracts/paths";
-import { type CoreContext, createAppRouter } from "@dark-matter/contracts/router";
+import { ConnectionParams, type CoreEvent, CoreFile, Unauthorized } from "@backstage/contracts";
+import { type CoreEnv, corePaths, resolveLibraryHome } from "@backstage/contracts/paths";
+import { type CoreContext, createAppRouter } from "@backstage/contracts/router";
 import { TRPCError } from "@trpc/server";
 import { applyWSSHandler, type CreateWSSContextFnOptions } from "@trpc/server/adapters/ws";
 import { WebSocketServer } from "ws";
@@ -15,6 +15,7 @@ import { EventBus } from "./events";
 import { type GitHubOptions, githubOptionsFrom } from "./github";
 import { acquireCoreLock } from "./lock";
 import { NotificationBus, type Notifier } from "./notifier";
+import { moveLegacyLibrary, updateLegacyProjects } from "./rebrand";
 import { DEFAULT_REQUEST_WAIT_MS } from "./requests";
 import { defaultSecretStore, type SecretStore } from "./secrets";
 import { createServices, type Services } from "./services";
@@ -26,15 +27,15 @@ export interface StartCoreOptions {
   clock?: Clock;
   /** Defaults to asking the app over the `events` subscription; tests pass a fake. */
   notifier?: Notifier;
-  /** Defaults to the OS keychain (`DARK_MATTER_SECRETS=memory` for an in-memory one); tests pass a fake. */
+  /** Defaults to the OS keychain (`BACKSTAGE_SECRETS=memory` for an in-memory one); tests pass a fake. */
   secrets?: SecretStore;
-  /** Defaults to api.github.com and `gh auth token` (`DARK_MATTER_GITHUB_API` for a fake); tests pass the fake. */
+  /** Defaults to api.github.com and `gh auth token` (`BACKSTAGE_GITHUB_API` for a fake); tests pass the fake. */
   github?: GitHubOptions;
   /** How long an Agent's call waits for Approve or Deny (about a minute); tests shorten it. */
   requestWaitMs?: number;
-  /** Defaults to https://skills.sh (`DARK_MATTER_SKILLS_SH_API` for a fake); tests pass the fake. */
+  /** Defaults to https://skills.sh (`BACKSTAGE_SKILLS_SH_API` for a fake); tests pass the fake. */
   skillsSh?: SkillsShOptions;
-  /** Defaults to npm, cursor.com and the CLIs on PATH (`DARK_MATTER_NPM_REGISTRY` etc. for fakes); tests pass fakes. */
+  /** Defaults to npm, cursor.com and the CLIs on PATH (`BACKSTAGE_NPM_REGISTRY` etc. for fakes); tests pass fakes. */
   agentVersions?: AgentVersionOptions;
 }
 
@@ -67,9 +68,11 @@ export const startCore = async ({
   const libraryHome = resolveLibraryHome(env);
   const home = env.HOME || homedir();
   const paths = corePaths(libraryHome);
+  await moveLegacyLibrary(env, libraryHome);
   await mkdir(libraryHome, { recursive: true, mode: 0o700 });
   const releaseLock = await acquireCoreLock(paths.lock);
   try {
+    await updateLegacyProjects(env, libraryHome);
     const startedAt = new Date().toISOString();
     const bus = new EventBus();
     const notifications = new NotificationBus();
@@ -84,7 +87,7 @@ export const startCore = async ({
       requestWaitMs,
       skillsSh: skillsSh ?? skillsShOptionsFrom(env),
       agentVersions: agentVersions ?? agentVersionOptionsFrom(env),
-      ...(env.DARK_MATTER_SYSTEM_ROOT && { systemRoot: env.DARK_MATTER_SYSTEM_ROOT }),
+      ...(env.BACKSTAGE_SYSTEM_ROOT && { systemRoot: env.BACKSTAGE_SYSTEM_ROOT }),
       agentDirs: {
         ...(env.CLAUDE_CONFIG_DIR && { claudeConfigDir: env.CLAUDE_CONFIG_DIR }),
         ...(env.CODEX_HOME && { codexHome: env.CODEX_HOME }),

@@ -159,7 +159,7 @@ test.describe("with a width already in settings.json", () => {
     const window = await app.firstWindow();
     await expect(window.getByTestId("library-empty")).toBeVisible();
     // Where an earlier build kept a first-paint hint, at another width.
-    await window.evaluate(() => localStorage.setItem("dark-matter:sidebar-width", "384"));
+    await window.evaluate(() => localStorage.setItem("backstage:sidebar-width", "384"));
 
     const paintedWidths = await reloadRecordingWidths(app, window);
     await expect(window.getByTestId("library-empty")).toBeVisible();

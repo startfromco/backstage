@@ -21,7 +21,7 @@ import {
   type SymlinkRecord,
   type UndoAdoptPlan,
   type UntrackedSkill,
-} from "@dark-matter/contracts";
+} from "@backstage/contracts";
 import type { ActivityLog, Wrote } from "./activity";
 import { type AdoptGate, adoptability, defaultAdoptGate } from "./adopt-permissions";
 import { fromHomeRelative, homeRelative } from "./home-path";
@@ -488,7 +488,7 @@ export class Adopt {
   }
 }
 
-/** Where a copy of the global lock goes before Dark Matter edits it: named by its content, so plans stay stable. */
+/** Where a copy of the global lock goes before Backstage edits it: named by its content, so plans stay stable. */
 const backupPath = async (libraryHome: string, lockPath: string) => {
   const text = await readFile(lockPath).catch(() => Buffer.alloc(0));
   const digest = createHash("sha256").update(text).digest("hex").slice(0, 12);

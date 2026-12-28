@@ -97,13 +97,13 @@ test("the First run Scans on consent, Adopts only the Global Skills you tick, On
   await permissions.getByRole("switch", { name: "Allow moving Skills from Claude Code" }).click();
   await expect(pdf).toBeEnabled();
   await expect(pdf).not.toBeChecked();
-  await expect(confirm).not.toContainText("~/.dark-matter/skills/local/pdf");
+  await expect(confirm).not.toContainText("~/.backstage/skills/local/pdf");
 
   // Tick → the dry-run plan with its warning → confirm.
   await pdf.check();
   await expect(confirm).toContainText("stops being visible to every Agent everywhere");
   await expect(confirm).toContainText("~/.claude/skills/pdf");
-  await expect(confirm).toContainText("~/.dark-matter/skills/local/pdf");
+  await expect(confirm).toContainText("~/.backstage/skills/local/pdf");
   await window.getByRole("button", { name: "Adopt 1 Global Skill" }).click();
 
   // 4. Summary.

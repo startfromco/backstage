@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { link, open, readFile, rename, rm, stat } from "node:fs/promises";
-import { CoreLocked } from "@dark-matter/contracts";
+import { CoreLocked } from "@backstage/contracts";
 
 interface LockHolder {
   pid: number;

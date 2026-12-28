@@ -1,14 +1,14 @@
 import { execFileSync } from "node:child_process";
 import { lstat, readFile, readlink } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId } from "@dark-matter/contracts";
+import type { AgentId } from "@backstage/contracts";
 import { describe, expect, test } from "vitest";
 import { agentHome, gitRepo } from "./agent-home";
 import { allowAdoptEverywhere, bootCore, connect, tempHome } from "./harness";
 
 const setup = async () => {
   const { home, libraryHome } = await tempHome();
-  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
   const { trpc } = connect(core);
   await allowAdoptEverywhere(trpc);
   const fixture = agentHome(home);
@@ -104,7 +104,7 @@ describe("untracked Project Skills", () => {
     expect(plan.skills).toEqual([expect.objectContaining({ key: "local/pdf", outcome: "moved" })]);
     expect(plan.steps).toEqual(
       expect.arrayContaining([
-        { kind: "move", from: "~/code/app/.agents/skills/pdf", to: "~/.dark-matter/skills/local/pdf" },
+        { kind: "move", from: "~/code/app/.agents/skills/pdf", to: "~/.backstage/skills/local/pdf" },
         expect.objectContaining({ kind: "createLink", path: "~/code/app/.agents/skills/pdf" }),
       ]),
     );
@@ -134,9 +134,9 @@ describe("untracked Project Skills", () => {
     });
     expect(entry?.filesWritten).toEqual(
       expect.arrayContaining([
-        "~/.dark-matter/skills/local/pdf",
+        "~/.backstage/skills/local/pdf",
         "~/code/app/.agents/skills/pdf",
-        "~/.dark-matter/projects.json",
+        "~/.backstage/projects.json",
       ]),
     );
     expect(home).toBeTruthy();

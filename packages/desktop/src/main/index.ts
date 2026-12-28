@@ -1,20 +1,20 @@
 import { stat } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { corePaths, resolveLibraryHome } from "@dark-matter/contracts/paths";
+import { corePaths, resolveLibraryHome } from "@backstage/contracts/paths";
 import { app, BrowserWindow, dialog, ipcMain, shell } from "electron";
 import { CoreSupervisor } from "./core-supervisor";
 import { startResidency } from "./residency";
 
-const log = (message: string) => process.stderr.write(`[dark-matter main] ${message}\n`);
+const log = (message: string) => process.stderr.write(`[backstage main] ${message}\n`);
 
 /** The bundled core: an extra resource when packaged, the core package's build in development. */
 const coreEntry = () =>
   app.isPackaged
     ? join(process.resourcesPath, "core", "main.mjs")
-    : (process.env.DARK_MATTER_CORE_ENTRY ?? resolve(app.getAppPath(), "../core/dist/main.mjs"));
+    : (process.env.BACKSTAGE_CORE_ENTRY ?? resolve(app.getAppPath(), "../core/dist/main.mjs"));
 
 // Before anything reads it: the menu bar and About panel use this name (development runs under stock Electron).
-app.setName("Dark Matter");
+app.setName("Backstage");
 
 const supervisor = new CoreSupervisor({
   coreFilePath: corePaths(resolveLibraryHome(process.env)).coreFile,
@@ -35,7 +35,7 @@ const createWindow = () => {
     minWidth: 900,
     minHeight: 600,
     show: false,
-    title: "Dark Matter",
+    title: "Backstage",
     ...(process.platform === "linux" ? { icon: iconPath } : {}),
     titleBarStyle: process.platform === "darwin" ? "hiddenInset" : "default",
     trafficLightPosition: { x: 16, y: 18 },

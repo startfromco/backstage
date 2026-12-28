@@ -9,7 +9,7 @@ const setup = async (
 ) => {
   const { home, libraryHome } = await tempHome();
   const github = await fakeGitHub();
-  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { github: { api: github.api }, ...fakes });
+  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { github: { api: github.api }, ...fakes });
   const { trpc } = connect(core);
   const importPaths = async (input: string, paths: string[]) => {
     const preview = await trpc.importer.preview.query({ input });
@@ -136,7 +136,7 @@ describe("Favourites", () => {
 
   test("what a starred Source had is owned state: deleting state/ loses neither the baseline nor its news (ADR-0005)", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
+    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
     const github = await fakeGitHub();
     const repo = await github.repo("acme/skills", acmeSkills);
     const first = await bootCore(env, { github: { api: github.api } });

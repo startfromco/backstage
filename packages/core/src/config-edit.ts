@@ -1,6 +1,6 @@
 import { mkdir, readFile, realpath, stat } from "node:fs/promises";
 import { dirname } from "node:path";
-import { InvalidAgentConfig } from "@dark-matter/contracts";
+import { InvalidAgentConfig } from "@backstage/contracts";
 import { parse as parseToml, patch as patchToml } from "@decimalturn/toml-patch";
 import {
   applyEdits,
@@ -61,7 +61,7 @@ export const editConfigFile = async (path: string, edit: (text: string) => strin
     await writeFileAtomic(target, next, mode);
     return target;
   }
-  throw new InvalidAgentConfig(path, "it kept changing while Dark Matter was editing it; try again");
+  throw new InvalidAgentConfig(path, "it kept changing while Backstage was editing it; try again");
 };
 
 /** Reads a config file's text, or null when it doesn't exist. */

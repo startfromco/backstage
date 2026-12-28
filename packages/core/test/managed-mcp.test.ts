@@ -7,7 +7,7 @@ import { allowAdoptEverywhere, bootCore, connect, tempHome } from "./harness";
 
 const setup = async () => {
   const { home, libraryHome } = await tempHome();
-  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
   const { trpc } = connect(core);
   await allowAdoptEverywhere(trpc);
   return { home, fixture: { home, ...agentHome(home) }, trpc };
@@ -215,13 +215,13 @@ describe("Agent-managed MCP Servers", () => {
     const card = (await trpc.agents.list.query()).find((agent) => agent.id === "cursor");
     expect(card).toMatchObject({ managedMcpServerCount: 3, managedMcpNotes: [expect.stringContaining("Team")] });
 
-    const before = await snapshotTree(home, [".dark-matter"]);
+    const before = await snapshotTree(home, [".backstage"]);
     for (const finding of findings) {
       await expect(trpc.managedMcp.turnOff.mutate({ id: finding.id, scope: "server" })).rejects.toMatchObject({
         data: { tag: "UnknownFinding" },
       });
     }
-    expect(await snapshotTree(home, [".dark-matter"])).toEqual(before);
+    expect(await snapshotTree(home, [".backstage"])).toEqual(before);
   });
 
   const codexUser = `# my Codex settings
@@ -304,7 +304,7 @@ enabled = false
       ".config/opencode/node_modules/opencode-sentry/dist/index.js",
       "export default () => ({ config: (c) => { c.mcp ??= {}; } });\n",
     );
-    const before = await snapshotTree(home, [".dark-matter"]);
+    const before = await snapshotTree(home, [".backstage"]);
 
     await trpc.scan.run.mutate();
     const findings = (await trpc.inbox.list.query()).managedMcpServers.find(
@@ -320,7 +320,7 @@ enabled = false
       },
     ]);
     expect(findings?.[0]?.readOnly).toContain("OpenCode");
-    expect(await snapshotTree(home, [".dark-matter"])).toEqual(before);
+    expect(await snapshotTree(home, [".backstage"])).toEqual(before);
   });
 
   test("an ignored Agent-managed MCP Server leaves the Inbox count", async () => {

@@ -1,4 +1,4 @@
-import type { SkillDetail, SkillUpdate, UpdateChoice } from "@dark-matter/contracts";
+import type { SkillDetail, SkillUpdate, UpdateChoice } from "@backstage/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { RefreshCw } from "lucide-react";

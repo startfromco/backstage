@@ -23,7 +23,7 @@
 
 ## Why this matters
 
-The Dark Matter desktop app sets its base text to 13px, but components use Tailwind's `text-sm` (14px), `text-xs` (12px) and hand-picked `text-[11px]`, `[12px]`, `[13px]`, `[14px]`, `[26px]`, `[28px]`, `[0.8rem]`. Text that should look the same sits one pixel apart, so the UI looks accidental. After this plan, every size in the renderer comes from eight named tokens with fixed line heights, and later plans (002, 004, 005) can tune hierarchy by changing a token, not 400 class strings.
+The Backstage desktop app sets its base text to 13px, but components use Tailwind's `text-sm` (14px), `text-xs` (12px) and hand-picked `text-[11px]`, `[12px]`, `[13px]`, `[14px]`, `[26px]`, `[28px]`, `[0.8rem]`. Text that should look the same sits one pixel apart, so the UI looks accidental. After this plan, every size in the renderer comes from eight named tokens with fixed line heights, and later plans (002, 004, 005) can tune hierarchy by changing a token, not 400 class strings.
 
 ## Current state
 
@@ -71,7 +71,7 @@ The Dark Matter desktop app sets its base text to 13px, but components use Tailw
 
 ## Commands you will need
 
-Run from the repo root (`dark-matter/`) unless noted.
+Run from the repo root (`backstage/`) unless noted.
 
 | Purpose      | Command                                      | Expected on success                          |
 | ------------ | -------------------------------------------- | -------------------------------------------- |

@@ -5,7 +5,7 @@ import { bootCore, connect, tempHome } from "./harness";
 describe("connecting to the core", () => {
   test("rejects a connection with the wrong token", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
 
     const { trpc } = connect({ port: core.port, token: "x".repeat(43) });
     // The core closes the connection as soon as the token fails, so the call never runs.
@@ -14,7 +14,7 @@ describe("connecting to the core", () => {
 
   test("rejects a connection that sends no token", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
 
     // A plain WebSocket, as any local web page could open: no connectionParams.
     const socket = new WebSocket(`ws://127.0.0.1:${core.port}`);

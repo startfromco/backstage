@@ -1,5 +1,5 @@
-import { operationPolicy } from "@dark-matter/contracts/policy";
-import { type CoreServices, createAppRouter } from "@dark-matter/contracts/router";
+import { operationPolicy } from "@backstage/contracts/policy";
+import { type CoreServices, createAppRouter } from "@backstage/contracts/router";
 import { describe, expect, test } from "vitest";
 
 /** Every procedure the router serves, by path, with its tRPC type. */

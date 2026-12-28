@@ -1,4 +1,4 @@
-import { CoreExitCode, CoreLocked } from "@dark-matter/contracts";
+import { CoreExitCode, CoreLocked } from "@backstage/contracts";
 import { log } from "./log";
 import { startCore } from "./server";
 

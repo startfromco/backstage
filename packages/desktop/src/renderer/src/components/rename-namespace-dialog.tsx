@@ -1,5 +1,5 @@
+import { NamespaceName } from "@backstage/contracts";
 import { Dialog } from "@base-ui/react/dialog";
-import { NamespaceName } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { stepText } from "@/components/adopt-dialog";

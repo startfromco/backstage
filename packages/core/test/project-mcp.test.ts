@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId } from "@dark-matter/contracts";
+import type { AgentId } from "@backstage/contracts";
 import { describe, expect, test } from "vitest";
 import { editConfigFile, jsonc } from "../src/config-edit";
 import { memorySecrets } from "../src/index";
@@ -59,7 +59,7 @@ const setup = async (servers: Record<string, unknown> = { github, linear }) => {
       ["linear.Authorization", "lin_real"],
     ]),
   );
-  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { secrets });
+  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { secrets });
   const { trpc } = connect(core);
   /** A git repo confirmed as a Project with these Agents. */
   const project = async (dir: string, agents: AgentId[]) => {
@@ -129,7 +129,7 @@ describe("Personal Project MCP Servers", () => {
     expect(added).toEqual([{ path: app, servers: [view] }]);
     expect(await trpc.project.mcpServers.query({ path: app })).toEqual([view]);
     // Nothing goes into git's exclude for a file outside the Project.
-    expect(await read(join(app, ".git/info/exclude"))).not.toContain("Dark Matter");
+    expect(await read(join(app, ".git/info/exclude"))).not.toContain("Backstage");
     expect(git(app, "status", "--porcelain")).toBe("");
   });
 
@@ -251,9 +251,9 @@ http_headers = { Authorization = "Bearer lin_real" }
 
     expect(await read(claude)).toBe(claudeJson(app));
     expect(await read(join(app, "opencode.json"))).toBe(opencode);
-    // A Project file Dark Matter created and left empty goes, and so does its exclude line.
+    // A Project file Backstage created and left empty goes, and so does its exclude line.
     await expect(read(join(app, ".codex/config.toml"))).rejects.toThrow(/ENOENT/);
-    expect(await read(join(app, ".git/info/exclude"))).not.toContain("Dark Matter");
+    expect(await read(join(app, ".git/info/exclude"))).not.toContain("Backstage");
     expect(await recorded()).toEqual({
       agents: ["claude-code", "opencode", "codex"],
       skills: {},
@@ -559,7 +559,7 @@ http_headers = { Authorization = "Bearer lin_real" }
 });
 
 describe("Editing ~/.claude.json while Claude Code runs", () => {
-  test("a write by Claude Code between Dark Matter's read and its write isn't lost: the edit is re-applied", async () => {
+  test("a write by Claude Code between Backstage's read and its write isn't lost: the edit is re-applied", async () => {
     const { home } = await tempHome();
     const file = await agentHome(home).file(".claude.json", '{\n  "numStartups": 3\n}\n');
     let calls = 0;

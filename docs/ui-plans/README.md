@@ -44,7 +44,7 @@ Dialog layouts, the skill editor (CodeMirror), the command palette's internals, 
 
 ## Findings considered and rejected
 
-- **The absolute `/private/var/folders/...` path under page titles**: an artifact of the e2e fixture's temporary `HOME`. Real installs show `~/.dark-matter` because `routes/library.tsx:24` already uses `tildify`.
+- **The absolute `/private/var/folders/...` path under page titles**: an artifact of the e2e fixture's temporary `HOME`. Real installs show `~/.backstage` because `routes/library.tsx:24` already uses `tildify`.
 - **Changing the base font size away from 13px**: 13px is the macOS system UI size and the right body size for a native-feeling desktop app. The problem is the sizes _around_ it, which plan 001 fixes.
 
 ## Follow-ups noted in review

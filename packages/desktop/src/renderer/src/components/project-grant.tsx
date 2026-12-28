@@ -1,4 +1,4 @@
-import type { ProjectDetail } from "@dark-matter/contracts";
+import type { ProjectDetail } from "@backstage/contracts";
 import { useMutation } from "@tanstack/react-query";
 import { OnOffSwitch } from "@/components/project-skills";
 import { useTRPC } from "@/lib/trpc";

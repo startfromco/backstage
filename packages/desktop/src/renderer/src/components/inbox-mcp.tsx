@@ -4,7 +4,7 @@ import type {
   InboxProjectMcpGroup,
   McpDefinition,
   ProjectMcpEntry,
-} from "@dark-matter/contracts";
+} from "@backstage/contracts";
 import { useMutation } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
 import { adoptTickedLabel, ReadOnlyReason, TickBox, useTicked } from "@/components/adopt-consent";
@@ -194,7 +194,7 @@ export function InboxUntrackedMcpServers({ groups }: { groups: InboxProjectMcpGr
       <div className="flex flex-col gap-1 pt-2">
         <h2 className="font-semibold text-heading">Untracked Project MCP Servers</h2>
         <Actions testId="inbox-untracked-mcp-actions" ticked={ticked} onAdopt={setAdopting}>
-          MCP Servers in a Project's own config that Dark Matter didn't write and git doesn't track. Tick the ones to
+          MCP Servers in a Project's own config that Backstage didn't write and git doesn't track. Tick the ones to
           Adopt: each moves into the Library and stays in the Project as Personal; inline secrets move into the
           keychain.
         </Actions>

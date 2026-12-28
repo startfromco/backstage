@@ -1,4 +1,4 @@
-import { InvalidImportSource } from "@dark-matter/contracts";
+import { InvalidImportSource } from "@backstage/contracts";
 
 /** What an Import was pointed at, before GitHub is asked anything. */
 export interface ImportSource {

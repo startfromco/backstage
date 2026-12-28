@@ -1,4 +1,4 @@
-import type { SkillDetail, SkillFileEntry } from "@dark-matter/contracts";
+import type { SkillDetail, SkillFileEntry } from "@backstage/contracts";
 import { File } from "@pierre/diffs/react";
 import { FileTree, useFileTree } from "@pierre/trees/react";
 import { useQuery } from "@tanstack/react-query";

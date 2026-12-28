@@ -2,7 +2,7 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { CoreFile } from "@dark-matter/contracts";
+import { CoreFile } from "@backstage/contracts";
 import { _electron, test as base, type ElectronApplication, expect, type Page } from "@playwright/test";
 import electronBinary from "electron";
 
@@ -64,9 +64,9 @@ export const test = base.extend<{
   preferences: [null, { option: true }],
 
   fixtureHome: async ({ firstRunDone, preferences }, use) => {
-    const root = await realpath(await mkdtemp(join(tmpdir(), "dark-matter-e2e-")));
+    const root = await realpath(await mkdtemp(join(tmpdir(), "backstage-e2e-")));
     const home = join(root, "home");
-    const libraryHome = join(home, ".dark-matter");
+    const libraryHome = join(home, ".backstage");
     await mkdir(home);
     if (firstRunDone || preferences) {
       await mkdir(libraryHome);
@@ -84,18 +84,18 @@ export const test = base.extend<{
       env: {
         ...agentFreeEnv(),
         HOME: home,
-        DARK_MATTER_HOME: libraryHome,
-        DARK_MATTER_CORE_ENTRY: coreEntry,
+        BACKSTAGE_HOME: libraryHome,
+        BACKSTAGE_CORE_ENTRY: coreEntry,
         // Never the real keychain in e2e tests.
-        DARK_MATTER_SECRETS: "memory",
+        BACKSTAGE_SECRETS: "memory",
         // Nor the machine's /etc and /Library.
-        DARK_MATTER_SYSTEM_ROOT: join(root, "system"),
+        BACKSTAGE_SYSTEM_ROOT: join(root, "system"),
         // Nor the real skills.sh (a test that searches passes its fake).
-        DARK_MATTER_SKILLS_SH_API: "http://127.0.0.1:9",
+        BACKSTAGE_SKILLS_SH_API: "http://127.0.0.1:9",
         // Nor npm, cursor.com or the machine's own Agent CLIs.
-        DARK_MATTER_NPM_REGISTRY: "http://127.0.0.1:9",
-        DARK_MATTER_CURSOR_API: "http://127.0.0.1:9",
-        DARK_MATTER_AGENT_BIN_PATH: join(root, "bin"),
+        BACKSTAGE_NPM_REGISTRY: "http://127.0.0.1:9",
+        BACKSTAGE_CURSOR_API: "http://127.0.0.1:9",
+        BACKSTAGE_AGENT_BIN_PATH: join(root, "bin"),
       },
       readCoreFile: async () => {
         try {

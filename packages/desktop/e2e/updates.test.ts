@@ -11,7 +11,7 @@ test("Check upstream finds an update, and the Updates list applies it with a dif
   const github = await startFakeGitHub(join(home, "..", "github"), "acme/skills", {
     "skills/pdf/SKILL.md": "---\nname: pdf\ndescription: Work with PDFs\n---\n# PDF tools\n",
   });
-  fixtureHome.env.DARK_MATTER_GITHUB_API = github.api;
+  fixtureHome.env.BACKSTAGE_GITHUB_API = github.api;
   try {
     const electronApp = await launchApp();
     const window = await electronApp.firstWindow();

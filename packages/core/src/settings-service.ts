@@ -1,5 +1,5 @@
-import type { ClientKind, SettingsFile } from "@dark-matter/contracts";
-import type { CoreServices } from "@dark-matter/contracts/router";
+import type { ClientKind, SettingsFile } from "@backstage/contracts";
+import type { CoreServices } from "@backstage/contracts/router";
 import type { ActivityLog } from "./activity";
 import type { Clock } from "./clock";
 import type { EventBus } from "./events";

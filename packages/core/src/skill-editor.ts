@@ -9,7 +9,7 @@ import {
   type SkillFilePath,
   type SkillFiles,
   SkillNotFound,
-} from "@dark-matter/contracts";
+} from "@backstage/contracts";
 import type { ActivityLog } from "./activity";
 import { writeFileAtomic } from "./atomic";
 import { type Library, splitKey } from "./library";

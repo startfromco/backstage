@@ -1,6 +1,6 @@
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ActivityEntry } from "@dark-matter/contracts";
+import type { ActivityEntry } from "@backstage/contracts";
 import { describe, expect, test } from "vitest";
 import { bootCore, connect, fakeClock, localTime, tempHome } from "./harness";
 
@@ -31,7 +31,7 @@ const dayFiles = async (libraryHome: string) => (await readdir(join(libraryHome,
 
 const boot = async (libraryHome: string, home: string, now: Date) => {
   const clock = fakeClock(now);
-  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { clock });
+  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { clock });
   return { clock, trpc: connect(core).trpc };
 };
 

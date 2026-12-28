@@ -1,5 +1,5 @@
 import { join, relative, sep } from "node:path";
-import { type LockedSkill, NotInLibrary, type ProjectRecord, type RepoSkills } from "@dark-matter/contracts";
+import { type LockedSkill, NotInLibrary, type ProjectRecord, type RepoSkills } from "@backstage/contracts";
 import { agentAdapters } from "./agents";
 import { deliveredName } from "./delivery";
 import { isRealDirectory } from "./fs-util";
@@ -8,7 +8,7 @@ import { COPY_FOLDER, lockEntry, type ProjectLockEntry, readProjectLock } from "
 import { scanProject } from "./scanner";
 
 /**
- * What's committed in a Project besides Dark Matter's own deliveries (#28):
+ * What's committed in a Project besides Backstage's own deliveries (#28):
  * Vendored Skills (shown, never changed) and `skills-lock.json` entries that
  * aren't Project Skills yet, offered for fulfilment from the Library.
  */

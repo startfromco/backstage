@@ -1,4 +1,4 @@
-import type { SchedulerStatus } from "@dark-matter/contracts";
+import type { SchedulerStatus } from "@backstage/contracts";
 import type { Clock } from "./clock";
 import { log } from "./log";
 import type { Notifier } from "./notifier";

@@ -1,8 +1,8 @@
 # Release packaging (ticket #47). Credentials come only from the environment
 # (CI secrets, see docs/release.md); with none set, the build is unsigned.
-appId: io.github.cypherkunp.darkmatter
-productName: Dark Matter
-copyright: Copyright © Dark Matter contributors
+appId: io.github.cypherkunp.backstage
+productName: Backstage
+copyright: Copyright © Backstage contributors
 directories:
   output: release
   buildResources: build
@@ -25,7 +25,7 @@ extraResources:
     to: core/node_modules
 # No auto-update channel: no update metadata, nothing published by the build.
 publish: null
-artifactName: dark-matter-${version}-${arch}.${ext}
+artifactName: backstage-${version}-${arch}.${ext}
 mac:
   icon: build/icon.icns
   category: public.app-category.developer-tools
@@ -42,9 +42,9 @@ mac:
 linux:
   icon: build/icon.png
   category: Development
-  maintainer: Dark Matter contributors
+  maintainer: Backstage contributors
   synopsis: One Library of Skills and MCP Servers for your coding Agents
   target:
     - AppImage
     - deb
-  executableName: dark-matter
+  executableName: backstage

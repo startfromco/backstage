@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { lstat, mkdir, readFile, readlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId } from "@dark-matter/contracts";
+import type { AgentId } from "@backstage/contracts";
 import { describe, expect, test } from "vitest";
 import { agentHome, gitRepo } from "./agent-home";
 import { bootCore, connect, tempHome } from "./harness";
@@ -21,7 +21,7 @@ const seedLibrary = async (libraryHome: string, skills: Record<string, { name?: 
 const setup = async (skills: Record<string, { name?: string; description?: string }> = { "local/pdf": {} }) => {
   const { home, libraryHome } = await tempHome();
   await seedLibrary(libraryHome, skills);
-  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
   const { trpc } = connect(core);
   /** A git repo confirmed as a Project with these Agents. */
   const project = async (dir: string, agents: AgentId[]) => {
@@ -97,7 +97,7 @@ describe("Project Skills as Links", () => {
 
     expect(await linkAt(join(app, ".agents/skills/pdf"))).toBeNull();
     expect(await linkAt(join(app, ".claude/skills/pdf"))).toBeNull();
-    expect(await excludeOf(app)).not.toContain("Dark Matter");
+    expect(await excludeOf(app)).not.toContain("Backstage");
     expect(await recorded()).toEqual({});
     expect(removed.skills).toEqual([]);
     expect(await trpc.project.skills.query({ path: app })).toEqual([]);
@@ -184,7 +184,7 @@ describe("Project Skills as Links", () => {
     ]);
   });
 
-  test("a folder Dark Matter didn't put there is never overwritten: adding is refused as a Name Conflict", async () => {
+  test("a folder Backstage didn't put there is never overwritten: adding is refused as a Name Conflict", async () => {
     const { libraryHome, trpc, project, fixture } = await setup({ "local/pdf": {}, "local/lint": {} });
     const api = await project("code/api", ["claude-code"]);
     const app = await project("code/app", ["claude-code"]);

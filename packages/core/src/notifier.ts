@@ -1,5 +1,5 @@
 import { EventEmitter, on } from "node:events";
-import type { CoreNotification } from "@dark-matter/contracts";
+import type { CoreNotification } from "@backstage/contracts";
 
 /** Shows OS notifications. The core can't (it has no Electron), so by default it asks the app. */
 export interface Notifier {

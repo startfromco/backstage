@@ -6,7 +6,7 @@ import {
   type SkillDetail,
   SkillName,
   SkillNotFound,
-} from "@dark-matter/contracts";
+} from "@backstage/contracts";
 import { parse as parseYaml } from "yaml";
 import { type Library, splitKey } from "./library";
 

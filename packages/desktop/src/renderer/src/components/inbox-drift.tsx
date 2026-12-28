@@ -1,4 +1,4 @@
-import type { DriftFinding, InboxDriftGroup } from "@dark-matter/contracts";
+import type { DriftFinding, InboxDriftGroup } from "@backstage/contracts";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { openList, openRow } from "@/components/list";
@@ -78,8 +78,8 @@ export function InboxDrift({ groups }: { groups: InboxDriftGroup[] }) {
       <div className="flex flex-col gap-1 pt-2">
         <h2 className="font-semibold text-heading">Drift</h2>
         <p className="text-muted-foreground text-body">
-          A Project's files no longer match what Dark Matter delivered. Restore puts them back; Accept updates the
-          Project to match the disk.
+          A Project's files no longer match what Backstage delivered. Restore puts them back; Accept updates the Project
+          to match the disk.
         </p>
       </div>
       {groups.map((group) => (

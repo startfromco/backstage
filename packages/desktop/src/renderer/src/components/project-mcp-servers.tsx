@@ -1,5 +1,5 @@
+import type { McpChangeInput, McpDeliveryMode, ProjectMcpServer } from "@backstage/contracts";
 import { Dialog } from "@base-ui/react/dialog";
-import type { McpChangeInput, McpDeliveryMode, ProjectMcpServer } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { KeyRound, Plus, TriangleAlert, Users } from "lucide-react";
 import { type ReactNode, useState } from "react";
@@ -292,7 +292,7 @@ function ProjectMcpServerRow({ path, server }: { path: string; server: ProjectMc
         >
           <p>
             Codex then loads this Project's whole <span className="font-mono">.codex/config.toml</span>, not just this
-            MCP Server. Dark Matter writes <span className="font-mono">trust_level = "trusted"</span> for it in{" "}
+            MCP Server. Backstage writes <span className="font-mono">trust_level = "trusted"</span> for it in{" "}
             <span className="font-mono">~/.codex/config.toml</span>.
           </p>
         </ConfirmDialog>
@@ -337,7 +337,7 @@ function AddMcpServersDialog({ path, added, onClose }: { path: string; added: st
           <Dialog.Description className="text-muted-foreground text-body">
             {mode === "personal"
               ? "Personal: written only where you see it, with its Secrets filled in, and never committed."
-              : "Shared: written into the Project's committed config, with env-var references only, so teammates get it without Dark Matter."}
+              : "Shared: written into the Project's committed config, with env-var references only, so teammates get it without Backstage."}
           </Dialog.Description>
           <div role="radiogroup" aria-label="Delivery" className="flex gap-2">
             {(["personal", "shared"] as const).map((option) => (
@@ -445,7 +445,7 @@ function AddMcpServersDialog({ path, added, onClose }: { path: string; added: st
 }
 
 /**
- * MCP entries in the Project Dark Matter didn't write: Vendored (read-only) and
+ * MCP entries in the Project Backstage didn't write: Vendored (read-only) and
  * untracked, which the user ticks to Adopt as Personal (nothing pre-selected,
  * ADR-0007). Ones that can't be adopted are read-only, with the reason.
  */

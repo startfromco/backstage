@@ -11,7 +11,7 @@ import type {
   InboxProjectGroup,
   InboxProjectMcpGroup,
   ScanResult,
-} from "@dark-matter/contracts";
+} from "@backstage/contracts";
 import { type AgentPathEnv, agentAdapters } from "./agents";
 import { homeRelative } from "./home-path";
 

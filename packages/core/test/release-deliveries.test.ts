@@ -1,7 +1,7 @@
 // biome-ignore-all lint/suspicious/noTemplateCurlyInString: `${secret:…}` is an MCP reference, not a template.
 import { lstat, mkdir, readFile, readlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId } from "@dark-matter/contracts";
+import type { AgentId } from "@backstage/contracts";
 import { describe, expect, test } from "vitest";
 import { memorySecrets } from "../src/index";
 import { agentHome, gitRepo } from "./agent-home";
@@ -38,7 +38,7 @@ const setup = async (keys: string[] = ["local/pdf", "local/docx"]) => {
       ["linear.Authorization", "lin_real"],
     ]),
   );
-  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { secrets });
+  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { secrets });
   const { trpc } = connect(core);
   await allowAdoptEverywhere(trpc);
   const project = async (dir: string, agents: AgentId[] = ["claude-code"]) => {

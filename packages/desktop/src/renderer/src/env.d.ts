@@ -1,7 +1,7 @@
-import type { DarkMatterBridge } from "../../shared/bridge";
+import type { BackstageBridge } from "../../shared/bridge";
 
 declare global {
   interface Window {
-    darkMatter: DarkMatterBridge;
+    backstage: BackstageBridge;
   }
 }

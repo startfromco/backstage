@@ -16,7 +16,7 @@ import {
   type StarredSourcesFile,
   type StarSkillInput,
   type StarSourceInput,
-} from "@dark-matter/contracts";
+} from "@backstage/contracts";
 import type { ActivityLog } from "./activity";
 import type { Clock } from "./clock";
 import { GitHubNotFound, type GitHubSession } from "./github";

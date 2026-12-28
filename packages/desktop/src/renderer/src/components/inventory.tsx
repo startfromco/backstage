@@ -1,4 +1,4 @@
-import { type AgentId, type InventoryGroup, type InventoryItem, readOnlyReasonText } from "@dark-matter/contracts";
+import { type AgentId, type InventoryGroup, type InventoryItem, readOnlyReasonText } from "@backstage/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { Lock } from "lucide-react";
 import { openList, openRow } from "@/components/list";

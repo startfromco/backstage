@@ -1,4 +1,4 @@
-import type { SkillsShListing } from "@dark-matter/contracts";
+import type { SkillsShListing } from "@backstage/contracts";
 import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, ChevronRight, Download } from "lucide-react";
@@ -51,7 +51,7 @@ function RateLimitNotice({ until }: { until: string }) {
   const seconds = Math.max(0, Math.ceil((Date.parse(until) - now) / 1000));
   return (
     <p data-testid="skills-sh-rate-limited" className="text-muted-foreground text-body">
-      skills.sh allows 30 searches a minute, so Dark Matter is pausing for a moment.
+      skills.sh allows 30 searches a minute, so Backstage is pausing for a moment.
       {seconds > 0 ? ` Search again in ${seconds} s.` : " Search again now."}
     </p>
   );

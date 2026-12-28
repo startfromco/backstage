@@ -1,4 +1,4 @@
-import type { SkillDetail, SkillProjectUse } from "@dark-matter/contracts";
+import type { SkillDetail, SkillProjectUse } from "@backstage/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { CopyActions, CopyStateBadge, useProjectSkillChanges, useResolveConflict } from "@/components/copy-actions";

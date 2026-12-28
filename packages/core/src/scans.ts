@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type ActivityClient, type ProjectMcpEntry, ScanResult, type ScanStatus } from "@dark-matter/contracts";
+import { type ActivityClient, type ProjectMcpEntry, ScanResult, type ScanStatus } from "@backstage/contracts";
 import type { ActivityLog } from "./activity";
 import { type AdoptGate, defaultAdoptGate, withAdoptability } from "./adopt-permissions";
 import { type AgentPathEnv, agentAdapters } from "./agents";
@@ -12,7 +12,7 @@ export interface ScansOptions {
   activity: ActivityLog;
   /** Confirmed Projects by absolute path, read at the start of each Scan. */
   projectPaths?: () => readonly string[];
-  /** A Project's MCP entries Dark Matter didn't deliver (#39 carry-over), recorded with the Scan. */
+  /** A Project's MCP entries Backstage didn't deliver (#39 carry-over), recorded with the Scan. */
   projectMcp?: (path: string) => Promise<ProjectMcpEntry[]>;
   /** Folders never suggested as Projects (the Library). */
   exclude?: readonly string[];

@@ -44,7 +44,7 @@ const setup = async (cursor: string | null = "3.2.0") => {
   );
   const clock = fakeClock(new Date("2026-12-02T10:00:00Z"));
   const core = await bootCore(
-    { HOME: home, DARK_MATTER_HOME: libraryHome },
+    { HOME: home, BACKSTAGE_HOME: libraryHome },
     { clock, agentVersions: { npmRegistry: releases.api, cursorApi: releases.api, binPath: [bin] } },
   );
   const { trpc } = connect(core);

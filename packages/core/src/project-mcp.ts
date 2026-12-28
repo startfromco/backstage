@@ -19,8 +19,8 @@ import {
   type ProjectRecord,
   type ProjectsFile,
   SecretInUse,
-} from "@dark-matter/contracts";
-import type { CoreServices } from "@dark-matter/contracts/router";
+} from "@backstage/contracts";
+import type { CoreServices } from "@backstage/contracts/router";
 import type { ActivityLog, Wrote } from "./activity";
 import { type AdoptGate, defaultAdoptGate } from "./adopt-permissions";
 import { type AgentPathEnv, agentAdapters } from "./agents";
@@ -427,7 +427,7 @@ export class ProjectMcpService {
                 const secret = secretOf.get(variable);
                 return secret ? `\${secret:${secret}}` : ref;
               });
-            // An env or header value still as Dark Matter wrote it goes back to the Library's own value (story 98
+            // An env or header value still as Backstage wrote it goes back to the Library's own value (story 98
             // turned literals into references too), so pulling never loses a literal or a Secret reference.
             const original = definitionOf(stored);
             const written = sharedDefinition(original);

@@ -1,5 +1,5 @@
 {
-  "name": "dark-matter",
+  "name": "backstage",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.31.0",
@@ -8,7 +8,7 @@
     "pnpm": ">=12.21"
   },
   "scripts": {
-    "dev": "pnpm --filter @dark-matter/core build && pnpm --filter @dark-matter/desktop dev",
+    "dev": "pnpm --filter @backstage/core build && pnpm --filter @backstage/desktop dev",
     "build": "pnpm -r build",
     "lint": "biome ci .",
     "format": "biome check --write .",
@@ -16,8 +16,8 @@
     "knip": "knip",
     "prepare": "git config core.hooksPath .githooks",
     "test": "vitest run && node --test \"scripts/*.test.mjs\"",
-    "test:e2e": "pnpm --filter @dark-matter/desktop test:e2e",
-    "package": "pnpm build && pnpm --filter @dark-matter/desktop package"
+    "test:e2e": "pnpm --filter @backstage/desktop test:e2e",
+    "package": "pnpm build && pnpm --filter @backstage/desktop package"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

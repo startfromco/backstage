@@ -8,7 +8,7 @@ import {
   type SkillsShListing,
   type SkillsShSearch,
   SourceUnreachable,
-} from "@dark-matter/contracts";
+} from "@backstage/contracts";
 import { z } from "zod";
 import { trimTrailingSlashes } from "./base-url";
 import type { Clock } from "./clock";
@@ -22,9 +22,9 @@ export interface SkillsShOptions {
   api?: string;
 }
 
-/** The core's skills.sh options from its environment: `DARK_MATTER_SKILLS_SH_API` points it at a fake. */
-export const skillsShOptionsFrom = (env: { DARK_MATTER_SKILLS_SH_API?: string | undefined }): SkillsShOptions =>
-  env.DARK_MATTER_SKILLS_SH_API ? { api: env.DARK_MATTER_SKILLS_SH_API } : {};
+/** The core's skills.sh options from its environment: `BACKSTAGE_SKILLS_SH_API` points it at a fake. */
+export const skillsShOptionsFrom = (env: { BACKSTAGE_SKILLS_SH_API?: string | undefined }): SkillsShOptions =>
+  env.BACKSTAGE_SKILLS_SH_API ? { api: env.BACKSTAGE_SKILLS_SH_API } : {};
 
 const SKILLS_SH = "https://skills.sh";
 /** skills.sh's public `/api/search` allows 30 requests a minute per IP (#4), then answers 429 with Retry-After: 60. */
@@ -106,7 +106,7 @@ export class SkillsSh {
     let response: Response;
     try {
       response = await fetch(url, {
-        headers: { Accept: "application/json", "User-Agent": "dark-matter" },
+        headers: { Accept: "application/json", "User-Agent": "backstage" },
         signal: AbortSignal.timeout(20_000),
       });
     } catch (error) {

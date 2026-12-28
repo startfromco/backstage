@@ -23,7 +23,7 @@ export const readOnlyReasonText = (reason: InventoryReadOnlyReason, owner: Agent
     case "agentConfigGuard":
       return "The Agent Config Guard is on, so no MCP Server can be adopted. Turn it off in Settings to move it.";
     case "agentManaged":
-      return `${agentName(owner)} installs and controls it, so Dark Matter can't move it.`;
+      return `${agentName(owner)} installs and controls it, so Backstage can't move it.`;
     case "vendored":
       return "Committed in the repo, so it stays as it is.";
   }

@@ -1,4 +1,4 @@
-import type { AdoptPermissionKind, AgentId } from "@dark-matter/contracts";
+import type { AdoptPermissionKind, AgentId } from "@backstage/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { OnOffSwitch } from "@/components/project-skills";
 import { agentName } from "@/lib/agents";
@@ -56,8 +56,8 @@ export function AgentsSettings() {
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="font-medium text-body">{guardLabel}</span>
           <p className="text-muted-foreground text-meta">
-            Dark Matter won't change an Agent's global config: no turning off Agent-managed Skills or MCP Servers, and
-            no moving MCP Servers into the Library. What it delivers into Projects isn't affected.
+            Backstage won't change an Agent's global config: no turning off Agent-managed Skills or MCP Servers, and no
+            moving MCP Servers into the Library. What it delivers into Projects isn't affected.
           </p>
         </div>
         <OnOffSwitch

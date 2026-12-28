@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { type McpDefinition, McpNotTranslatable } from "@dark-matter/contracts";
+import { type McpDefinition, McpNotTranslatable } from "@backstage/contracts";
 import { claudeJsonFile, codexDir, opencodeDir } from "./agent-dirs";
 import type { AgentPathEnv } from "./agents";
 import { jsonc, readConfigText, toml } from "./config-edit";
@@ -23,7 +23,7 @@ export interface McpEntry {
  * Translating a Library definition back into the Agent's format (#38) belongs here too.
  */
 export interface AgentMcp {
-  /** The global config file, absolute. Dark Matter only ever removes from it (ADR-0002). */
+  /** The global config file, absolute. Backstage only ever removes from it (ADR-0002). */
   globalFile(env: AgentPathEnv): Promise<string>;
   format: "json" | "toml";
   /** The MCP Servers a parsed config declares. Entries of unknown shape are skipped. */
@@ -383,7 +383,7 @@ export const codexMcp: AgentMcp = {
   globalFile: async (env) => join(codexDir(env), "config.toml"),
   format: "toml",
   servers: (config) => entriesOf(isObj(config) ? config.mcp_servers : undefined, ["mcp_servers"], codexEntry),
-  // Loaded only once the Project is trusted in Codex; Dark Matter never trusts it for you.
+  // Loaded only once the Project is trusted in Codex; Backstage never trusts it for you.
   personal: async (project) => codexProjectTarget(project),
   shared: async (project) => codexProjectTarget(project),
   read: codexEntry,

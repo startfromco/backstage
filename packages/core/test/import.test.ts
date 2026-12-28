@@ -23,7 +23,7 @@ const setup = async (
   const secrets = memorySecrets();
   if (options.pat) secrets.values.set("github-pat", options.pat);
   const core = await bootCore(
-    { HOME: home, DARK_MATTER_HOME: libraryHome },
+    { HOME: home, BACKSTAGE_HOME: libraryHome },
     { secrets, github: { api: github.api, ghToken: async () => options.ghToken ?? null } },
   );
   const { trpc } = connect(core);

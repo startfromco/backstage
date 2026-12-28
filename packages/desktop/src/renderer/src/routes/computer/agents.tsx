@@ -1,4 +1,4 @@
-import type { AgentCard, AgentVersion } from "@dark-matter/contracts";
+import type { AgentCard, AgentVersion } from "@backstage/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";

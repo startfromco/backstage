@@ -1,6 +1,6 @@
 import { lstat, mkdir, readFile, readlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId } from "@dark-matter/contracts";
+import type { AgentId } from "@backstage/contracts";
 import { describe, expect, test } from "vitest";
 import { agentHome, gitRepo } from "./agent-home";
 import { bootCore, connect, tempHome } from "./harness";
@@ -20,7 +20,7 @@ const seedLibrary = async (libraryHome: string, skills: Record<string, { name?: 
 const setup = async (skills: Record<string, { name?: string }> = { "local/pdf": {}, "local/docx": {} }) => {
   const { home, libraryHome } = await tempHome();
   await seedLibrary(libraryHome, skills);
-  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
   const { trpc } = connect(core);
   const project = async (dir: string, agents: AgentId[] = ["claude-code"]) => {
     const path = await gitRepo(home, dir);
@@ -180,7 +180,7 @@ describe("Collections", () => {
     });
     const app = await project("code/app", ["claude-code"]);
     await trpc.project.addSkills.mutate({ skills: [{ path: app, key: "local/pdf" }] });
-    // A folder Dark Matter didn't put there, where docx would go.
+    // A folder Backstage didn't put there, where docx would go.
     await fixture.skill(join(app, ".claude/skills/docx"), { name: "docx", description: "hand-made" });
     await trpc.collections.create.mutate({
       name: "kit",
@@ -231,7 +231,7 @@ describe("Collections", () => {
     const plan = await trpc.namespace.plan.query({ from: "local", to: "me/mine" });
     expect(plan.steps).toContainEqual({
       kind: "editFile",
-      path: "~/.dark-matter/settings.json",
+      path: "~/.backstage/settings.json",
       change: "re-key renamed Skills in 1 Collection",
     });
     await trpc.namespace.rename.mutate({ from: "local", to: "me/mine", planId: plan.planId });

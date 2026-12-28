@@ -10,7 +10,7 @@ import {
   type ProjectRecord,
   type ProjectsFile,
   UnknownFinding,
-} from "@dark-matter/contracts";
+} from "@backstage/contracts";
 import type { ActivityLog } from "./activity";
 import { copyMode, type DeliveryTarget, deliveredName, linkMode } from "./delivery";
 import type { EventBus } from "./events";

@@ -1,4 +1,4 @@
-import type { AgentId, PendingRequest, RequestReason } from "@dark-matter/contracts";
+import type { AgentId, PendingRequest, RequestReason } from "@backstage/contracts";
 import { useMutation } from "@tanstack/react-query";
 import { openList, openRow } from "@/components/list";
 import { StatusDot } from "@/components/status-dot";

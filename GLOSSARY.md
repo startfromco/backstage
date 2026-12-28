@@ -1,6 +1,6 @@
-# Dark Matter
+# Backstage
 
-Dark Matter is a desktop manager and controller for the Agent Skills and MCP Servers that coding agents load, across a whole computer.
+Backstage is a desktop manager and controller for the Agent Skills and MCP Servers that coding agents load, across a whole computer.
 
 ## Language
 
@@ -19,13 +19,13 @@ A coding agent product that loads Skills and MCP Servers: in v1, Claude Code, Cu
 _Avoid_: Client, assistant, harness
 
 **Project**:
-A codebase folder on disk that you Onboarded, whose Agents get their own set of Skills and MCP Servers. Dark Matter never makes a folder a Project on its own.
+A codebase folder on disk that you Onboarded, whose Agents get their own set of Skills and MCP Servers. Backstage never makes a folder a Project on its own.
 _Avoid_: Workspace, repo
 
-### Dark Matter's own concepts
+### Backstage's own concepts
 
 **Library**:
-The single canonical store of Skills and MCP Server definitions that Dark Matter owns, at `~/.dark-matter`.
+The single canonical store of Skills and MCP Server definitions that Backstage owns, at `~/.backstage`.
 _Avoid_: Vault, cache, registry
 
 **Adopt**:
@@ -41,7 +41,7 @@ The one Agent a skill folder or MCP config belongs to, decided by its path (`~/.
 _Avoid_: Reader, source Agent
 
 **Agent Config Guard**:
-A setting, on by default, that stops Dark Matter editing any Agent's global config: no turning Agent-managed Skills or MCP Servers off, and no Adopting any MCP Server, Global or untracked in a Project. Delivering Project Skills and Project MCP Servers isn't affected. In Settings its switch reads "Never edit Agent config files".
+A setting, on by default, that stops Backstage editing any Agent's global config: no turning Agent-managed Skills or MCP Servers off, and no Adopting any MCP Server, Global or untracked in a Project. Delivering Project Skills and Project MCP Servers isn't affected. In Settings its switch reads "Never edit Agent config files".
 _Avoid_: Read-only mode, safe mode
 
 **Import**:
@@ -61,7 +61,7 @@ A Project MCP Server written only where you see it (Claude Code's local scope, o
 _Avoid_: Local, private, Link
 
 **Shared**:
-A Project MCP Server written into the Project's committed config files, so teammates get it without Dark Matter. Its Secrets appear only as environment-variable references.
+A Project MCP Server written into the Project's committed config files, so teammates get it without Backstage. Its Secrets appear only as environment-variable references.
 _Avoid_: Team, public, Copy
 
 **Secret**:
@@ -73,7 +73,7 @@ A Project Skill delivered as a symlink from the Project's skill folder to the Li
 _Avoid_: Shortcut, alias, mount
 
 **Copy**:
-A Project Skill delivered as real files in the Project, committed and recorded in the Project's `skills-lock.json`, so teammates get it without Dark Matter.
+A Project Skill delivered as real files in the Project, committed and recorded in the Project's `skills-lock.json`, so teammates get it without Backstage.
 _Avoid_: Vendor, snapshot, clone
 
 **On / Off**:
@@ -81,35 +81,35 @@ The two states of a Project Skill or Project MCP Server. On means it's delivered
 _Avoid_: Enabled/disabled, active/inactive
 
 **Agent-managed Skill**:
-A Skill an Agent installs and controls itself (a plugin Skill, a built-in or a bundled Skill), which Dark Matter can't move and can only turn off through the Agent's own settings, while the Agent Config Guard is off.
+A Skill an Agent installs and controls itself (a plugin Skill, a built-in or a bundled Skill), which Backstage can't move and can only turn off through the Agent's own settings, while the Agent Config Guard is off.
 _Avoid_: System skill, plugin skill, built-in
 
 **Agent-managed MCP Server**:
-An MCP Server an Agent provides and controls itself (a plugin server, a connector, a built-in, or one set by the Agent's team or cloud admin), which Dark Matter can't move and can only turn off through the Agent's own settings, while the Agent Config Guard is off.
+An MCP Server an Agent provides and controls itself (a plugin server, a connector, a built-in, or one set by the Agent's team or cloud admin), which Backstage can't move and can only turn off through the Agent's own settings, while the Agent Config Guard is off.
 _Avoid_: System server, connector, plugin server
 
 **Global Skill**:
-A Skill sitting in an Agent's global folder, so every Project sees it. Dark Matter never creates one, and offers to Adopt it when its Owning Agent's Adopt Permission allows.
+A Skill sitting in an Agent's global folder, so every Project sees it. Backstage never creates one, and offers to Adopt it when its Owning Agent's Adopt Permission allows.
 _Avoid_: User skill, personal skill
 
 **Global MCP Server**:
-An MCP Server declared in an Agent's global config, so every Project sees it. Dark Matter never creates one, and offers to Adopt it when its Owning Agent's Adopt Permission allows and the Agent Config Guard is off.
+An MCP Server declared in an Agent's global config, so every Project sees it. Backstage never creates one, and offers to Adopt it when its Owning Agent's Adopt Permission allows and the Agent Config Guard is off.
 _Avoid_: User server, personal server
 
 **Vendored Skill**:
-A Skill that is committed in a Project but that Dark Matter didn't create as a Copy. Dark Matter shows it but leaves it alone.
+A Skill that is committed in a Project but that Backstage didn't create as a Copy. Backstage shows it but leaves it alone.
 _Avoid_: Tracked skill, checked-in skill
 
 **Untracked Project Skill**:
-A Skill in one of a Project's Agent folders (`.agents/skills`, `.claude/skills`, …) that isn't committed and that Dark Matter didn't put there. It waits in the Inbox to Adopt; one in the Project's `.agents/skills` can always be adopted, one in an Agent's own folder only when that Agent's Adopt Permission allows. Shown as "Untracked Project Skill".
+A Skill in one of a Project's Agent folders (`.agents/skills`, `.claude/skills`, …) that isn't committed and that Backstage didn't put there. It waits in the Inbox to Adopt; one in the Project's `.agents/skills` can always be adopted, one in an Agent's own folder only when that Agent's Adopt Permission allows. Shown as "Untracked Project Skill".
 _Avoid_: Untracked skill (alone), local skill, loose skill
 
 **Untracked Project MCP Server**:
-An MCP Server entry in a Project's config (or Claude Code's local scope for it) that isn't committed and that Dark Matter didn't write. Adopt moves it into the Library and puts it back as Personal, when its Owning Agent's MCP Adopt Permission allows and the Agent Config Guard is off.
+An MCP Server entry in a Project's config (or Claude Code's local scope for it) that isn't committed and that Backstage didn't write. Adopt moves it into the Library and puts it back as Personal, when its Owning Agent's MCP Adopt Permission allows and the Agent Config Guard is off.
 _Avoid_: Local server, loose server
 
 **Vendored MCP Server**:
-An MCP Server committed in a Project's config files that Dark Matter didn't write as Shared. Dark Matter shows it but leaves it alone.
+An MCP Server committed in a Project's config files that Backstage didn't write as Shared. Backstage shows it but leaves it alone.
 _Avoid_: Tracked server, checked-in server
 
 **Scan**:
@@ -121,7 +121,7 @@ A Scan that runs automatically each day at a configurable time and tells you abo
 _Avoid_: Cron, background sync
 
 **Suggested Project**:
-A git repo that some Agent's history shows was worked in, which Dark Matter offers for you to Onboard. A folder inside a dot-folder (like `~/.config` or `~/.t3`) or an Agent's own config folder is never one. It becomes a Project only when you Onboard it; nothing is chosen for you.
+A git repo that some Agent's history shows was worked in, which Backstage offers for you to Onboard. A folder inside a dot-folder (like `~/.config` or `~/.t3`) or an Agent's own config folder is never one. It becomes a Project only when you Onboard it; nothing is chosen for you.
 _Avoid_: Detected project, recent workspace
 
 **Onboard**:
@@ -137,7 +137,7 @@ The screen that collects everything still waiting on your decision: Scan finding
 _Avoid_: Notifications, queue, review list
 
 **Request**:
-A change an Agent (over MCP) or the CLI asks Dark Matter to make, shown first as a plan, then approved or denied by you in the app, unless a Grant covers it. A pending Request expires after 24 hours.
+A change an Agent (over MCP) or the CLI asks Backstage to make, shown first as a plan, then approved or denied by you in the app, unless a Grant covers it. A pending Request expires after 24 hours.
 _Avoid_: Proposal, ticket, permission prompt
 
 **Grant**:
@@ -161,7 +161,7 @@ The grouping a Library Skill belongs to, derived from its Source as `owner/repo`
 _Avoid_: Category, folder, tag, Collection
 
 **Source**:
-Where a Skill came from: a GitHub repo, a skills.sh listing (which resolves to a repo), a Local Source, or local when Dark Matter can't tell.
+Where a Skill came from: a GitHub repo, a skills.sh listing (which resolves to a repo), a Local Source, or local when Backstage can't tell.
 _Avoid_: Origin, upstream, registry
 
 **Modified**:
@@ -189,5 +189,5 @@ Two Library Skills with the same name that are both wanted in the same Agent ski
 _Avoid_: Collision, duplicate
 
 **Activity Log**:
-The record of every change Dark Matter makes, every Scan and update check, and every failure, showing which client asked for it (the app, the CLI, an Agent over MCP, or the Scheduled Scan). It's kept for a configurable period, 30 days by default, and is history only: nothing is undone from it.
+The record of every change Backstage makes, every Scan and update check, and every failure, showing which client asked for it (the app, the CLI, an Agent over MCP, or the Scheduled Scan). It's kept for a configurable period, 30 days by default, and is history only: nothing is undone from it.
 _Avoid_: History, audit log, events

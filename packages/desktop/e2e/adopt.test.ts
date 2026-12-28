@@ -20,7 +20,7 @@ test("Adopt moves one Global Skill into the Library after a dry-run plan", async
   const plan = window.getByRole("dialog", { name: "Adopt 1 Skill" });
   await expect(plan).toContainText("stops being visible to every Agent everywhere");
   await expect(plan).toContainText("~/.claude/skills/pdf");
-  await expect(plan).toContainText("~/.dark-matter/skills/local/pdf");
+  await expect(plan).toContainText("~/.backstage/skills/local/pdf");
   await plan.getByRole("button", { name: "Adopt", exact: true }).click();
 
   await expect(window.getByTestId("inbox-empty")).toBeVisible();

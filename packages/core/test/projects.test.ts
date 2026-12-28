@@ -7,7 +7,7 @@ import { bootCore, connect, tempHome } from "./harness";
 
 const setup = async () => {
   const { home, libraryHome } = await tempHome();
-  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
   return {
     home,
     libraryHome,
@@ -101,7 +101,7 @@ describe("Suggested Projects", () => {
     const { home, libraryHome } = await tempHome();
     const codex = await gitRepo(home, "alt/codex");
     await agentHistory(home).claudeJson([codex]);
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome, CODEX_HOME: codex });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome, CODEX_HOME: codex });
     const { trpc } = connect(core);
 
     await trpc.scan.run.mutate();
@@ -117,7 +117,7 @@ describe("Suggested Projects", () => {
     await history.cursorWorkspaces([pathToFileURL(app).href]);
     await history.opencodeProjects([app]);
     await history.codexSession(app);
-    const except = [".dark-matter/state", ".dark-matter/activity"];
+    const except = [".backstage/state", ".backstage/activity"];
     const before = await snapshotTree(home, except);
 
     await trpc.scan.run.mutate();
@@ -139,7 +139,7 @@ describe("Suggested Projects", () => {
 describe("Dismissing a Suggested Project", () => {
   test("persists in settings.json and survives a new Scan and a restart", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
+    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
     const app = await gitRepo(home, "code/app");
     const api = await gitRepo(home, "code/api");
     await agentHistory(home).claudeJson([app, api]);
@@ -159,7 +159,7 @@ describe("Dismissing a Suggested Project", () => {
     expect((await first.activity.list.query()).entries[0]).toMatchObject({
       action: "project.dismiss",
       subjects: [{ kind: "project", id: app }],
-      filesWritten: ["~/.dark-matter/settings.json"],
+      filesWritten: ["~/.backstage/settings.json"],
     });
 
     await firstCore.stop();
@@ -198,7 +198,7 @@ describe("Confirming a Project", () => {
     expect((await trpc.activity.list.query()).entries[0]).toMatchObject({
       action: "project.onboard",
       subjects: [{ kind: "project", id: app }],
-      filesWritten: ["~/.dark-matter/projects.json"],
+      filesWritten: ["~/.backstage/projects.json"],
     });
   });
 

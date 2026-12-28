@@ -1,5 +1,5 @@
+import type { SkillDetail } from "@backstage/contracts";
 import { Tabs } from "@base-ui/react/tabs";
-import type { SkillDetail } from "@dark-matter/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { FolderOpen, Plus, Trash2 } from "lucide-react";
@@ -56,7 +56,7 @@ function SkillHeader({ skill }: { skill: SkillDetail }) {
         </p>
       </div>
       <CheckUpstreamButton skill={skill} />
-      <Button size="sm" variant="outline" onClick={() => void window.darkMatter.openFolder(skill.path)}>
+      <Button size="sm" variant="outline" onClick={() => void window.backstage.openFolder(skill.path)}>
         <FolderOpen />
         Reveal in Finder
       </Button>

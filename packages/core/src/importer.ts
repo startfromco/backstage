@@ -15,8 +15,8 @@ import {
   NotInLibrary,
   type PlanStep,
   SourceUnreachable,
-} from "@dark-matter/contracts";
-import type { CoreServices } from "@dark-matter/contracts/router";
+} from "@backstage/contracts";
+import type { CoreServices } from "@backstage/contracts/router";
 import { installSkills, isDiagnostic, resolveSource, type SkillSource } from "skills";
 import type { ActivityLog } from "./activity";
 import { GITHUB_PAT_SECRET, type GitHubAccess, type GitHubSession } from "./github";

@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { DriftFinding, Inbox, Overview, OverviewAlert, ProjectSkill, ScanResult } from "@dark-matter/contracts";
+import type { DriftFinding, Inbox, Overview, OverviewAlert, ProjectSkill, ScanResult } from "@backstage/contracts";
 import { agentAdapters } from "./agents";
 import { homeRelative } from "./home-path";
 

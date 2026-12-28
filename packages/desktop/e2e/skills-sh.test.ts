@@ -24,8 +24,8 @@ test("⌘K starts a skills.sh search; Get Imports the listing and offers Add to 
     { source: "acme/skills", skillId: "pdf", installs: 1200 },
     { source: "acme/skills", skillId: "xlsx", installs: 3 },
   ]);
-  fixtureHome.env.DARK_MATTER_GITHUB_API = github.api;
-  fixtureHome.env.DARK_MATTER_SKILLS_SH_API = skillsSh.api;
+  fixtureHome.env.BACKSTAGE_GITHUB_API = github.api;
+  fixtureHome.env.BACKSTAGE_SKILLS_SH_API = skillsSh.api;
   const app = join(home, "code", "app");
   await mkdir(app, { recursive: true });
   execFileSync("git", ["init", "--quiet", app]);

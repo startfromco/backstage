@@ -1,4 +1,4 @@
-import type { SkillDetail } from "@dark-matter/contracts";
+import type { SkillDetail } from "@backstage/contracts";
 import type { ComponentType } from "react";
 import { SkillExplorer } from "./skill-explorer";
 import { SkillFiles } from "./skill-files";

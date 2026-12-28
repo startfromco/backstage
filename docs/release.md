@@ -1,4 +1,4 @@
-# Releasing Dark Matter
+# Releasing Backstage
 
 Pushing a version tag builds the release packages and attaches them to a **draft** GitHub release:
 
@@ -28,14 +28,14 @@ With `CSC_LINK` and `CSC_KEY_PASSWORD` set, the app is signed with the hardened 
 
 ```sh
 CSC_IDENTITY_AUTO_DISCOVERY=false pnpm package            # unsigned packages for this OS, in packages/desktop/release/
-pnpm --filter @dark-matter/desktop package --mac --dir   # just the .app, after pnpm build
+pnpm --filter @backstage/desktop package --mac --dir   # just the .app, after pnpm build
 ```
 
 To smoke-test a packaged app, point the Playwright test at its executable:
 
 ```sh
 cd packages/desktop
-DARK_MATTER_PACKAGED_APP="$PWD/release/mac-arm64/Dark Matter.app/Contents/MacOS/Dark Matter" \
+BACKSTAGE_PACKAGED_APP="$PWD/release/mac-arm64/Backstage.app/Contents/MacOS/Backstage" \
   pnpm exec playwright test e2e/packaged.test.ts
 ```
 

@@ -1,6 +1,6 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId, Domain } from "@dark-matter/contracts";
+import type { AgentId, Domain } from "@backstage/contracts";
 import { describe, expect, test } from "vitest";
 import { agentHome, gitRepo } from "./agent-home";
 import { fakeGitHub, skillMd } from "./fake-github";
@@ -30,7 +30,7 @@ const setup = async (skills: Record<string, string> = { "acme/skills/pdf": "pdf"
   const { home, libraryHome } = await tempHome();
   await seedLibrary(libraryHome, skills);
   const clock = fakeClock(start);
-  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { clock });
+  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { clock });
   const { trpc } = connect(core);
   const project = async (dir: string, agents: AgentId[] = ["codex"]) => {
     const path = await gitRepo(home, dir);
@@ -169,7 +169,7 @@ describe("the Outdated card", () => {
   test("also counts Library Skills with an upstream update waiting, linking to Updates", async () => {
     const { home, libraryHome } = await tempHome();
     const github = await fakeGitHub();
-    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { github: { api: github.api } });
+    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { github: { api: github.api } });
     const { trpc } = connect(core);
     const repo = await github.repo("acme/skills", { "skills/pdf/SKILL.md": skillMd("pdf", "Work with PDFs") });
     const preview = await trpc.importer.preview.query({ input: "acme/skills" });
