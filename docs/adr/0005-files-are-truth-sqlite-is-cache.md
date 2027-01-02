@@ -1,6 +1,6 @@
 # Files are the source of truth; SQLite is a disposable cache
 
-Everything Backstage knows is either already on disk where it doesn't own it, or is intent that exists nowhere else. Examples of the first are Skill folders, Links and Copies, each Project's `skills-lock.json`, Agent configs and the `skills` CLI's lock files. Examples of the second are which Projects you confirmed, an Off Project Skill, your Favourites and your settings. We keep **all owned intent in small, human-readable JSON files under `~/.backstage`**. SQLite (`state/backstage.db`) holds only data derived from those files and from disk, plus ephemeral results. The invariant is: **deleting `~/.backstage/state/` loses nothing; the next start rebuilds it.** We chose this over keeping intent in SQLite for three reasons. The db never becomes precious, so it needs no backups. Every piece of state can be read, diffed and repaired with a text editor. And the layout stays git-friendly for a later device sync.
+Everything Dark Matter knows is either already on disk where it doesn't own it, or is intent that exists nowhere else. Examples of the first are Skill folders, Links and Copies, each Project's `skills-lock.json`, Agent configs and the `skills` CLI's lock files. Examples of the second are which Projects you confirmed, an Off Project Skill, your Favourites and your settings. We keep **all owned intent in small, human-readable JSON files under `~/.dark-matter`**. SQLite (`state/dark-matter.db`) holds only data derived from those files and from disk, plus ephemeral results. The invariant is: **deleting `~/.dark-matter/state/` loses nothing; the next start rebuilds it.** We chose this over keeping intent in SQLite for three reasons. The db never becomes precious, so it needs no backups. Every piece of state can be read, diffed and repaired with a text editor. And the layout stays git-friendly for a later device sync.
 
 ## Where each thing lives
 
@@ -11,7 +11,7 @@ Everything Backstage knows is either already on disk where it doesn't own it, or
 | `settings.json` | Preferences (Scheduled Scan time, login item, trash and Activity Log retention, theme, sidebar width), Favourites (Skills and Sources), ignored Inbox findings, and dismissed Suggested Projects. |
 | `activity/YYYY-MM-DD.jsonl` | The Activity Log: append-only, with files older than the retention setting deleted (default 30 days). |
 | OS keychain | Secrets and the GitHub PAT. |
-| `state/backstage.db` | Cache only: Scan results, Inbox findings, Sources grouped from the lock, update-check results (last head seen, rate limit, auth status), hash and mtime caches, and the Activity Log index. |
+| `state/dark-matter.db` | Cache only: Scan results, Inbox findings, Sources grouped from the lock, update-check results (last head seen, rate limit, auth status), hash and mtime caches, and the Activity Log index. |
 
 MCP Server state follows the same rule (ADR-0002 amendment): Library MCP Server definitions and Project MCP Servers are owned intent, so they live in files, not the db.
 

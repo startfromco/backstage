@@ -20,8 +20,8 @@ import {
   type ProjectSkills,
   type ProjectsFile,
   SkillNotFound,
-} from "@backstage/contracts";
-import type { CoreServices } from "@backstage/contracts/router";
+} from "@dark-matter/contracts";
+import type { CoreServices } from "@dark-matter/contracts/router";
 import type { ActivityLog, Wrote } from "./activity";
 import type { KeepLink, KeepLinks } from "./adopt";
 import { type AgentAdapter, agentAdapters } from "./agents";

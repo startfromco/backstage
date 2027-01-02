@@ -7,7 +7,7 @@ import { bootCore, connect, tempHome } from "./harness";
 
 const setup = async () => {
   const { home, libraryHome } = await tempHome();
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
   return { home, libraryHome, core, fixture: { home, ...agentHome(home) }, trpc: connect(core).trpc };
 };
 
@@ -134,7 +134,7 @@ describe("Scan", () => {
     await fixture.link(".cursor/skills/mine", "code/my-skills/mine");
     await fixture.skill(".claude/skills/.trash/old", { name: "old" });
     await fixture.globalLock({ pdf: { source: "acme/skills" } });
-    const except = [".backstage/state", ".backstage/activity"];
+    const except = [".dark-matter/state", ".dark-matter/activity"];
     const before = await snapshotTree(home, except);
 
     await trpc.scan.run.mutate();
@@ -198,7 +198,7 @@ describe("Ignoring an Inbox finding", () => {
     expect((await trpc.activity.list.query()).entries[1]).toMatchObject({
       action: "inbox.ignore",
       subjects: [{ kind: "finding", id: "global-skill:~/.agents/skills/pdf" }],
-      filesWritten: ["~/.backstage/settings.json"],
+      filesWritten: ["~/.dark-matter/settings.json"],
     });
   });
 });
@@ -285,7 +285,7 @@ describe("the Agents screen", () => {
 describe("the Scan cache", () => {
   test("serves the last Scan after a restart", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
+    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
     await agentHome(home).skill(".agents/skills/pdf", { name: "pdf" });
     const first = await bootCore(env);
     await connect(first).trpc.scan.run.mutate();
@@ -299,7 +299,7 @@ describe("the Scan cache", () => {
 
   test("a deleted or corrupt cache is rebuilt from files plus a full Scan", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
+    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
     await agentHome(home).skill(".agents/skills/pdf", { name: "pdf" });
     const first = await bootCore(env);
     await connect(first).trpc.scan.run.mutate();
@@ -307,7 +307,7 @@ describe("the Scan cache", () => {
     await first.stop();
     await rm(join(libraryHome, "state"), { recursive: true });
     await mkdir(join(libraryHome, "state"));
-    await writeFile(join(libraryHome, "state", "backstage.db"), "this is not a database");
+    await writeFile(join(libraryHome, "state", "dark-matter.db"), "this is not a database");
 
     const second = await bootCore(env);
     const { trpc } = connect(second);
@@ -318,13 +318,13 @@ describe("the Scan cache", () => {
 
   test("a cache from another version is dropped and rebuilt", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
+    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
     await agentHome(home).skill(".agents/skills/pdf", { name: "pdf" });
     const first = await bootCore(env);
     await connect(first).trpc.scan.run.mutate();
     const before = await connect(first).trpc.inbox.list.query();
     await first.stop();
-    const db = new DatabaseSync(join(libraryHome, "state", "backstage.db"));
+    const db = new DatabaseSync(join(libraryHome, "state", "dark-matter.db"));
     db.exec("PRAGMA user_version = 999");
     db.close();
 
@@ -337,7 +337,7 @@ describe("the Scan cache", () => {
     const { home, libraryHome } = await tempHome();
     await agentHome(home).skill(".agents/skills/pdf", { name: "pdf" });
 
-    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
     const { trpc } = connect(core);
 
     expect(await trpc.scan.status.query()).toEqual({ running: false, lastScanAt: null });
@@ -372,7 +372,7 @@ describe("Un-ignoring an Inbox finding", () => {
     expect((await trpc.activity.list.query()).entries[0]).toMatchObject({
       action: "inbox.unignore",
       subjects: [{ kind: "finding", id: "global-skill:~/.agents/skills/pdf" }],
-      filesWritten: ["~/.backstage/settings.json"],
+      filesWritten: ["~/.dark-matter/settings.json"],
     });
   });
 });
@@ -393,7 +393,7 @@ describe("Agent location overrides (review #15)", () => {
     await writeFile(join(codex, "config.toml"), '[mcp_servers.gh]\ncommand = "gh-mcp"\n');
     const core = await bootCore({
       HOME: home,
-      BACKSTAGE_HOME: libraryHome,
+      DARK_MATTER_HOME: libraryHome,
       CLAUDE_CONFIG_DIR: claude,
       CODEX_HOME: codex,
       XDG_CONFIG_HOME: xdg,

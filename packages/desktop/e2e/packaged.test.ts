@@ -4,14 +4,14 @@ import { _electron } from "@playwright/test";
 import { expect, isAlive, test } from "./fixtures";
 
 // Drives an electron-builder output (`pnpm package --dir`), not the dev build.
-// Set BACKSTAGE_PACKAGED_APP to the packaged executable, e.g.
-// `release/mac-arm64/Backstage.app/Contents/MacOS/Backstage`.
-const executablePath = process.env.BACKSTAGE_PACKAGED_APP;
+// Set DARK_MATTER_PACKAGED_APP to the packaged executable, e.g.
+// `release/mac-arm64/Dark Matter.app/Contents/MacOS/Dark Matter`.
+const executablePath = process.env.DARK_MATTER_PACKAGED_APP;
 
 test("the packaged app starts its bundled core and shows the Library", async ({ fixtureHome }) => {
-  test.skip(!executablePath, "BACKSTAGE_PACKAGED_APP is not set");
+  test.skip(!executablePath, "DARK_MATTER_PACKAGED_APP is not set");
   if (!executablePath) return;
-  const { BACKSTAGE_CORE_ENTRY: _, ...env } = fixtureHome.env;
+  const { DARK_MATTER_CORE_ENTRY: _, ...env } = fixtureHome.env;
   const app = await _electron.launch({
     executablePath,
     args: process.platform === "linux" ? ["--no-sandbox"] : [],

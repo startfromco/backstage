@@ -9,7 +9,7 @@ import {
   SkillNotFound,
   type TrashedSkill,
   TrashedSkillNotFound,
-} from "@backstage/contracts";
+} from "@dark-matter/contracts";
 import { z } from "zod";
 import type { ActivityLog, Wrote } from "./activity";
 import { writeFileAtomic } from "./atomic";

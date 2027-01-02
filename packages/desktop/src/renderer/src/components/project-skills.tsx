@@ -1,5 +1,5 @@
-import type { DeliveryMode, ProjectSkill } from "@backstage/contracts";
 import { Dialog } from "@base-ui/react/dialog";
+import type { DeliveryMode, ProjectSkill } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Download, Plus } from "lucide-react";

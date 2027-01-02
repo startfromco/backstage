@@ -1,4 +1,4 @@
-import type { SkillDetail } from "@backstage/contracts";
+import type { SkillDetail } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";

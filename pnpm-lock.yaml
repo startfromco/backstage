@@ -222,7 +222,7 @@ catalogs:
     '@codemirror/view':
       specifier: 6.44.5
       version: 6.44.5
-    '@backstage/contracts':
+    '@dark-matter/contracts':
       specifier: workspace:^
       version: workspace:^
     '@decimalturn/toml-patch':
@@ -398,7 +398,7 @@ importers:
 
   packages/core:
     dependencies:
-      '@backstage/contracts':
+      '@dark-matter/contracts':
         specifier: 'catalog:'
         version: link:../contracts
       '@decimalturn/toml-patch':
@@ -480,7 +480,7 @@ importers:
       '@codemirror/view':
         specifier: 'catalog:'
         version: 6.44.5
-      '@backstage/contracts':
+      '@dark-matter/contracts':
         specifier: 'catalog:'
         version: link:../contracts
       '@pierre/diffs':

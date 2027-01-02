@@ -12,7 +12,7 @@ import {
   type ActivityRetention,
   type ActivitySubject,
   isTaggedError,
-} from "@backstage/contracts";
+} from "@dark-matter/contracts";
 import { currentCaller } from "./caller";
 import { homeRelative } from "./home-path";
 import type { DailyJob } from "./scheduler";

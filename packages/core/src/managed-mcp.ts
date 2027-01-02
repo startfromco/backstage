@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 import { promisify } from "node:util";
-import type { ManagedMcpServer, McpDefinition, McpOffScope } from "@backstage/contracts";
+import type { ManagedMcpServer, McpDefinition, McpOffScope } from "@dark-matter/contracts";
 import { claudeDir, claudeJsonFile, codexDir, opencodeDir } from "./agent-dirs";
 import type { AgentPathEnv } from "./agents";
 import { jsonc, toml } from "./config-edit";
@@ -12,7 +12,7 @@ import { claudeRefs, codexEntry, cursorRefs, entriesOf, mcpServersEntry } from "
 /**
  * Agent-managed MCP Servers (#40): servers an Agent adds and controls itself
  * (plugins, claude.ai connectors, built-ins, marketplace and team servers,
- * system, cloud and MDM config layers). Backstage lists them read-only and
+ * system, cloud and MDM config layers). Dark Matter lists them read-only and
  * offers "Turn off everywhere" only through a global setting the Agent
  * documents; the setting each Agent uses is recorded on its `off` switches.
  * Facts from research/mcp-config-per-agent.md and the Agents' docs and source,
@@ -191,7 +191,7 @@ export const claudeManagedMcp: AgentManagedMcp = {
  * Cursor: marketplace (`cursor-public`) and team-marketplace plugins in
  * `~/.cursor/plugins/cache/<marketplace>/<plugin>/<version>/`, and local plugins in
  * `~/.cursor/plugins/local/<plugin>/`. Cursor keeps MCP on/off only in its private
- * state database, which Backstage never writes, so all are read-only.
+ * state database, which Dark Matter never writes, so all are read-only.
  */
 export const cursorManagedMcp: AgentManagedMcp = {
   async servers(env) {
@@ -227,7 +227,7 @@ export const cursorManagedMcp: AgentManagedMcp = {
   },
   off: null,
   readOnly: () =>
-    "Cursor keeps MCP on/off in its private database, which Backstage never writes. Turn it off in Cursor Settings → MCP.",
+    "Cursor keeps MCP on/off in its private database, which Dark Matter never writes. Turn it off in Cursor Settings → MCP.",
   notes: ["Team MCP Servers set in the Cursor dashboard aren't stored on disk, so they can't be listed."],
 };
 

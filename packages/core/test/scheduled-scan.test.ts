@@ -6,7 +6,7 @@ import { allowAdoptEverywhere, bootCore, connect, fakeClock, fakeNotifier, local
 
 const setup = async (start: Date) => {
   const { home, libraryHome } = await tempHome();
-  const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
+  const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
   const clock = fakeClock(start);
   const notifier = fakeNotifier();
   const core = await bootCore(env, { clock, notifier });
@@ -67,7 +67,7 @@ describe("the Scheduled Scan", () => {
 
   test("a run missed while the app was closed runs on the next start, once", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
+    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
     const first = await bootCore(env, { clock: fakeClock(localTime(20, 8)) });
     await connect(first).trpc.scan.run.mutate();
     await first.stop();
@@ -142,7 +142,7 @@ describe("the Scheduled Scan", () => {
     await trpc.inbox.ignore.mutate({ id: "global-skill:~/.agents/skills/left-alone" });
 
     clock.set(localTime(20, 9));
-    await expect.poll(() => notified(env.BACKSTAGE_HOME)).not.toBeNull();
+    await expect.poll(() => notified(env.DARK_MATTER_HOME)).not.toBeNull();
     expect(notifier.sent).toEqual([]);
 
     await fixture.skill(".agents/skills/pdf", { name: "pdf" });
@@ -162,7 +162,7 @@ describe("the Scheduled Scan", () => {
     await trpc.scan.run.mutate();
     clock.set(localTime(20, 9));
     await expect.poll(() => scheduledScans(trpc)).toHaveLength(1);
-    await expect.poll(() => notified(env.BACKSTAGE_HOME)).not.toBeNull();
+    await expect.poll(() => notified(env.DARK_MATTER_HOME)).not.toBeNull();
 
     // The Agent folders are watched, so the Scan cache has it long before the next run.
     await fixture.skill(".agents/skills/pdf", { name: "pdf" });
@@ -193,7 +193,7 @@ describe("the Scheduled Scan", () => {
     await mkdir(join(home, ".agents/skills"), { recursive: true });
     await trpc.scan.run.mutate();
     clock.set(localTime(20, 9));
-    await expect.poll(() => notified(env.BACKSTAGE_HOME)).not.toBeNull();
+    await expect.poll(() => notified(env.DARK_MATTER_HOME)).not.toBeNull();
 
     // Claude Code's Skills permission is off by default; `.agents` is on.
     await fixture.skill(".claude/skills/pdf", { name: "pdf" });
@@ -211,7 +211,7 @@ describe("the Scheduled Scan", () => {
 
   test("notifies about a Global Skill the startup Scan found after a restart", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
+    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
     const firstClock = fakeClock(localTime(20, 8));
     const first = await bootCore(env, { clock: firstClock });
     await connect(first).trpc.scan.run.mutate();
@@ -247,7 +247,7 @@ describe("the Scheduled Scan", () => {
     );
     const clock = fakeClock(localTime(20, 8));
     const notifier = fakeNotifier();
-    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { clock, notifier });
+    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { clock, notifier });
     const { trpc } = connect(core);
     // Global MCP Servers can be adopted (so are news) only with the Guard off and a permission on (ADR-0007).
     await allowAdoptEverywhere(trpc);
@@ -289,15 +289,15 @@ describe("the Scheduled Scan", () => {
     await fixture.link(".claude/skills/pdf", ".agents/skills/pdf");
     await fixture.skill("code/my-skills/mine", { name: "mine" });
     await fixture.link(".cursor/skills/mine", "code/my-skills/mine");
-    const except = [".backstage/state", ".backstage/activity", ".backstage/settings.json"];
+    const except = [".dark-matter/state", ".dark-matter/activity", ".dark-matter/settings.json"];
     const before = await snapshotTree(home, except);
 
     clock.set(localTime(20, 9));
     await expect.poll(() => scheduledScans(trpc)).toHaveLength(1);
-    await expect.poll(() => notified(join(home, ".backstage"))).not.toBeNull();
+    await expect.poll(() => notified(join(home, ".dark-matter"))).not.toBeNull();
 
     expect(await snapshotTree(home, except)).toEqual(before);
-    expect(JSON.parse(await readFile(join(home, ".backstage/settings.json"), "utf8"))).toMatchObject({
+    expect(JSON.parse(await readFile(join(home, ".dark-matter/settings.json"), "utf8"))).toMatchObject({
       notifiedFindings: ["global-skill:~/.agents/skills/pdf", "global-skill:~/code/my-skills/mine"],
     });
     expect((await trpc.inbox.list.query()).count).toBe(2);
@@ -308,7 +308,7 @@ describe("notifications", () => {
   test("reach the app over the notifications subscription when no notifier is injected", async () => {
     const { home, libraryHome } = await tempHome();
     const clock = fakeClock(localTime(20, 8));
-    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { clock });
+    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { clock });
     const { trpc } = connect(core);
     await trpc.scan.run.mutate();
     const received: unknown[] = [];

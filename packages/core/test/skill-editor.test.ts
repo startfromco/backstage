@@ -6,7 +6,7 @@ import { allowAdoptEverywhere, bootCore, connect, fakeClock, localTime, tempHome
 
 const setup = async (clock = fakeClock(localTime(20, 12))) => {
   const { home, libraryHome } = await tempHome();
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { clock });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { clock });
   const { trpc } = connect(core);
   await allowAdoptEverywhere(trpc);
   const fixture = agentHome(home);
@@ -52,7 +52,7 @@ describe("Saving a Skill file", () => {
       action: "skill.saveFile",
       result: "ok",
       subjects: [{ kind: "skill", id: key }],
-      filesWritten: ["~/.backstage/skills/vercel-labs/skills/find-skills/scripts/run.sh"],
+      filesWritten: ["~/.dark-matter/skills/vercel-labs/skills/find-skills/scripts/run.sh"],
     });
   });
 

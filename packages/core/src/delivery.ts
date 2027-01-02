@@ -7,7 +7,7 @@ import {
   type PlanStep,
   type ProjectRecord,
   type ProjectSkill,
-} from "@backstage/contracts";
+} from "@dark-matter/contracts";
 import type { Wrote } from "./activity";
 import { agentAdapters } from "./agents";
 import { writeFileAtomic } from "./atomic";
@@ -143,8 +143,7 @@ export const copyMode: DeliveryModeAdapter = {
 export const deliveryModes: Record<DeliveryMode, DeliveryModeAdapter> = { link: linkMode, copy: copyMode };
 
 /** Every folder any Agent can be delivered to, so changing Agents cleans up the ones dropped. */
-export const allDeliveryFolders = () =>
-  [...new Set(agentAdapters.map((adapter) => adapter.skills.deliveryFolder))].sort();
+const allDeliveryFolders = () => [...new Set(agentAdapters.map((adapter) => adapter.skills.deliveryFolder))].sort();
 
 const SAFE_NAME = /^[^/\\.][^/\\]*$/;
 
@@ -172,18 +171,18 @@ export const gitExcludeFile = async (project: string): Promise<string | null> =>
 };
 
 const LINKS_EXCLUDE_BLOCK = {
-  start: "# Backstage Links (managed by Backstage; edits inside this block are replaced)",
-  end: "# End of Backstage Links",
+  start: "# Dark Matter Links (managed by Dark Matter; edits inside this block are replaced)",
+  end: "# End of Dark Matter Links",
 };
 
 /** The info/exclude block Personal Project MCP Servers (#38) keep their Project config files in. */
 export const MCP_EXCLUDE_BLOCK = {
-  start: "# Backstage Personal MCP Servers (managed by Backstage; edits inside this block are replaced)",
-  end: "# End of Backstage Personal MCP Servers",
+  start: "# Dark Matter Personal MCP Servers (managed by Dark Matter; edits inside this block are replaced)",
+  end: "# End of Dark Matter Personal MCP Servers",
 };
 
 /**
- * `text` with one of Backstage's blocks (the Links one by default) replaced by `paths`
+ * `text` with one of Dark Matter's blocks (the Links one by default) replaced by `paths`
  * (removed when empty); everything else kept as is.
  */
 export const withExcludeBlock = (
@@ -213,7 +212,7 @@ export interface DeliveryPlan {
 }
 
 export interface DeliveryOptions {
-  /** The record before this change (default: `record`): which Copies are Backstage's, and the mode a dropped key had. */
+  /** The record before this change (default: `record`): which Copies are Dark Matter's, and the mode a dropped key had. */
   previous?: ProjectRecord;
   /** Copies to replace with the Library's version (Update, Take Library version). */
   refresh?: readonly string[];

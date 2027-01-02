@@ -1,5 +1,5 @@
-import type { CoreConnection } from "@backstage/contracts";
-import { createCoreClient } from "@backstage/contracts/client";
+import type { CoreConnection } from "@dark-matter/contracts";
+import { createCoreClient } from "@dark-matter/contracts/client";
 import { app, Menu, Notification, Tray } from "electron";
 import { trayIcon } from "./tray-icon";
 
@@ -11,24 +11,24 @@ export interface ResidencyOptions {
 }
 
 /**
- * Keeps Backstage resident in the menu bar (ADR-0003) and does the native
+ * Keeps Dark Matter resident in the menu bar (ADR-0003) and does the native
  * things the core asks for: OS notifications, the Inbox badge on the tray and
  * the login item. Main is a core client like the renderer; the core decides,
  * main only shows.
  */
 export const startResidency = ({ connection, showWindow, log }: ResidencyOptions) => {
   const tray = new Tray(trayIcon());
-  tray.setToolTip("Backstage");
+  tray.setToolTip("Dark Matter");
   const { trpc, close } = createCoreClient({ connection, client: "app" });
   tray.setContextMenu(
     Menu.buildFromTemplate([
-      { label: "Open Backstage", click: () => showWindow() },
+      { label: "Open Dark Matter", click: () => showWindow() },
       {
         label: "Scan now",
         click: () => void trpc.scan.run.mutate().catch((error: unknown) => log(`Scan failed: ${String(error)}`)),
       },
       { type: "separator" },
-      { label: "Quit Backstage", role: "quit" },
+      { label: "Quit Dark Matter", role: "quit" },
     ]),
   );
   if (process.platform !== "darwin") tray.on("click", () => showWindow());
@@ -39,7 +39,7 @@ export const startResidency = ({ connection, showWindow, log }: ResidencyOptions
   const refreshBadge = async () => {
     const { count } = await trpc.inbox.list.query();
     if (process.platform === "darwin") tray.setTitle(count > 0 ? String(count) : "", { fontType: "monospacedDigit" });
-    tray.setToolTip(count > 0 ? `Backstage · ${count} in the Inbox` : "Backstage");
+    tray.setToolTip(count > 0 ? `Dark Matter · ${count} in the Inbox` : "Dark Matter");
   };
 
   const applyLoginItem = async () => {

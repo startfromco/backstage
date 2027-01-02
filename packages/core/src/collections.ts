@@ -9,8 +9,8 @@ import {
   type CollectionRecord,
   type KeyRename,
   type SettingsFile,
-} from "@backstage/contracts";
-import type { CoreServices } from "@backstage/contracts/router";
+} from "@dark-matter/contracts";
+import type { CoreServices } from "@dark-matter/contracts/router";
 import type { ActivityLog, Wrote } from "./activity";
 import { deliveredName } from "./delivery";
 import { homeRelative } from "./home-path";

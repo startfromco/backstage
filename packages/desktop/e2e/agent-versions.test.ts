@@ -7,7 +7,7 @@ test("an installed Agent's card shows its version, and Unknown for a latest vers
   fixtureHome,
 }) => {
   await mkdir(join(fixtureHome.home, ".claude"), { recursive: true });
-  // The fixture's Agent CLI folder (BACKSTAGE_AGENT_BIN_PATH), next to $HOME.
+  // The fixture's Agent CLI folder (DARK_MATTER_AGENT_BIN_PATH), next to $HOME.
   const bin = join(dirname(fixtureHome.home), "bin");
   await mkdir(bin, { recursive: true });
   await writeFile(join(bin, "claude"), "#!/bin/sh\necho '2.1.34 (Claude Code)'\n");

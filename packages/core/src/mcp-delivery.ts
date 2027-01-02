@@ -17,7 +17,7 @@ import {
   type ProjectMcpServer,
   type ProjectMcpServerRecord,
   type ProjectRecord,
-} from "@backstage/contracts";
+} from "@dark-matter/contracts";
 import type { Wrote } from "./activity";
 import { type AgentAdapter, type AgentPathEnv, agentAdapters } from "./agents";
 import { writeFileAtomic } from "./atomic";
@@ -230,7 +230,7 @@ const deepEmpty = (value: unknown): boolean =>
 const sameAt = (a: McpDelivered, b: McpDelivered) =>
   a.agent === b.agent && a.file === b.file && toSortedJson(a.at) === toSortedJson(b.at);
 
-/** The hash a Shared entry is recorded with, to tell a hand edit from what Backstage wrote. */
+/** The hash a Shared entry is recorded with, to tell a hand edit from what Dark Matter wrote. */
 export const entryHash = (entry: unknown) =>
   createHash("sha256").update(toSortedJson(entry)).digest("hex").slice(0, 16);
 
@@ -288,7 +288,7 @@ const removal = (env: AgentPathEnv, project: string, delivered: McpDelivered): M
 /**
  * Plans the config edits that make `project` match `record.mcpServers`.
  * `removed` are the records of Project MCP Servers just dropped, whose entries
- * go too. A name already taken in a target file by an entry Backstage didn't
+ * go too. A name already taken in a target file by an entry Dark Matter didn't
  * write throws `NameConflict`, and removing (or, on Update, overwriting) a
  * Shared entry modified in repo throws `McpModifiedInRepo`, before anything is
  * written. An outdated or modified Shared entry is otherwise left as it is.
@@ -316,10 +316,10 @@ export const planMcpDelivery = async (
   };
   /** Project files by the mode written into them, so Personal and Shared never share one. */
   const filesByMode = { personal: new Set<string>(), shared: new Set<string>() };
-  /** Claude Code `.mcp.json` servers delivered now, and those Backstage delivered before. */
+  /** Claude Code `.mcp.json` servers delivered now, and those Dark Matter delivered before. */
   const claudeShared = { now: new Set<string>(), before: new Set<string>() };
 
-  /** Throws when an entry Backstage wrote for the team was edited since, unless discarding is confirmed. */
+  /** Throws when an entry Dark Matter wrote for the team was edited since, unless discarding is confirmed. */
   const checkUnmodified = async (name: string, delivered: McpDelivered) => {
     const recorded = delivered.written ?? delivered.hash;
     if (recorded === undefined || discard.has(name)) return;
@@ -437,7 +437,7 @@ export const planMcpDelivery = async (
   for (const file of filesByMode.shared)
     if (filesByMode.personal.has(file)) throw new McpFileShared(homeRelative(env.home, join(project, file)));
 
-  // Claude Code loads a `.mcp.json` server only once you approve it: Backstage records your approval
+  // Claude Code loads a `.mcp.json` server only once you approve it: Dark Matter records your approval
   // in `.claude/settings.local.json` (per person), unless that file is committed.
   if (claudeShared.now.size > 0 || claudeShared.before.size > 0) {
     const settingsFile = join(project, CLAUDE_LOCAL_SETTINGS);

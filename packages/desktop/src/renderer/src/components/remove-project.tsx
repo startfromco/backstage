@@ -1,4 +1,4 @@
-import type { ProjectDetail } from "@backstage/contracts";
+import type { ProjectDetail } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
@@ -9,7 +9,7 @@ import { useTRPC } from "@/lib/trpc";
 const code = "font-mono text-meta";
 
 /**
- * Remove a Project (review #5): shows the plan first. Backstage's own
+ * Remove a Project (review #5): shows the plan first. Dark Matter's own
  * deliveries go (Links, Personal MCP entries); committed ones stay in the repo
  * for the team, and the dialog says so.
  */
@@ -40,7 +40,7 @@ export function RemoveProjectButton({ project }: { project: ProjectDetail }) {
           onClose={() => setOpen(false)}
         >
           <div data-testid="remove-project-plan" className="flex flex-col gap-2">
-            <p>Backstage forgets this Project and removes what it delivered there for you alone:</p>
+            <p>Dark Matter forgets this Project and removes what it delivered there for you alone:</p>
             {data && data.links.length === 0 && data.personalMcpServers.length === 0 && <p>Nothing to remove.</p>}
             <ul className="list-disc pl-5">
               {data?.links.map((link) => (

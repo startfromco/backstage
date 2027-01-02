@@ -10,7 +10,7 @@ const setup = async (
 ) => {
   const { home, libraryHome } = await tempHome();
   const github = await fakeGitHub();
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { github: { api: github.api }, ...fakes });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { github: { api: github.api }, ...fakes });
   const { trpc } = connect(core);
   const importPaths = async (input: string, paths: string[]) => {
     const preview = await trpc.importer.preview.query({ input });
@@ -315,7 +315,7 @@ describe("Updates for Imported Skills", () => {
     await rm(join(libraryHome, "state"), { recursive: true, force: true });
 
     const again = await bootCore(
-      { HOME: join(libraryHome, ".."), BACKSTAGE_HOME: libraryHome },
+      { HOME: join(libraryHome, ".."), DARK_MATTER_HOME: libraryHome },
       { github: { api: github.api } },
     );
     const { trpc: fresh } = connect(again);

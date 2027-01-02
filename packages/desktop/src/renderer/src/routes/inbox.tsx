@@ -8,7 +8,7 @@ import type {
   ManagedSkill,
   OffSwitch,
   UntrackedSkill,
-} from "@backstage/contracts";
+} from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight, Inbox as InboxIcon } from "lucide-react";
@@ -229,7 +229,7 @@ function ManagedFinding({ finding }: { finding: ManagedSkill }) {
       >
         {finding.offSwitches.length === 0 && (
           <p className="text-muted-foreground text-meta">
-            {agentName(finding.agent)} has no off switch for its own Skills, so Backstage only lists it.
+            {agentName(finding.agent)} has no off switch for its own Skills, so Dark Matter only lists it.
           </p>
         )}
         {guarded && finding.offSwitches.length > 0 && (
@@ -333,7 +333,7 @@ function Inbox() {
                 <span className="font-medium text-body">
                   {plural(inbox.data?.suggestedProjects ?? 0, "Suggested Project")}
                 </span>
-                <span className="text-muted-foreground text-meta">Confirm the folders Backstage should manage</span>
+                <span className="text-muted-foreground text-meta">Confirm the folders Dark Matter should manage</span>
               </div>
               <ChevronRight className="size-4 text-muted-foreground" />
             </Link>
@@ -374,7 +374,7 @@ function Inbox() {
               <div className="flex flex-col gap-1 pt-2">
                 <h2 className="font-semibold text-heading">Agent-managed Skills</h2>
                 <p className="text-muted-foreground text-body">
-                  Plugins, built-ins and bundled Skills each Agent installs itself. Backstage can't move them, but can
+                  Plugins, built-ins and bundled Skills each Agent installs itself. Dark Matter can't move them, but can
                   turn them off through the Agent's own settings.
                 </p>
               </div>

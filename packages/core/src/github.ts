@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import { delimiter } from "node:path";
-import { type GitHubAuthMethod, RateLimited, SourceUnreachable } from "@backstage/contracts";
+import { type GitHubAuthMethod, RateLimited, SourceUnreachable } from "@dark-matter/contracts";
 import { extract as extractTar } from "tar";
 import { trimTrailingSlashes } from "./base-url";
 import { describeFetchError } from "./fetch-error";
@@ -32,9 +32,9 @@ const runGhAuthToken = (): Promise<string | null> =>
     );
   });
 
-/** The core's GitHub options from its environment: `BACKSTAGE_GITHUB_API` points it at a fake and turns `gh` off. */
-export const githubOptionsFrom = (env: { BACKSTAGE_GITHUB_API?: string | undefined }): GitHubOptions =>
-  env.BACKSTAGE_GITHUB_API ? { api: env.BACKSTAGE_GITHUB_API, ghToken: async () => null } : {};
+/** The core's GitHub options from its environment: `DARK_MATTER_GITHUB_API` points it at a fake and turns `gh` off. */
+export const githubOptionsFrom = (env: { DARK_MATTER_GITHUB_API?: string | undefined }): GitHubOptions =>
+  env.DARK_MATTER_GITHUB_API ? { api: env.DARK_MATTER_GITHUB_API, ghToken: async () => null } : {};
 
 /** A 404 (or 422 for a ref): the repo, ref or path is gone, renamed or private. Updates (#33) mark Skills Orphaned on it. */
 export class GitHubNotFound extends SourceUnreachable {}
@@ -97,7 +97,7 @@ export class GitHubSession {
   async #get(path: string, what: string, accept = "application/vnd.github+json"): Promise<Response> {
     const headers: Record<string, string> = {
       Accept: accept,
-      "User-Agent": "backstage",
+      "User-Agent": "dark-matter",
       "X-GitHub-Api-Version": "2022-11-28",
     };
     if (this.token) headers.Authorization = `Bearer ${this.token}`;

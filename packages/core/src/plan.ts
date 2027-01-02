@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { cp, lstat, mkdir, readFile, readlink, rename, rm, rmdir, stat, symlink, unlink } from "node:fs/promises";
 import { dirname, join, sep } from "node:path";
-import { KeychainUnavailable, PathTaken, type PlanStep, PlanTargetChanged } from "@backstage/contracts";
+import { KeychainUnavailable, PathTaken, type PlanStep, PlanTargetChanged } from "@dark-matter/contracts";
 import type { Wrote } from "./activity";
 import { writeFileAtomic } from "./atomic";
 import { exists } from "./fs-util";
@@ -37,7 +37,7 @@ export interface ApplyContext {
 const stagingFor = (to: string, libraryHome: string) =>
   to.startsWith(libraryHome + sep)
     ? join(libraryHome, "staging", randomUUID())
-    : join(dirname(to), `.backstage-staging-${randomUUID()}`);
+    : join(dirname(to), `.dark-matter-staging-${randomUUID()}`);
 
 /** Copies a folder (symlinks kept as they are) next to `to`, then renames it into place. */
 const copyIntoPlace = async (from: string, to: string, libraryHome: string) => {

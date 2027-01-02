@@ -1,4 +1,4 @@
-import type { AdoptOutcome, AdoptPlan, AgentId, GlobalSkill } from "@backstage/contracts";
+import type { AdoptOutcome, AdoptPlan, AgentId, GlobalSkill } from "@dark-matter/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Navigate, useNavigate } from "@tanstack/react-router";
 import { FolderPlus, TriangleAlert } from "lucide-react";
@@ -87,7 +87,7 @@ function Welcome() {
       lead={
         <>
           <p>
-            Backstage keeps your Skills in one Library and adds each to the Projects that need it, instead of every
+            Dark Matter keeps your Skills in one Library and adds each to the Projects that need it, instead of every
             Agent loading every Skill everywhere.
           </p>
           <p className="mt-2">
@@ -149,7 +149,7 @@ function AdoptPermissionsPanel({ owners }: { owners: AgentId[] }) {
       <div className="flex flex-col gap-0.5">
         <span className="font-medium text-body">Adopt Permissions</span>
         <span className="text-muted-foreground text-meta">
-          Backstage only moves Skills out of an Agent's own folder when you allow it. You can change this later in
+          Dark Matter only moves Skills out of an Agent's own folder when you allow it. You can change this later in
           Settings › Agents.
         </span>
       </div>
@@ -509,7 +509,7 @@ function Done() {
         <div className="flex flex-col gap-0.5">
           <span className="font-medium text-body">Start at login</span>
           <span className="text-muted-foreground text-meta">
-            Keeps Backstage in the menu bar so the daily Scheduled Scan runs.
+            Keeps Dark Matter in the menu bar so the daily Scheduled Scan runs.
           </span>
         </div>
       </label>

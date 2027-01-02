@@ -10,8 +10,8 @@ import {
   type ProjectsFile,
   type SettingsFile,
   type SuggestedProject,
-} from "@backstage/contracts";
-import type { CoreServices } from "@backstage/contracts/router";
+} from "@dark-matter/contracts";
+import type { CoreServices } from "@dark-matter/contracts/router";
 import type { ActivityLog, Wrote } from "./activity";
 import { namespaceOf } from "./adopt";
 import { type AgentAdapter, type AgentPathEnv, agentAdapters } from "./agents";
@@ -94,7 +94,7 @@ export interface ProjectServiceOptions {
   /** Re-delivers a Project's Skills for a changed record and saves it (#27). */
   deliver?: {
     deliver(path: string, next: ProjectRecord, wrote: Wrote): Promise<unknown>;
-    /** Removes Backstage's own deliveries before a Project is forgotten (review #5). */
+    /** Removes Dark Matter's own deliveries before a Project is forgotten (review #5). */
     release(path: string, wrote: Wrote): Promise<void>;
   };
 }

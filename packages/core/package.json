@@ -1,5 +1,5 @@
 {
-  "name": "@backstage/core",
+  "name": "@dark-matter/core",
   "version": "0.3.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "build": "tsdown"
   },
   "dependencies": {
-    "@backstage/contracts": "catalog:",
+    "@dark-matter/contracts": "catalog:",
     "@decimalturn/toml-patch": "catalog:",
     "@parcel/watcher": "catalog:",
     "@trpc/server": "catalog:",

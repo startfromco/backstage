@@ -1,4 +1,4 @@
-import { type AgentId, type NotAdoptableReason, readOnlyReasonText } from "@backstage/contracts";
+import { type AgentId, type NotAdoptableReason, readOnlyReasonText } from "@dark-matter/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Lock } from "lucide-react";
@@ -72,7 +72,7 @@ export function useAgentConfigGuard() {
 }
 
 export const guardedOffSwitchText =
-  "The Agent Config Guard is on, so Backstage won't edit this Agent's settings. Turn it off in Settings › Agents.";
+  "The Agent Config Guard is on, so Dark Matter won't edit this Agent's settings. Turn it off in Settings › Agents.";
 
 /** Tags of errors the core raises when ADR-0007's gating refuses something. */
 const consentTags = new Set(["NotAdoptable", "AgentConfigGuarded"]);

@@ -20,7 +20,7 @@ import {
   type PlanStep,
   type ScanResult,
   SecretMissing,
-} from "@backstage/contracts";
+} from "@dark-matter/contracts";
 import type { ActivityLog, Wrote } from "./activity";
 import { type AdoptGate, adoptability, defaultAdoptGate } from "./adopt-permissions";
 import { type AgentPathEnv, agentAdapters } from "./agents";
@@ -51,7 +51,7 @@ interface Stored {
 
 /**
  * Library MCP Servers (ADR-0005): one owned JSON file per server at
- * `~/.backstage/mcp/<name>.json`, flat by name with no Namespace. Files hold
+ * `~/.dark-matter/mcp/<name>.json`, flat by name with no Namespace. Files hold
  * Secret names only. They're read on demand; a hand edit that doesn't validate
  * is listed with its problem and never overwritten.
  */

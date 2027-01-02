@@ -1,5 +1,5 @@
-import type { CollectionItem, CollectionItemView } from "@backstage/contracts";
 import { Dialog } from "@base-ui/react/dialog";
+import type { CollectionItem, CollectionItemView } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { X } from "lucide-react";

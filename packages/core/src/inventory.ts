@@ -9,7 +9,7 @@ import {
   type ScanResult,
   type UntrackedSkill,
   type VendoredSkill,
-} from "@backstage/contracts";
+} from "@dark-matter/contracts";
 import { globalFolderOwner, projectFolderOwner } from "./adopt-permissions";
 import { type AgentPathEnv, agentAdapters } from "./agents";
 import { homeRelative } from "./home-path";
@@ -34,7 +34,7 @@ const compareItems = (a: InventoryItem, b: InventoryItem) =>
 const runs = (definition: McpDefinition) =>
   definition.url ?? [definition.command, ...(definition.args ?? [])].filter(Boolean).join(" ");
 
-/** The Skills a Scan found in one Project (confirmed or Suggested) that Backstage didn't deliver. */
+/** The Skills a Scan found in one Project (confirmed or Suggested) that Dark Matter didn't deliver. */
 export interface InventoryProject {
   /** Absolute. */
   path: string;

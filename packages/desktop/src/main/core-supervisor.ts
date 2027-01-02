@@ -1,7 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { readFile } from "node:fs/promises";
-import { CoreConnection, CoreExitCode, CoreFile } from "@backstage/contracts";
-import { createCoreClient } from "@backstage/contracts/client";
+import { CoreConnection, CoreExitCode, CoreFile } from "@dark-matter/contracts";
+import { createCoreClient } from "@dark-matter/contracts/client";
 
 export interface CoreSupervisorOptions {
   /** `core.json` of the Library this app serves. */

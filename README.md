@@ -1,19 +1,19 @@
 <div align="center">
 
-<img src="packages/desktop/build/icon.png" alt="Backstage" width="128" height="128">
+<img src="packages/desktop/build/icon.png" alt="Dark Matter" width="128" height="128">
 
-# Backstage
+# Dark Matter
 
 **One place to manage every Agent Skill and MCP Server on your computer, and to decide which ones each project's coding agents actually load.**
 
-[![CI](https://github.com/startfromco/backstage/actions/workflows/ci.yml/badge.svg)](https://github.com/startfromco/backstage/actions/workflows/ci.yml)
+[![CI](https://github.com/startfromco/darkmatter/actions/workflows/ci.yml/badge.svg)](https://github.com/startfromco/darkmatter/actions/workflows/ci.yml)
 ![Status: early release](https://img.shields.io/badge/status-early%20release-orange)
 ![Platform: macOS and Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey)
 ![Built with Electron + TypeScript](https://img.shields.io/badge/Electron%20%2B%20TypeScript-3178c6)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/app-dark.png">
-  <img alt="The Backstage desktop app: a sidebar with the Inbox, Library, Projects and Install Skills sections, next to the All Skills page with its counts, alerts and Skills grouped by Namespace" src="docs/images/app-light.png" width="860">
+  <img alt="The Dark Matter desktop app: a sidebar with the Inbox, Library, Projects and Install Skills sections, next to the All Skills page with its counts, alerts and Skills grouped by Namespace" src="docs/images/app-light.png" width="860">
 </picture>
 
 <sub>The All Skills page, with sample data.</sub>
@@ -23,7 +23,7 @@
 ---
 
 > [!NOTE]
-> **Backstage is an early release.** The desktop app does everything under [Features](#features) except agent control, which has its consent rules in the core but no CLI or MCP server yet. Expect rough edges. [Feedback and ideas are very welcome](https://github.com/startfromco/backstage/issues).
+> **Dark Matter is an early release.** The desktop app does everything under [Features](#features) except agent control, which has its consent rules in the core but no CLI or MCP server yet. Expect rough edges. [Feedback and ideas are very welcome](https://github.com/startfromco/darkmatter/issues).
 
 ## The problem
 
@@ -35,18 +35,18 @@ Coding agents such as Claude Code, Cursor, Codex and OpenCode all load **Skills*
 - API tokens pasted into JSON config files,
 - no idea what any agent can see in a given repo, and no clean way to share a setup with a teammate.
 
-Every Skill and server an agent loads costs context. Most of what is loaded is invisible, and most of it isn't needed. It belongs backstage, out of sight until a project calls for it.
+Every Skill and server an agent loads costs context. Most of what is loaded is invisible, and most of it isn't needed. That is the dark matter.
 
 ## The idea
 
-Backstage keeps **one Library** of Skills and MCP Servers at `~/.backstage`, and delivers to each **Project** only the ones you choose, for only the Agents you choose.
+Dark Matter keeps **one Library** of Skills and MCP Servers at `~/.dark-matter`, and delivers to each **Project** only the ones you choose, for only the Agents you choose.
 
-- **No global Skills, no global MCP Servers.** Backstage never writes to an agent's global folder or config. An agent sees what its project asks for and nothing else. ([ADR-0002](docs/adr/0002-no-global-skills.md))
-- **Link or Copy.** A _Link_ is a personal symlink to the Library, kept out of git. A _Copy_ is real files, committed and recorded in `skills-lock.json`, so teammates get it without needing Backstage.
+- **No global Skills, no global MCP Servers.** Dark Matter never writes to an agent's global folder or config. An agent sees what its project asks for and nothing else. ([ADR-0002](docs/adr/0002-no-global-skills.md))
+- **Link or Copy.** A _Link_ is a personal symlink to the Library, kept out of git. A _Copy_ is real files, committed and recorded in `skills-lock.json`, so teammates get it without needing Dark Matter.
 - **Personal or Shared MCP Servers.** _Personal_ servers hold your real secrets and are never committed. _Shared_ servers are written into the project's committed config with secrets as environment-variable references only.
 - **Secrets live in the OS keychain.** Library definitions refer to a secret by name and never hold the value.
 - **On / Off per project.** Turn a Skill or server off for a project without losing it.
-- **Files are the source of truth.** Everything Backstage owns is small, readable JSON under `~/.backstage`. SQLite is only a disposable cache: delete it and nothing is lost. ([ADR-0005](docs/adr/0005-files-are-truth-sqlite-is-cache.md))
+- **Files are the source of truth.** Everything Dark Matter owns is small, readable JSON under `~/.dark-matter`. SQLite is only a disposable cache: delete it and nothing is lost. ([ADR-0005](docs/adr/0005-files-are-truth-sqlite-is-cache.md))
 
 ## Features
 
@@ -59,7 +59,7 @@ Backstage keeps **one Library** of Skills and MCP Servers at `~/.backstage`, and
 | **Collections & Favourites** | Add a whole starter set to a project in one action.                                                                                                                                                                                                           |
 | **Inbox & Scheduled Scan**   | Everything awaiting your decision in one place, with a daily scan that flags new global Skills.                                                                                                                                                               |
 | **Activity Log**             | Every change, scan and failure, and which client asked for it.                                                                                                                                                                                                |
-| **Agent control** (planned)  | Let an agent manage its own project's Skills through a consent-gated MCP server and `dm` CLI. You approve each plan, or grant low-risk changes per project. ([ADR-0006](docs/adr/0006-agent-control-one-surface-consent-as-guardrail.md))                     |
+| **Agent control** (planned)  | Let an agent manage its own project's Skills through a consent-gated MCP server and `darkmatter` CLI. You approve each plan, or grant low-risk changes per project. ([ADR-0006](docs/adr/0006-agent-control-one-surface-consent-as-guardrail.md))             |
 
 Supported agents in v1: **Claude Code, Cursor, OpenCode, Codex** and the generic **`.agents`** convention.
 
@@ -75,13 +75,13 @@ Supported agents in v1: **Claude Code, Cursor, OpenCode, Codex** and the generic
 - [x] MCP Servers, with secrets in the keychain
 - [x] Import from GitHub and skills.sh
 - [x] Collections, Favourites, Scheduled Scan, Activity Log
-- [ ] `dm` CLI and the MCP shim for agent control
+- [ ] `darkmatter` CLI and its MCP shim (`darkmatter mcp`) for agent control
 
-Follow along or pick something up in [Issues](https://github.com/startfromco/backstage/issues).
+Follow along or pick something up in [Issues](https://github.com/startfromco/darkmatter/issues).
 
 ## How it's built
 
-Backstage is a **headless Node core** with an **Electron app** as one client of it. The core is the only process that writes anything, so the app, a future CLI and agents never race each other.
+Dark Matter is a **headless Node core** with an **Electron app** as one client of it. The core is the only process that writes anything, so the app, a future CLI and agents never race each other.
 
 ```
 ┌────────────────────┐   typed RPC (tRPC)      ┌─────────────────────────────┐
@@ -89,9 +89,9 @@ Backstage is a **headless Node core** with an **Electron app** as one client of 
 │ React · TanStack   │  loopback WebSocket,    │ single writer, owns the     │
 │ Tailwind · shadcn  │  per-run token          │ Library, scans, watchers    │
 └────────────────────┘                         └──────────────┬──────────────┘
-   future: `dm` CLI,  ─────────────────────────────────────►  │
+   future: `darkmatter` CLI,  ─────────────────────────────►  │
    stdio MCP shim for agents                                  ▼
-                                          ~/.backstage  (JSON files)  +  SQLite cache
+                                          ~/.dark-matter  (JSON files)  +  SQLite cache
 ```
 
 | Package                                    | Role                                                        |
@@ -109,8 +109,8 @@ The reasoning behind each choice is written down as ADRs in [`docs/adr`](docs/ad
 You need **Node.js 26** (see [`.nvmrc`](.nvmrc)) and **pnpm 12.21 or newer**.
 
 ```sh
-git clone https://github.com/startfromco/backstage.git
-cd backstage
+git clone https://github.com/startfromco/darkmatter.git
+cd darkmatter
 pnpm install
 pnpm dev        # builds the core, then launches the desktop app
 ```
@@ -131,11 +131,11 @@ Contributions are welcome, from bug reports to features.
 
 1. Read the [`GLOSSARY.md`](GLOSSARY.md) first. Using the same words as the code and the docs makes everything easier.
 2. Skim the [ADRs](docs/adr) to see what has already been decided and why.
-3. Open or comment on an [issue](https://github.com/startfromco/backstage/issues) before starting anything large.
+3. Open or comment on an [issue](https://github.com/startfromco/darkmatter/issues) before starting anything large.
 4. Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat(core): …`, `fix: …`, `docs: …`).
 5. Make sure `pnpm lint`, `pnpm typecheck`, `pnpm knip` and `pnpm test` pass.
 
-If Backstage solves a problem you have, a ⭐ helps other people find it. Telling us which agents and workflows you want supported first helps more.
+If Dark Matter solves a problem you have, a ⭐ helps other people find it. Telling us which agents and workflows you want supported first helps more.
 
 ## Security
 

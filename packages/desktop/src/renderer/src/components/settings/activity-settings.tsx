@@ -1,4 +1,4 @@
-import type { ActivityRetention } from "@backstage/contracts";
+import type { ActivityRetention } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { History } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -213,9 +213,9 @@ export function ActivitySettings({
           <p data-testid="activity-summary" className="font-medium text-body">
             {`${entries.length} ${filtered ? "matching " : ""}${entries.length === 1 ? "entry" : "entries"} · ${plural(failures, "failure")}`}
           </p>
-          <p className="text-muted-foreground text-meta">Everything Backstage did, and which client asked for it</p>
+          <p className="text-muted-foreground text-meta">Everything Dark Matter did, and which client asked for it</p>
         </div>
-        {entries.length > 0 && <ExportActivityButton filter={filter} name="backstage-activity" />}
+        {entries.length > 0 && <ExportActivityButton filter={filter} name="dark-matter-activity" />}
       </div>
       <Filters search={search} set={onSearch} />
       {activity.isPending ? null : entries.length === 0 ? (
@@ -228,7 +228,7 @@ export function ActivitySettings({
           </div>
           <h2 className="font-semibold text-heading">{filtered ? "Nothing matches" : "No Activity yet"}</h2>
           <p className="max-w-sm text-muted-foreground text-body">
-            {filtered ? "Try fewer filters." : "Every change Backstage makes is recorded here."}
+            {filtered ? "Try fewer filters." : "Every change Dark Matter makes is recorded here."}
           </p>
         </section>
       ) : (

@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ActivityEntry } from "@backstage/contracts";
+import type { ActivityEntry } from "@dark-matter/contracts";
 import { expect, test } from "./fixtures";
 
 test("filters, searches, expands and exports Activity in Settings, and links to and from a Project and a Skill", async ({
@@ -34,7 +34,7 @@ test("filters, searches, expands and exports Activity in Settings, and links to 
       action: "project.onboard",
       subjects: [{ kind: "project", id: site }],
       result: "ok",
-      filesWritten: ["~/.backstage/projects.json"],
+      filesWritten: ["~/.dark-matter/projects.json"],
     },
     {
       id: "conflict",
@@ -56,7 +56,7 @@ test("filters, searches, expands and exports Activity in Settings, and links to 
       action: "inbox.ignore",
       subjects: [{ kind: "finding", id: "global-skill:~/.claude/skills/pdf" }],
       result: "ok",
-      filesWritten: ["~/.backstage/settings.json"],
+      filesWritten: ["~/.dark-matter/settings.json"],
     },
   ];
   // One file per UTC day, as the core writes them.
@@ -96,7 +96,7 @@ test("filters, searches, expands and exports Activity in Settings, and links to 
   await window.getByLabel("Search Activity").fill("projects.json");
   await expect(rows).toHaveCount(1);
   await rows.first().getByRole("button", { name: "Show details" }).click();
-  await expect(rows.first().getByTestId("activity-files")).toHaveText("~/.backstage/projects.json");
+  await expect(rows.first().getByTestId("activity-files")).toHaveText("~/.dark-matter/projects.json");
 
   // Export saves every entry matching the filters (the Save dialog is Electron's, so catch the file here).
   await window.evaluate(() => {

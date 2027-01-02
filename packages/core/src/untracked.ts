@@ -1,5 +1,5 @@
 import { basename } from "node:path";
-import type { InboxProjectGroup, ScanResult, UntrackedSkill } from "@backstage/contracts";
+import type { InboxProjectGroup, ScanResult, UntrackedSkill } from "@dark-matter/contracts";
 import { type AdoptGate, adoptability, defaultAdoptGate, projectFolderOwner } from "./adopt-permissions";
 import type { AgentPathEnv } from "./agents";
 import { within } from "./fs-util";
@@ -8,7 +8,7 @@ import { homeRelative } from "./home-path";
 /**
  * Untracked Project Skills (#10 point 7) from the latest Scan: entries in a
  * confirmed Project's skill folders that git doesn't track (those are
- * Vendored) and that aren't Backstage's own deliveries (they resolve into
+ * Vendored) and that aren't Dark Matter's own deliveries (they resolve into
  * the Library, or to a Library Local Source's folder). One finding per real
  * folder, however many entries reach it.
  */

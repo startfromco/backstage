@@ -4,7 +4,7 @@ import type { AddressInfo } from "node:net";
 /**
  * A minimal skills.sh for e2e (#31): `GET /api/search?q=` over fixed
  * listings, every term must match. The core is pointed here with
- * `BACKSTAGE_SKILLS_SH_API`. The full fake is core/test/fake-skills-sh.ts.
+ * `DARK_MATTER_SKILLS_SH_API`. The full fake is core/test/fake-skills-sh.ts.
  */
 export const startFakeSkillsSh = async (listings: { source: string; skillId: string; installs: number }[]) => {
   const server = createServer((req, res) => {

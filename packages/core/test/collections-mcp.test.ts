@@ -1,7 +1,7 @@
 // biome-ignore-all lint/suspicious/noTemplateCurlyInString: `${secret:…}` is an MCP reference, not a template.
 import { lstat, mkdir, readFile, readlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId } from "@backstage/contracts";
+import type { AgentId } from "@dark-matter/contracts";
 import { describe, expect, test } from "vitest";
 import { memorySecrets } from "../src/index";
 import { agentHome, gitRepo } from "./agent-home";
@@ -35,7 +35,7 @@ const setup = async (servers: Record<string, unknown> = { github, linear }) => {
   for (const [name, definition] of Object.entries(servers))
     await writeFile(join(libraryHome, "mcp", `${name}.json`), `${JSON.stringify(definition, null, 2)}\n`);
   const secrets = memorySecrets(new Map([["github.GITHUB_PERSONAL_ACCESS_TOKEN", "ghp_real"]]));
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { secrets });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { secrets });
   const { trpc } = connect(core);
   const project = async (dir: string, agents: AgentId[] = ["cursor"]) => {
     const path = await gitRepo(home, dir);
@@ -152,7 +152,7 @@ describe("Collections with MCP Servers", () => {
     const { trpc, project, fixture, readJson } = await setup({ github, linear, sentry });
     const app = await project("code/app");
     await trpc.project.addMcpServers.mutate({ servers: [{ path: app, name: "linear" }] });
-    // An entry Backstage didn't write, under the name `github`.
+    // An entry Dark Matter didn't write, under the name `github`.
     await fixture.file(
       join(app, ".cursor/mcp.json"),
       `${JSON.stringify({ mcpServers: { github: { url: "https://example.com" }, linear: { url: "https://mcp.linear.app/mcp" } } }, null, 2)}\n`,

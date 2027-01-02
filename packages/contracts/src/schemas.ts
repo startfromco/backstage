@@ -5,7 +5,7 @@ export const ClientKind = z.enum(["app", "cli", "mcp"]);
 export type ClientKind = z.infer<typeof ClientKind>;
 
 /**
- * `~/.backstage/core.json`: how local clients find the running core (ADR-0003).
+ * `~/.dark-matter/core.json`: how local clients find the running core (ADR-0003).
  * Written by the core with mode 0600 and removed when it stops.
  */
 export const CoreFile = z.object({
@@ -72,7 +72,7 @@ export type RequestRecord = z.infer<typeof RequestRecord>;
 export const PendingRequest = RequestRecord.omit({ input: true });
 export type PendingRequest = z.infer<typeof PendingRequest>;
 
-/** `~/.backstage/requests.json`: Requests by id. */
+/** `~/.dark-matter/requests.json`: Requests by id. */
 export const RequestsFile = z.strictObject({
   requests: z.record(z.string(), RequestRecord).default({}),
 });
@@ -81,7 +81,7 @@ export type RequestsFile = z.infer<typeof RequestsFile>;
 export const CoreInfo = z.object({
   version: z.string(),
   pid: z.int().positive(),
-  /** The Library location: `BACKSTAGE_HOME`, or `$HOME/.backstage`. */
+  /** The Library location: `DARK_MATTER_HOME`, or `$HOME/.dark-matter`. */
   libraryHome: z.string(),
   startedAt: z.iso.datetime(),
 });
@@ -154,7 +154,7 @@ export type SidebarWidth = z.infer<typeof SidebarWidth>;
 export const clampSidebarWidth = (width: number): SidebarWidth =>
   Math.min(SidebarWidthLimits.max, Math.max(SidebarWidthLimits.min, Math.round(width)));
 
-/** A v1 Agent, as Backstage's adapters know it. */
+/** A v1 Agent, as Dark Matter's adapters know it. */
 export const AgentId = z.enum(["claude-code", "cursor", "opencode", "codex", "agents"]);
 export type AgentId = z.infer<typeof AgentId>;
 
@@ -228,7 +228,7 @@ export const Preferences = z.strictObject({
   /** Per-Agent Adopt Permissions (ADR-0007). Changed only through `settings.setAdoptPermission`. */
   adoptPermissions: AdoptPermissions.prefault({}),
   /**
-   * The Agent Config Guard (ADR-0007): while on, Backstage never edits an
+   * The Agent Config Guard (ADR-0007): while on, Dark Matter never edits an
    * Agent's global config (no Agent-managed off switches) and no MCP Server is
    * adopted. Changed only through `settings.setAgentConfigGuard`.
    */
@@ -265,7 +265,7 @@ export const FavouritesRecord = z.strictObject({
 export type FavouritesRecord = z.infer<typeof FavouritesRecord>;
 
 /**
- * `~/.backstage/settings.json`, owned intent (ADR-0005). Every field has a
+ * `~/.dark-matter/settings.json`, owned intent (ADR-0005). Every field has a
  * default, so a missing file is an empty object. Later tickets add Favourites,
  * Collections, ignored findings, dismissed Suggested Projects and First run here.
  */
@@ -300,7 +300,7 @@ export type SymlinkRecord = z.infer<typeof SymlinkRecord>;
 
 /**
  * One Library Skill's provenance: a skills-lock v2 entry (`source`, `sourceType`,
- * `ref`, `commit`, `skillPath`, `computedHash`) plus Backstage's fields.
+ * `ref`, `commit`, `skillPath`, `computedHash`) plus Dark Matter's fields.
  * Paths are home-relative (`~/…`).
  */
 export const LibraryLockEntry = z.strictObject({
@@ -342,7 +342,7 @@ export const LibraryLockEntry = z.strictObject({
 });
 export type LibraryLockEntry = z.infer<typeof LibraryLockEntry>;
 
-/** `~/.backstage/library-lock.json`, the Library Lock, keyed by `<namespace>/<name>` (ADR-0001). */
+/** `~/.dark-matter/library-lock.json`, the Library Lock, keyed by `<namespace>/<name>` (ADR-0001). */
 export const LibraryLockFile = z.strictObject({
   version: z.literal(1).default(1),
   skills: z.record(z.string(), LibraryLockEntry).default({}),
@@ -610,7 +610,7 @@ export type OffSwitch = z.infer<typeof OffSwitch>;
 
 /**
  * A Skill an Agent installs and controls itself (plugin, bundled, synced or
- * cached), found by a Scan. Backstage never moves it.
+ * cached), found by a Scan. Dark Matter never moves it.
  */
 export const ManagedSkill = z.object({
   /** Stable across Scans: `managed-skill:<agent>:<path>`. */
@@ -648,7 +648,7 @@ export const McpDefinition = z.strictObject({
 });
 export type McpDefinition = z.infer<typeof McpDefinition>;
 
-/** A Library MCP Server name: its file is `~/.backstage/mcp/<name>.json`. */
+/** A Library MCP Server name: its file is `~/.dark-matter/mcp/<name>.json`. */
 export const McpServerName = z
   .string()
   .regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/, "Use letters, digits, '.', '_' or '-' (up to 64)");
@@ -667,7 +667,7 @@ export const McpAdoptedFrom = z.strictObject({
 });
 export type McpAdoptedFrom = z.infer<typeof McpAdoptedFrom>;
 
-/** `~/.backstage/mcp/<name>.json`: one Library MCP Server, owned intent (ADR-0005). Holds Secret names only. */
+/** `~/.dark-matter/mcp/<name>.json`: one Library MCP Server, owned intent (ADR-0005). Holds Secret names only. */
 export const McpServerFile = McpDefinition.extend({
   adoptedFrom: z.array(McpAdoptedFrom).optional(),
 });
@@ -731,7 +731,7 @@ export type McpOffSwitch = z.infer<typeof McpOffSwitch>;
 /**
  * An MCP Server an Agent adds and controls itself (#40): a plugin's, a claude.ai
  * connector, a built-in, a marketplace or team server, or one from a system,
- * cloud or MDM config layer. Listed read-only; Backstage only ever turns one
+ * cloud or MDM config layer. Listed read-only; Dark Matter only ever turns one
  * off through the Agent's own documented global setting.
  */
 export const ManagedMcpServer = z.object({
@@ -773,7 +773,7 @@ export const InboxMcpGroup = z.object({
 export type InboxMcpGroup = z.infer<typeof InboxMcpGroup>;
 
 /**
- * An MCP entry in a Project's config files that Backstage didn't deliver
+ * An MCP entry in a Project's config files that Dark Matter didn't deliver
  * (#39), found by a Scan: committed ones (`tracked`) are Vendored and left
  * alone; untracked ones (Claude Code's local scope included) can be Adopted.
  */
@@ -799,7 +799,7 @@ export const ProjectScan = z.object({
   /** Project-relative skill folders any v1 Agent loads, and whether each exists. */
   skillFolders: z.array(z.object({ path: z.string(), exists: z.boolean() })),
   skills: z.array(ProjectSkillEntry),
-  /** MCP entries in its config files that Backstage didn't deliver: untracked or Vendored (`tracked`). */
+  /** MCP entries in its config files that Dark Matter didn't deliver: untracked or Vendored (`tracked`). */
   mcpServers: z.array(ProjectMcpEntry).default([]),
 });
 export type ProjectScan = z.infer<typeof ProjectScan>;
@@ -844,7 +844,7 @@ export type InboxManagedGroup = z.infer<typeof InboxManagedGroup>;
 
 /**
  * A Skill in a confirmed Project's skill folder that git doesn't track and
- * Backstage didn't deliver (#29). Adopt & keep Link moves it into the
+ * Dark Matter didn't deliver (#29). Adopt & keep Link moves it into the
  * Library and puts a Link back, On.
  */
 export const UntrackedSkill = z.object({
@@ -985,7 +985,7 @@ export const AgentCard = z.object({
   globalMcpServerCount: z.int().nonnegative().nullable().default(null),
   /** Agent-managed MCP Servers; null until the first Scan, or when the Agent has no MCP surface. */
   managedMcpServerCount: z.int().nonnegative().nullable().default(null),
-  /** Agent-managed MCP Servers Backstage can't list from disk, and why (e.g. Cursor team servers). */
+  /** Agent-managed MCP Servers Dark Matter can't list from disk, and why (e.g. Cursor team servers). */
   managedMcpNotes: z.array(z.string()).default([]),
 });
 export type AgentCard = z.infer<typeof AgentCard>;
@@ -1076,7 +1076,7 @@ export const PlanStep = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("removeLink"), path: z.string(), target: z.string() }),
   /** Remove a copy whose content is identical to `sameAs`, which is kept. */
   z.object({ kind: z.literal("removeCopy"), path: z.string(), sameAs: z.string() }),
-  /** Remove a real folder Backstage wrote, e.g. a Copy turned Off (#28). Never a symlink. */
+  /** Remove a real folder Dark Matter wrote, e.g. a Copy turned Off (#28). Never a symlink. */
   z.object({ kind: z.literal("removeFolder"), path: z.string() }),
   /** Rewrite an owned or foreign file, e.g. `library-lock.json` or the `skills` CLI's global lock. */
   z.object({ kind: z.literal("editFile"), path: z.string(), change: z.string(), backup: z.string().optional() }),
@@ -1240,7 +1240,7 @@ export type ProjectSkillRecord = z.infer<typeof ProjectSkillRecord>;
 export const McpDeliveryMode = z.enum(["personal", "shared"]);
 export type McpDeliveryMode = z.infer<typeof McpDeliveryMode>;
 
-/** One entry Backstage wrote for a Project MCP Server: how it tells its own entries apart. */
+/** One entry Dark Matter wrote for a Project MCP Server: how it tells its own entries apart. */
 export const McpDelivered = z.strictObject({
   agent: AgentId,
   /** The config file, home-relative. */
@@ -1248,12 +1248,12 @@ export const McpDelivered = z.strictObject({
   /** The entry's key path in that file, e.g. `["mcpServers", "github"]`. */
   at: z.array(z.string()).min(1),
   /**
-   * Shared only (#39): a hash of the entry as Backstage wrote it, so a hand
+   * Shared only (#39): a hash of the entry as Dark Matter wrote it, so a hand
    * edit in the repo shows as "modified in repo" instead of being overwritten.
    */
   written: z.string().optional(),
   /**
-   * Personal only (story 104): a hash of the entry as Backstage wrote it (never
+   * Personal only (story 104): a hash of the entry as Dark Matter wrote it (never
    * the Secret value), so a hand edit shows as "modified" instead of being overwritten.
    */
   hash: z.string().optional(),
@@ -1284,7 +1284,7 @@ export const ProjectRecord = z.strictObject({
 });
 export type ProjectRecord = z.infer<typeof ProjectRecord>;
 
-/** `~/.backstage/projects.json`: confirmed Projects keyed by absolute path. */
+/** `~/.dark-matter/projects.json`: confirmed Projects keyed by absolute path. */
 export const ProjectsFile = z.strictObject({
   projects: z.record(z.string(), ProjectRecord).default({}),
 });
@@ -1321,11 +1321,11 @@ export type ProjectAgentOption = z.infer<typeof ProjectAgentOption>;
 export const ProjectDetail = ProjectSummary.extend({
   git: z.boolean(),
   agentOptions: z.array(ProjectAgentOption),
-  /** The Project-relative folders Backstage writes for the chosen Agents. */
+  /** The Project-relative folders Dark Matter writes for the chosen Agents. */
   folders: z.array(z.string()),
   /** Skills the last Scan saw in its skill folders; null before a Scan has read it. */
   skills: z.array(ProjectSkillEntry).nullable(),
-  /** MCP entries the last Scan saw in its config files that Backstage didn't deliver; null before a Scan. */
+  /** MCP entries the last Scan saw in its config files that Dark Matter didn't deliver; null before a Scan. */
   mcpServers: z.array(ProjectMcpEntry).nullable().default(null),
   /** Its Grant (#44): On/Off and adding or removing a Link go through without asking. */
   grant: z.boolean().optional(),
@@ -1429,7 +1429,7 @@ export type ProjectSkillRef = z.infer<typeof ProjectSkillRef>;
 export const ProjectSkillChange = ProjectSkillRef.extend({ discardEdits: z.boolean().optional() });
 export type ProjectSkillChange = z.infer<typeof ProjectSkillChange>;
 
-/** A committed Skill in a Project that Backstage didn't create as a Copy: shown, never changed (#28). */
+/** A committed Skill in a Project that Dark Matter didn't create as a Copy: shown, never changed (#28). */
 export const VendoredSkill = z.object({
   name: z.string(),
   description: z.string(),
@@ -1500,7 +1500,7 @@ export type CollectionPlanInput = z.infer<typeof CollectionPlanInput>;
  * - "add": it becomes an ordinary Project Skill, delivered On;
  * - "present": the Project already has it (left as it is);
  * - "nameConflict": another Project Skill (or another item) has its name; it's added in a Name Conflict to Resolve;
- * - "blocked": something Backstage didn't put there holds its folder (`path`), so it can't be added;
+ * - "blocked": something Dark Matter didn't put there holds its folder (`path`), so it can't be added;
  * - "missing": its Library Skill is gone.
  */
 export const CollectionCellOutcome = z.enum(["add", "present", "nameConflict", "blocked", "missing"]);
@@ -1529,11 +1529,11 @@ export const McpDeliveryStatus = z.object({
   agent: AgentId,
   /** The config file, home-relative. */
   file: z.string(),
-  /** `modified`: a Personal entry edited by hand since Backstage wrote it (story 104). */
+  /** `modified`: a Personal entry edited by hand since Dark Matter wrote it (story 104). */
   status: z.enum(["delivered", "off", "tracked", "outdated", "modifiedInRepo", "modified"]),
   /**
    * The Agent's own gate on a written entry (#39), when it has one: "approved",
-   * "needsApproval" (Cursor; Claude Code when Backstage couldn't record it),
+   * "needsApproval" (Cursor; Claude Code when Dark Matter couldn't record it),
    * or "untrusted" (Codex: delivered, inactive until the Project is trusted).
    */
   approval: z.enum(["approved", "needsApproval", "untrusted"]).optional(),
@@ -1676,7 +1676,7 @@ export const McpChangePlan = z.object({
 export type McpChangePlan = z.infer<typeof McpChangePlan>;
 
 /**
- * An MCP Server entry already in a Project's config that Backstage didn't
+ * An MCP Server entry already in a Project's config that Dark Matter didn't
  * write (#39): Vendored when its file is tracked by git (shown, left alone),
  * else untracked (or Claude Code local scope), which Adopt moves into the
  * Library and puts back as Personal. The id is the Adopt finding id.
@@ -1734,7 +1734,7 @@ export const McpEntryRef = z.object({ name: z.string(), file: z.string() });
 export type McpEntryRef = z.infer<typeof McpEntryRef>;
 
 /**
- * What removing a Project does (review #5): Backstage's own deliveries go
+ * What removing a Project does (review #5): Dark Matter's own deliveries go
  * (Links and Personal MCP entries); committed ones (Copies, Shared entries)
  * stay in the repo for the team and become Vendored. Paths are Project-relative.
  */
@@ -1767,7 +1767,7 @@ export const StarredSourceRecord = z.strictObject({
 export type StarredSourceRecord = z.infer<typeof StarredSourceRecord>;
 
 /**
- * `~/.backstage/starred-sources.json`, owned state (ADR-0005, review #9):
+ * `~/.dark-matter/starred-sources.json`, owned state (ADR-0005, review #9):
  * each starred Source's baseline, keyed by lowercased `owner/repo`. It's here,
  * not in the cache, so deleting `state/` loses no news.
  */

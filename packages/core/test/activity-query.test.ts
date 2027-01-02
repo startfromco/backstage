@@ -1,6 +1,6 @@
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ActivityEntry } from "@backstage/contracts";
+import type { ActivityEntry } from "@dark-matter/contracts";
 import { describe, expect, test } from "vitest";
 import { bootCore, connect, fakeClock, tempHome } from "./harness";
 
@@ -29,7 +29,7 @@ const setup = async (entries: ActivityEntry[], now = new Date("2026-11-21T12:00:
   const { home, libraryHome } = await tempHome();
   await seedLog(libraryHome, entries);
   const clock = fakeClock(now);
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { clock });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { clock });
   return { home, libraryHome, clock, trpc: connect(core).trpc };
 };
 
@@ -39,7 +39,7 @@ const log = [
   entry("adopt-pdf", "2026-11-18T09:00:00.000Z", {
     action: "adopt.apply",
     subjects: [{ kind: "skill", id: "anthropics/skills/pdf" }],
-    filesWritten: ["~/.backstage/library-lock.json"],
+    filesWritten: ["~/.dark-matter/library-lock.json"],
   }),
   entry("add-pdf", "2026-11-19T10:00:00.000Z", {
     subjects: [

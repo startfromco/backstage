@@ -30,7 +30,7 @@ export function OwnedFileProblems() {
             </p>
             <p className="break-words font-mono text-muted-foreground text-meta">{problem.message}</p>
             <p className="text-muted-foreground text-meta">
-              Backstage keeps using the last good state and won't overwrite your edit until you fix it or discard it.
+              Dark Matter keeps using the last good state and won't overwrite your edit until you fix it or discard it.
             </p>
           </div>
           <Button

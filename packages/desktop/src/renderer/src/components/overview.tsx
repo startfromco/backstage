@@ -1,4 +1,4 @@
-import type { Overview as OverviewData, StatCard } from "@backstage/contracts";
+import type { Overview as OverviewData, StatCard } from "@dark-matter/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { TriangleAlert } from "lucide-react";
 import { StatusDot, type StatusTone } from "@/components/status-dot";

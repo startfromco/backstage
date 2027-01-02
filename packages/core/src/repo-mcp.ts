@@ -1,4 +1,4 @@
-import type { AgentId, ProjectMcpEntry, ProjectRecord, RepoMcpServer, RepoMcpServers } from "@backstage/contracts";
+import type { AgentId, ProjectMcpEntry, ProjectRecord, RepoMcpServer, RepoMcpServers } from "@dark-matter/contracts";
 import { type AdoptGate, adoptability } from "./adopt-permissions";
 import { type AgentPathEnv, agentAdapters } from "./agents";
 import { readConfigText } from "./config-edit";
@@ -8,7 +8,7 @@ import { isTracked } from "./mcp-delivery";
 import { maskSecrets } from "./mcp-secrets";
 import { toSortedJson } from "./sorted-json";
 
-/** An MCP entry found in a Project's config that Backstage didn't write (#39), with what Adopt needs. */
+/** An MCP entry found in a Project's config that Dark Matter didn't write (#39), with what Adopt needs. */
 export interface ProjectMcpFinding {
   id: string;
   project: string;
@@ -110,7 +110,7 @@ export const repoMcpServers = async (
 };
 
 /**
- * What a Scan records for a Project (#39 carry-over): every entry Backstage
+ * What a Scan records for a Project (#39 carry-over): every entry Dark Matter
  * didn't deliver, inline secrets masked, with whether Adopt may move it under
  * `gate` (ADR-0007; the Scan's readers work it out again from the current settings).
  */

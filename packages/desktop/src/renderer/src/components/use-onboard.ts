@@ -20,7 +20,7 @@ export function useOnboard({ open = true } = {}) {
   return {
     ...onboard,
     pick: async () => {
-      const path = await window.backstage.chooseFolder("Onboard a folder as a Project");
+      const path = await window.darkMatter.chooseFolder("Onboard a folder as a Project");
       if (path) onboard.mutate({ path });
     },
   };

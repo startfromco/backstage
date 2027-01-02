@@ -85,7 +85,7 @@ trust_level = "trusted"
 const setup = async () => {
   const { home, libraryHome } = await tempHome();
   const secrets = memorySecrets();
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { secrets });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { secrets });
   const { trpc } = connect(core);
   await allowAdoptEverywhere(trpc);
   const fixture = agentHome(home);
@@ -212,7 +212,7 @@ describe("Adopt Global MCP Servers", () => {
     const { trpc, writeAll, home, secrets } = await setup();
     await writeAll();
     await trpc.scan.run.mutate();
-    const before = await snapshotTree(home, [".backstage"]);
+    const before = await snapshotTree(home, [".dark-matter"]);
 
     const plan = await trpc.mcp.adoptPlan.query({ findings: ["global-mcp:claude-code:github"] });
 
@@ -229,11 +229,11 @@ describe("Adopt Global MCP Servers", () => {
     ]);
     expect(plan.steps).toEqual([
       { kind: "storeSecret", name: "github.GITHUB_PERSONAL_ACCESS_TOKEN" },
-      { kind: "editFile", path: "~/.backstage/mcp/github.json", change: "create" },
+      { kind: "editFile", path: "~/.dark-matter/mcp/github.json", change: "create" },
       { kind: "editFile", path: "~/.claude.json", change: "remove mcpServers.github" },
     ]);
     expect(JSON.stringify(plan)).not.toContain("ghp_");
-    expect(await snapshotTree(home, [".backstage"])).toEqual(before);
+    expect(await snapshotTree(home, [".dark-matter"])).toEqual(before);
     expect(secrets.values.size).toBe(0);
   });
 
@@ -292,7 +292,7 @@ describe("Adopt Global MCP Servers", () => {
         secrets: ["github.GITHUB_PERSONAL_ACCESS_TOKEN"],
         missingSecrets: [],
         adoptedFrom: [{ agent: "claude-code", file: "~/.claude.json" }],
-        file: "~/.backstage/mcp/github.json",
+        file: "~/.dark-matter/mcp/github.json",
         problem: null,
       },
     ]);
@@ -303,7 +303,7 @@ describe("Adopt Global MCP Servers", () => {
       action: "mcp.adopt",
       result: "ok",
       subjects: [{ kind: "mcpServer", id: "github" }],
-      filesWritten: ["~/.backstage/mcp/github.json", "~/.claude.json"],
+      filesWritten: ["~/.dark-matter/mcp/github.json", "~/.claude.json"],
     });
   });
 

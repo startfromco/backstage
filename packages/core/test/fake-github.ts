@@ -75,7 +75,7 @@ export interface FakeRepo {
  * GitHub does.
  */
 export const fakeGitHub = async () => {
-  const root = await realpath(await mkdtemp(join(tmpdir(), "backstage-github-")));
+  const root = await realpath(await mkdtemp(join(tmpdir(), "dark-matter-github-")));
   const repos = new Map<string, { repo: FakeRepo; defaultBranch: string; private: boolean }>();
   const requests: FakeRequest[] = [];
   const state = { tokens: new Set<string>(), rateLimited: false };

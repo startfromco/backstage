@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { lstat, mkdir, readdir, readFile, readlink, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId, CoreEvent, Domain } from "@backstage/contracts";
-import type { CoreClient } from "@backstage/contracts/client";
+import type { AgentId, CoreEvent, Domain } from "@dark-matter/contracts";
+import type { CoreClient } from "@dark-matter/contracts/client";
 import { describe, expect, test } from "vitest";
 import { agentHome, gitRepo } from "./agent-home";
 import { bootCore, connect, tempHome } from "./harness";
@@ -45,7 +45,7 @@ const recordEvents = async (trpc: CoreClient["trpc"]) => {
 const setup = async (keys: string[] = ["local/pdf"]) => {
   const { home, libraryHome } = await tempHome();
   await seedLibrary(libraryHome, keys);
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
   const { trpc } = connect(core);
   /** A git repo confirmed as a Project with these Agents. */
   const project = async (dir: string, agents: AgentId[]) => {
