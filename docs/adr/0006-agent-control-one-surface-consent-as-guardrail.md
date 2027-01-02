@@ -1,6 +1,6 @@
-# Agents control Backstage through one consent-gated surface, and consent is a guardrail, not a security boundary
+# Agents control Dark Matter through one consent-gated surface, and consent is a guardrail, not a security boundary
 
-Agents (over a stdio MCP shim) and humans or Agents in a shell (the `dm` CLI) reach the core (ADR-0003) through **one operation surface with one consent policy, both enforced in the core**. Consent exists to make Agent actions visible and to stop accidental changes. It does **not** defend against a hostile Agent. Any Agent with a shell can already run `ln -s` or edit `.mcp.json`, and a user-level app can't prevent that. We chose this for two reasons. A CLI that skipped consent would let an Agent bypass the guardrail just by running `dm`. And treating consent as a real security boundary would pull in auth machinery that can't keep its promise.
+Agents (over a stdio MCP shim) and humans or Agents in a shell (the `darkmatter` CLI) reach the core (ADR-0003) through **one operation surface with one consent policy, both enforced in the core**. Consent exists to make Agent actions visible and to stop accidental changes. It does **not** defend against a hostile Agent. Any Agent with a shell can already run `ln -s` or edit `.mcp.json`, and a user-level app can't prevent that. We chose this for two reasons. A CLI that skipped consent would let an Agent bypass the guardrail just by running `darkmatter`. And treating consent as a real security boundary would pull in auth machinery that can't keep its promise.
 
 ## The surface
 
@@ -20,7 +20,7 @@ Agents (over a stdio MCP shim) and humans or Agents in a shell (the `dm` CLI) re
 
 ## Delivering the shim
 
-The shim reaches a Project only as an ordinary, opt-in Project MCP Server called **backstage**. It's always Personal and never global (ADR-0002), and you add it with "Let Agents control this Project". Backstage writes it separately for each Agent as `dm mcp --agent <agent> --project <absolute path>`. The shim trusts that baked-in path, not the cwd or MCP `roots`, because Agents disagree on both: Cursor reportedly launches servers in their own directory, and Codex doesn't declare `roots`. If the path in the entry isn't a confirmed Project any more, the shim is read-only. The entry is never committed, so an absolute path is harmless.
+The shim reaches a Project only as an ordinary, opt-in Project MCP Server called **dark-matter**. It's always Personal and never global (ADR-0002), and you add it with "Let Agents control this Project". Dark Matter writes it separately for each Agent as `darkmatter mcp --agent <agent> --project <absolute path>`. The shim trusts that baked-in path, not the cwd or MCP `roots`, because Agents disagree on both: Cursor reportedly launches servers in their own directory, and Codex doesn't declare `roots`. If the path in the entry isn't a confirmed Project any more, the shim is read-only. The entry is never committed, so an absolute path is harmless.
 
 ## Status
 
@@ -32,4 +32,4 @@ Designed now so the v1 core carries client identity, the per-operation policy ch
 - **Ask every time, with no Grants:** rejected. Toggling or Linking a Skill in your own Project would stay tedious.
 - **A Grant covers everything:** rejected. A committed Copy, a Shared MCP Server or a new MCP Server affects teammates or runs code, so it deserves a human look every time.
 - **Resolve the Project from cwd or `roots`:** rejected. Behaviour differs between Agents.
-- **Backstage auto-adds itself to every Project:** rejected. Agent control is opt-in for each Project.
+- **Dark Matter auto-adds itself to every Project:** rejected. Agent control is opt-in for each Project.

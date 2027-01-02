@@ -17,9 +17,9 @@ import {
   type RequestStatus,
   type RequestsFile,
   RequestsNotReady,
-} from "@backstage/contracts";
-import { policyFor, type RequestCategory } from "@backstage/contracts/policy";
-import type { GuardedCall } from "@backstage/contracts/router";
+} from "@dark-matter/contracts";
+import { policyFor, type RequestCategory } from "@dark-matter/contracts/policy";
+import type { GuardedCall } from "@dark-matter/contracts/router";
 import type { ActivityLog } from "./activity";
 import { runAs } from "./caller";
 import type { Clock } from "./clock";
@@ -195,7 +195,7 @@ export class Requests {
       requests[request.id] = request;
     });
     await this.#record(request, "request.create", file);
-    const who = request.agent ?? (request.client === "cli" ? "The dm CLI" : "An Agent");
+    const who = request.agent ?? (request.client === "cli" ? "The darkmatter CLI" : "An Agent");
     const where = change.projects.length > 0 ? change.projects.map((path) => basename(path)).join(", ") : "the Library";
     this.#options.notifier.notify({
       title: `${who} asks to change ${where}`,

@@ -1,4 +1,4 @@
-import type { SidebarWidth } from "@backstage/contracts";
+import type { SidebarWidth } from "@dark-matter/contracts";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTRPC } from "@/lib/trpc";

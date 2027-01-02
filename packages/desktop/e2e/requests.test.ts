@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { lstat, mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { CoreFile } from "@backstage/contracts";
-import { createCoreClient } from "@backstage/contracts/client";
+import type { CoreFile } from "@dark-matter/contracts";
+import { createCoreClient } from "@dark-matter/contracts/client";
 import { expect, test } from "./fixtures";
 
 const isLink = (path: string) =>

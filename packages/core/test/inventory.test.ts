@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import type { InventoryGroup } from "@backstage/contracts";
+import type { InventoryGroup } from "@dark-matter/contracts";
 import { describe, expect, test } from "vitest";
 import { agentHistory, agentHome, gitRepo } from "./agent-home";
 import { bootCore, connect, tempHome } from "./harness";
@@ -10,7 +10,7 @@ const git = (cwd: string, ...args: string[]) =>
 
 const setup = async () => {
   const { home, libraryHome } = await tempHome();
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
   return { home, libraryHome, trpc: connect(core).trpc, fixture: agentHome(home) };
 };
 

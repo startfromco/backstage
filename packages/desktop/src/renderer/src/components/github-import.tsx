@@ -1,4 +1,4 @@
-import type { ImportCandidate, ImportPreview, ImportResult } from "@backstage/contracts";
+import type { ImportCandidate, ImportPreview, ImportResult } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { type FormEvent, useState } from "react";

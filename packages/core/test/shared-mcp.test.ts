@@ -2,7 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId } from "@backstage/contracts";
+import type { AgentId } from "@dark-matter/contracts";
 import { describe, expect, test } from "vitest";
 import { memorySecrets } from "../src/index";
 import { agentHome, gitRepo } from "./agent-home";
@@ -38,7 +38,7 @@ const setup = async (servers: Record<string, unknown> = { github, linear }) => {
       ["linear.Authorization", "lin_real"],
     ]),
   );
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }, { secrets });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }, { secrets });
   const { trpc } = connect(core);
   await allowAdoptEverywhere(trpc);
   const project = async (dir: string, agents: AgentId[]) => {
@@ -192,7 +192,7 @@ bearer_token_env_var = "LINEAR_AUTHORIZATION"
       { agent: "opencode", file: "~/code/app/opencode.json", status: "delivered" },
       { agent: "codex", file: "~/code/app/.codex/config.toml", status: "delivered", approval: "untrusted" },
     ]);
-    // Backstage never trusts a Project in Codex by itself.
+    // Dark Matter never trusts a Project in Codex by itself.
     expect(await read(join(home, ".codex/config.toml"))).toBe(codexConfig);
 
     const trusted = await trpc.project.trustInCodex.mutate({ path: app });
@@ -413,7 +413,7 @@ describe("Shared files never hold a literal value (story 98)", () => {
 });
 
 describe("MCP entries already in a Project", () => {
-  test("committed entries Backstage didn't write are Vendored; untracked and Claude local-scope ones Adopt back as Personal", async () => {
+  test("committed entries Dark Matter didn't write are Vendored; untracked and Claude local-scope ones Adopt back as Personal", async () => {
     const { home, libraryHome, secrets, trpc, project, fixture } = await setup({});
     const app = await project("code/app", ["claude-code", "cursor"]);
     await writeFile(join(app, ".mcp.json"), `{ "mcpServers": { "team": { "command": "team-server" } } }\n`);

@@ -6,7 +6,7 @@ import { allowAdoptEverywhere, bootCore, connect, tempHome } from "./harness";
 
 const setup = async () => {
   const { home, libraryHome } = await tempHome();
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
   const { trpc } = connect(core);
   await allowAdoptEverywhere(trpc);
   const fixture = agentHome(home);
@@ -95,11 +95,11 @@ describe("Rename Namespace", () => {
       { from: "local/pdf", to: "acme/tools/pdf" },
     ]);
     expect(plan.steps).toEqual([
-      { kind: "move", from: "~/.backstage/skills/local/docx", to: "~/.backstage/skills/acme/tools/docx" },
-      { kind: "move", from: "~/.backstage/skills/local/pdf", to: "~/.backstage/skills/acme/tools/pdf" },
+      { kind: "move", from: "~/.dark-matter/skills/local/docx", to: "~/.dark-matter/skills/acme/tools/docx" },
+      { kind: "move", from: "~/.dark-matter/skills/local/pdf", to: "~/.dark-matter/skills/acme/tools/pdf" },
       {
         kind: "editFile",
-        path: "~/.backstage/library-lock.json",
+        path: "~/.dark-matter/library-lock.json",
         change: "rename local/docx → acme/tools/docx, local/pdf → acme/tools/pdf",
       },
     ]);

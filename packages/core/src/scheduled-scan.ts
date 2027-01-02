@@ -1,4 +1,4 @@
-import type { InboxDriftGroup, SettingsFile } from "@backstage/contracts";
+import type { InboxDriftGroup, SettingsFile } from "@dark-matter/contracts";
 import type { OwnedFile } from "./owned-file";
 import type { Scans } from "./scans";
 import type { DailyJob } from "./scheduler";

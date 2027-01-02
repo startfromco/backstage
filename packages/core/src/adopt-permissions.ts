@@ -5,7 +5,7 @@ import {
   type NotAdoptableReason,
   Preferences,
   type ScanResult,
-} from "@backstage/contracts";
+} from "@dark-matter/contracts";
 import { type AgentPathEnv, agentAdapters } from "./agents";
 import { fromHomeRelative } from "./home-path";
 

@@ -19,7 +19,7 @@ test("a GitHub URL pasted into a Project's Add Skills imports the picked Skill a
     "skills/pdf/SKILL.md": "---\nname: pdf\ndescription: Work with PDFs\n---\n# PDF tools\n",
     "skills/xlsx/SKILL.md": "---\nname: xlsx\ndescription: Work with spreadsheets\n---\n",
   });
-  fixtureHome.env.BACKSTAGE_GITHUB_API = github.api;
+  fixtureHome.env.DARK_MATTER_GITHUB_API = github.api;
   const app = join(home, "code", "app");
   await mkdir(app, { recursive: true });
   execFileSync("git", ["init", "--quiet", app]);

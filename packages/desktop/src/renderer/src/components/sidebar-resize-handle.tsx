@@ -1,4 +1,4 @@
-import { clampSidebarWidth, SidebarWidthLimits } from "@backstage/contracts";
+import { clampSidebarWidth, SidebarWidthLimits } from "@dark-matter/contracts";
 import { useRef } from "react";
 import type { SidebarWidthControl } from "./use-sidebar-width";
 

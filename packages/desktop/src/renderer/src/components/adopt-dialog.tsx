@@ -1,5 +1,5 @@
-import type { AdoptOutcome, AdoptPlan, AdoptPlanSkill, PlanStep } from "@backstage/contracts";
 import { Dialog } from "@base-ui/react/dialog";
+import type { AdoptOutcome, AdoptPlan, AdoptPlanSkill, PlanStep } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { TriangleAlert } from "lucide-react";
 import { ConsentError } from "@/components/adopt-consent";

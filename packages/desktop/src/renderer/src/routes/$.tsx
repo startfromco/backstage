@@ -8,7 +8,7 @@ export const Route = createFileRoute("/$")({ component: NotBuiltYet });
 
 function NotBuiltYet() {
   const { _splat } = Route.useParams();
-  const title = breadcrumbFor(`/${_splat ?? ""}`).at(-1) ?? "Backstage";
+  const title = breadcrumbFor(`/${_splat ?? ""}`).at(-1) ?? "Dark Matter";
   return (
     <Page>
       <PageHead title={title} summary="This screen isn't built yet." />

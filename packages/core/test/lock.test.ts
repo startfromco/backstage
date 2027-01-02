@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { CoreLocked } from "@backstage/contracts";
+import { CoreLocked } from "@dark-matter/contracts";
 import { describe, expect, test } from "vitest";
 import { startCore } from "../src/index";
 import { bootCore, connect, readCoreFile, tempHome } from "./harness";
@@ -8,7 +8,7 @@ import { bootCore, connect, readCoreFile, tempHome } from "./harness";
 describe("core.lock: one writer per Library", () => {
   test("refuses a second core while the first holds the lock", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
+    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
     const first = await bootCore(env);
 
     const second = startCore({ env });
@@ -25,7 +25,7 @@ describe("core.lock: one writer per Library", () => {
 
   test("lets a new core start once the first has stopped", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
+    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
     const first = await bootCore(env);
     await first.stop();
 
@@ -35,7 +35,7 @@ describe("core.lock: one writer per Library", () => {
 
   test("takes over a lock left by a core that is no longer running", async () => {
     const { home, libraryHome } = await tempHome();
-    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
+    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
     const first = await bootCore(env);
     await first.stop();
     // A crashed core leaves its lock behind. No live process has this pid.

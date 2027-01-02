@@ -1,4 +1,4 @@
-import type { AgentId, PendingRequest, RequestReason } from "@backstage/contracts";
+import type { AgentId, PendingRequest, RequestReason } from "@dark-matter/contracts";
 import { useMutation } from "@tanstack/react-query";
 import { openList, openRow } from "@/components/list";
 import { StatusDot } from "@/components/status-dot";
@@ -23,7 +23,7 @@ const requester = (request: PendingRequest) =>
   request.agent
     ? (agentName(request.agent as AgentId) ?? request.agent)
     : request.client === "cli"
-      ? "The dm CLI"
+      ? "The darkmatter CLI"
       : "An Agent";
 
 function RequestRow({ request }: { request: PendingRequest }) {

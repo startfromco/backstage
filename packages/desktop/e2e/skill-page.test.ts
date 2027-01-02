@@ -45,7 +45,7 @@ test("Skill page, ⌘K and Rename Namespace, then Undo Adopt from Provenance", a
   await window.getByRole("button", { name: "Rename Namespace" }).click();
   const rename = window.getByRole("dialog", { name: "Rename Namespace" });
   await rename.getByLabel("New Namespace").fill("acme/tools");
-  await expect(rename).toContainText("~/.backstage/skills/acme/tools/pdf");
+  await expect(rename).toContainText("~/.dark-matter/skills/acme/tools/pdf");
   await rename.getByRole("button", { name: "Rename", exact: true }).click();
   await expect(window.getByRole("navigation", { name: "Breadcrumb" })).toHaveText(/Library.*acme\/tools/);
   await expect(sidebar.getByTestId("sidebar-namespace")).toHaveText(/acme\/tools/);

@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { InvalidOwnedFile, type OwnedFileName, type OwnedFileProblem } from "@backstage/contracts";
+import { InvalidOwnedFile, type OwnedFileName, type OwnedFileProblem } from "@dark-matter/contracts";
 import type { z } from "zod";
 import { writeFileAtomic } from "./atomic";
 import { toSortedJson } from "./sorted-json";

@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { delimiter, join } from "node:path";
-import type { AgentId, AgentVersion } from "@backstage/contracts";
+import type { AgentId, AgentVersion } from "@dark-matter/contracts";
 import { z } from "zod";
 import type { Clock } from "./clock";
 import { isExecutable } from "./fs-util";
@@ -27,14 +27,14 @@ export interface AgentVersionOptions {
 }
 
 export const agentVersionOptionsFrom = (env: {
-  BACKSTAGE_NPM_REGISTRY?: string | undefined;
-  BACKSTAGE_CURSOR_API?: string | undefined;
-  BACKSTAGE_AGENT_BIN_PATH?: string | undefined;
+  DARK_MATTER_NPM_REGISTRY?: string | undefined;
+  DARK_MATTER_CURSOR_API?: string | undefined;
+  DARK_MATTER_AGENT_BIN_PATH?: string | undefined;
 }): AgentVersionOptions => ({
-  ...(env.BACKSTAGE_NPM_REGISTRY && { npmRegistry: env.BACKSTAGE_NPM_REGISTRY }),
-  ...(env.BACKSTAGE_CURSOR_API && { cursorApi: env.BACKSTAGE_CURSOR_API }),
-  ...(env.BACKSTAGE_AGENT_BIN_PATH !== undefined && {
-    binPath: env.BACKSTAGE_AGENT_BIN_PATH.split(delimiter).filter(Boolean),
+  ...(env.DARK_MATTER_NPM_REGISTRY && { npmRegistry: env.DARK_MATTER_NPM_REGISTRY }),
+  ...(env.DARK_MATTER_CURSOR_API && { cursorApi: env.DARK_MATTER_CURSOR_API }),
+  ...(env.DARK_MATTER_AGENT_BIN_PATH !== undefined && {
+    binPath: env.DARK_MATTER_AGENT_BIN_PATH.split(delimiter).filter(Boolean),
   }),
 });
 
@@ -175,7 +175,7 @@ export class AgentVersions {
           : `${this.#cursor}/api/download?platform=darwin-universal&releaseTrack=stable`;
       const schema = "npm" in latest ? NpmLatest : CursorDownload;
       pending = fetch(url, {
-        headers: { Accept: "application/json", "User-Agent": "backstage" },
+        headers: { Accept: "application/json", "User-Agent": "dark-matter" },
         signal: AbortSignal.timeout(10_000),
       })
         .then(async (response) => (response.ok ? schema.safeParse(await response.json()) : null))

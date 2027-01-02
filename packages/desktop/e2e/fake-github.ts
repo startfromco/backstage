@@ -10,7 +10,7 @@ const git = (cwd: string, args: string[]) =>
 /**
  * A minimal GitHub for e2e (#30): one public repo built from `files` in a
  * real git repo under `dir`, served over the REST endpoints Import calls.
- * The core is pointed here with `BACKSTAGE_GITHUB_API`. The full fake,
+ * The core is pointed here with `DARK_MATTER_GITHUB_API`. The full fake,
  * with private repos and rate limits, is core/test/fake-github.ts.
  */
 export const startFakeGitHub = async (dir: string, fullName: string, files: Record<string, string>) => {

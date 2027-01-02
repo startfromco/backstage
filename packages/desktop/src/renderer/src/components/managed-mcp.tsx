@@ -1,4 +1,4 @@
-import type { InboxManagedMcpGroup, ManagedMcpServer, McpOffSwitch } from "@backstage/contracts";
+import type { InboxManagedMcpGroup, ManagedMcpServer, McpOffSwitch } from "@dark-matter/contracts";
 import { useMutation } from "@tanstack/react-query";
 import { ConsentError, guardedOffSwitchText, useAgentConfigGuard } from "@/components/adopt-consent";
 import { definitionSummary } from "@/components/inbox-mcp";
@@ -85,7 +85,7 @@ export function ManagedMcpGroups({ groups, inInbox = false }: { groups: InboxMan
       <div className="flex flex-col gap-1 pt-2">
         <h2 className="font-semibold text-heading">Agent-managed MCP Servers</h2>
         <p className="text-muted-foreground text-body">
-          Plugins, connectors, built-ins and admin layers each Agent adds itself. Backstage only lists them, and turns
+          Plugins, connectors, built-ins and admin layers each Agent adds itself. Dark Matter only lists them, and turns
           them off through the Agent's own settings where it documents one.
         </p>
       </div>

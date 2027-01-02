@@ -10,8 +10,8 @@ import {
   RequestsFile,
   SettingsFile,
   StarredSourcesFile,
-} from "@backstage/contracts";
-import type { CoreServices } from "@backstage/contracts/router";
+} from "@dark-matter/contracts";
+import type { CoreServices } from "@dark-matter/contracts/router";
 import { ActivityLog, retentionJob, type Wrote } from "./activity";
 import { Adopt } from "./adopt";
 import { type AgentVersionOptions, AgentVersions } from "./agent-versions";

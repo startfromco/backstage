@@ -1,5 +1,5 @@
-export type { CoreNotification } from "@backstage/contracts";
-export type { CoreEnv } from "@backstage/contracts/paths";
+export type { CoreNotification } from "@dark-matter/contracts";
+export type { CoreEnv } from "@dark-matter/contracts/paths";
 export type { AgentVersionOptions } from "./agent-versions";
 export type { Clock } from "./clock";
 export type { GitHubOptions } from "./github";

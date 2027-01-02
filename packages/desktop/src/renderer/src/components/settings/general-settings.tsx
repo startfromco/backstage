@@ -1,4 +1,4 @@
-import type { Preferences, PreferencesPatch, Theme } from "@backstage/contracts";
+import type { Preferences, PreferencesPatch, Theme } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { SettingsRow } from "@/components/settings/settings-row";
@@ -137,7 +137,7 @@ export function GeneralSettings() {
             <SettingsRow
               label="Start at login"
               htmlFor="start-at-login"
-              hint="Backstage stays in the menu bar so the Scheduled Scan keeps running."
+              hint="Dark Matter stays in the menu bar so the Scheduled Scan keeps running."
             >
               <input
                 id="start-at-login"

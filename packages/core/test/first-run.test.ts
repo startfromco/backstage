@@ -15,22 +15,22 @@ describe("First run", () => {
     await fixture.skill(".claude/skills/pdf", { name: "pdf", description: "PDFs" });
     const app = await gitRepo(home, "code/app");
     await agentHistory(home).claudeJson([app]);
-    const before = await snapshotTree(home, [".backstage"]);
+    const before = await snapshotTree(home, [".dark-matter"]);
 
-    const { trpc } = connect(await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }));
+    const { trpc } = connect(await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }));
 
     expect((await trpc.settings.get.query()).firstRun).toBeUndefined();
     expect((await trpc.scan.status.query()).lastScanAt).toBeNull();
     expect((await trpc.inbox.list.query()).count).toBe(0);
     expect((await trpc.project.suggested.query()).suggested).toEqual([]);
     expect(await trpc.project.suggestedSkills.query()).toEqual([]);
-    expect(await snapshotTree(home, [".backstage"])).toEqual(before);
+    expect(await snapshotTree(home, [".dark-matter"])).toEqual(before);
   });
 
   test("completing it is stored in settings.json, so it runs once", async () => {
     const { home, libraryHome } = await tempHome();
     const clock = fakeClock(localTime(21, 10));
-    const env = { HOME: home, BACKSTAGE_HOME: libraryHome };
+    const env = { HOME: home, DARK_MATTER_HOME: libraryHome };
     const first = await bootCore(env, { clock });
     const { trpc } = connect(first);
 
@@ -44,7 +44,7 @@ describe("First run", () => {
     expect(entry).toMatchObject({
       action: "settings.completeFirstRun",
       result: "ok",
-      filesWritten: ["~/.backstage/settings.json"],
+      filesWritten: ["~/.dark-matter/settings.json"],
     });
 
     // Finishing again (a second window, say) keeps the first time.
@@ -70,7 +70,7 @@ describe("First run", () => {
       join(app, "skills-lock.json"),
       JSON.stringify({ version: 1, skills: { notes: { source: "acme/skills", sourceType: "github" } } }),
     );
-    const { trpc } = connect(await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }));
+    const { trpc } = connect(await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }));
 
     await trpc.scan.run.mutate();
 

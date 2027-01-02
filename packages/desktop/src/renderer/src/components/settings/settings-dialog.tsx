@@ -30,7 +30,7 @@ const sectionLabels: Record<SettingsSection, string> = {
   activity: "Activity",
 };
 
-/** The rail, in two groups: Backstage's preferences, then its Activity Log. */
+/** The rail, in two groups: Dark Matter's preferences, then its Activity Log. */
 const railGroups: { title: string; sections: { section: SettingsSection; icon: LucideIcon }[] }[] = [
   {
     title: "Settings",

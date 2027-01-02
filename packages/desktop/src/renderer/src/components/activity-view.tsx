@@ -1,4 +1,4 @@
-import type { ActivityEntry, ActivityFilter, ActivitySubject } from "@backstage/contracts";
+import type { ActivityEntry, ActivityFilter, ActivitySubject } from "@dark-matter/contracts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useVirtualizer } from "@tanstack/react-virtual";

@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer } from "electron";
-import type { BackstageBridge } from "../shared/bridge";
+import type { DarkMatterBridge } from "../shared/bridge";
 
-const bridge: BackstageBridge = {
+const bridge: DarkMatterBridge = {
   platform: process.platform,
   coreConnection: () => ipcRenderer.invoke("core:connection"),
   onNavigate: (listener) => {
@@ -13,4 +13,4 @@ const bridge: BackstageBridge = {
   openFolder: (path) => ipcRenderer.invoke("shell:openFolder", path),
 };
 
-contextBridge.exposeInMainWorld("backstage", bridge);
+contextBridge.exposeInMainWorld("darkMatter", bridge);

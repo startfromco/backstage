@@ -10,7 +10,7 @@ import type {
   ProjectSkillEntry,
   ScanResult,
   SkillLocation,
-} from "@backstage/contracts";
+} from "@dark-matter/contracts";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
 import { type AdoptGate, adoptability, defaultAdoptGate, globalFolderOwner } from "./adopt-permissions";
@@ -163,7 +163,7 @@ export const scanProject = async (path: string, adapters: readonly AgentAdapter[
     exists: await isDirectory(path),
     skillFolders,
     skills: skills.map((skill) => ({ ...skill, tracked: tracked.has(skill.path) || tracked.has(skill.realPath) })),
-    // Filled in by Scans, which knows each Project's record (what Backstage delivered).
+    // Filled in by Scans, which knows each Project's record (what Dark Matter delivered).
     mcpServers: [],
   };
 };

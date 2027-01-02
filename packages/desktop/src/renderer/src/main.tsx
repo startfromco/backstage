@@ -1,4 +1,4 @@
-import { createCoreClient } from "@backstage/contracts/client";
+import { createCoreClient } from "@dark-matter/contracts/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createHashHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
@@ -13,7 +13,7 @@ applyRememberedTheme();
 // One connection to the core for the window's lifetime. It asks main where the
 // core is on every (re)connect, so it follows a core that main restarted.
 const { trpc } = createCoreClient({
-  connection: () => window.backstage.coreConnection(),
+  connection: () => window.darkMatter.coreConnection(),
   client: "app",
 });
 

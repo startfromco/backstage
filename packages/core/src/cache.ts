@@ -61,13 +61,13 @@ const open = (path: string): DatabaseSync => {
 };
 
 /**
- * Opens `state/backstage.db`, the disposable cache (ADR-0005). A missing,
+ * Opens `state/dark-matter.db`, the disposable cache (ADR-0005). A missing,
  * corrupt or outdated db is dropped and created empty; callers then rebuild
  * what they cache from the owned files.
  */
 export const openCache = async (libraryHome: string): Promise<DatabaseSync> => {
   const stateDir = join(libraryHome, "state");
-  const path = join(stateDir, "backstage.db");
+  const path = join(stateDir, "dark-matter.db");
   await mkdir(stateDir, { recursive: true });
   try {
     return open(path);

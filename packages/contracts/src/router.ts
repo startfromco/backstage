@@ -321,7 +321,7 @@ export interface CoreServices {
     /** Forgets a Project. Nothing on disk changes. */
     /** Removing's dry run: the Links and Personal MCP entries that go, and the committed deliveries that stay. */
     removePlan(path: string): Promise<ProjectRemovePlan>;
-    /** Removes Backstage's own deliveries (Links, Personal MCP entries), then forgets the Project. */
+    /** Removes Dark Matter's own deliveries (Links, Personal MCP entries), then forgets the Project. */
     remove(path: string, client: ClientKind): Promise<void>;
     /** Its Project Skills, with their delivery status. */
     skills(path: string): Promise<ProjectSkill[]>;
@@ -365,7 +365,7 @@ export interface CoreServices {
     pullMcpServer(input: PullProjectMcpServer, client: ClientKind): Promise<ProjectMcpServers>;
     /** Trusts the Project in Codex (`projects."<path>".trust_level`), after you confirm. Never done automatically. */
     trustInCodex(path: string, client: ClientKind): Promise<ProjectMcpServers>;
-    /** MCP entries in the Project Backstage didn't write: Vendored (committed) and untracked (Adoptable). */
+    /** MCP entries in the Project Dark Matter didn't write: Vendored (committed) and untracked (Adoptable). */
     repoMcpServers(path: string): Promise<RepoMcpServers>;
     /** Turns the Project's Grant on or off (#44). */
     setGrant(input: { path: string; grant: boolean }, client: ClientKind): Promise<ProjectDetail>;

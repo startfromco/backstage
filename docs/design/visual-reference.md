@@ -2,11 +2,11 @@
 
 ![Visual reference](visual-reference.png)
 
-`visual-reference.png` is the **visual language** reference for Backstage v1. It's a screenshot of another product, a self-hosted CI runner dashboard. Take the **look and density** from it, not its content, branding or layout one to one. The screens and navigation come from the [App information architecture and core screens](https://github.com/startfromco/backstage/issues/15) decision.
+`visual-reference.png` is the **visual language** reference for Dark Matter v1. It's a screenshot of another product, a self-hosted CI runner dashboard. Take the **look and density** from it, not its content, branding or layout one to one. The screens and navigation come from the [App information architecture and core screens](https://github.com/startfromco/darkmatter/issues/15) decision.
 
 ## What to take
 
-- **A native macOS shell.** The window has inset traffic lights, and a light, slightly tinted sidebar sits next to a white content pane separated by a hairline. The app's mark and name sit at the top of the sidebar with a muted subtitle (`soloterm · self-hosted` becomes e.g. `~/.backstage · 214 Skills`).
+- **A native macOS shell.** The window has inset traffic lights, and a light, slightly tinted sidebar sits next to a white content pane separated by a hairline. The app's mark and name sit at the top of the sidebar with a muted subtitle (`soloterm · self-hosted` becomes e.g. `~/.dark-matter · 214 Skills`).
 - **A sidebar tree with counts and status dots.** Uppercase muted section headers carry a count on the right (`MACHINES 8` becomes `PROJECTS 6`). Rows can expand to show children. Every row has a right-aligned status: a short text summary for groups (`2/7 working` becomes `3 Skills · 1 outdated`) and a coloured dot for leaves. A filter field sits above the tree, and collapsed groups at the bottom have a count and a chevron (`NOT LINKED TO A MACHINE 92` becomes `Suggested 4`).
 - **The sidebar footer shows how fresh the data is:** a dot plus "GitHub checked 10s ago" becomes "Scanned 10s ago · next 09:00", with the Settings gear on the right.
 - **The header is a breadcrumb** (`Fleet › Fleet overview` becomes `Library › shadcn-ui/ui`). On the right sit a muted "Updated just now" and one primary action button that shows a busy state ("Checking…" becomes "Scanning…").
@@ -32,4 +32,4 @@ A later reference (a dark-chrome planner app) refined the language without chang
 - **Coral is the brand accent.** Primary actions, the active sidebar row's icon, count badges and empty-state icons use coral. Status colours keep their meanings (blue On, green healthy, grey Off, amber warning).
 - **Pills and soft fills.** Buttons and the sidebar filter are pills; the active sidebar row is a soft rounded fill; summary strips use a muted fill with a hairline border. Neutrals are warm, not blue-grey.
 - **Sidebar section headers** are sentence case and muted, not uppercase.
-- **The sidebar header is just the name** "Backstage", with no mark and no subtitle.
+- **The sidebar header is just the name** "Dark Matter", with no mark and no subtitle.

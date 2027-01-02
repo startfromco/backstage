@@ -6,7 +6,7 @@ import { bootCore, connect, readCoreFile, tempHome } from "./harness";
 describe("booting the core", () => {
   test("publishes core.json and answers through the contracts client", async () => {
     const { home, libraryHome } = await tempHome();
-    await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+    await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
 
     const coreFile = await readCoreFile(libraryHome);
     expect(coreFile.pid).toBe(process.pid);
@@ -18,20 +18,20 @@ describe("booting the core", () => {
     expect(info.pid).toBe(process.pid);
   });
 
-  test("uses $HOME/.backstage when BACKSTAGE_HOME is not set", async () => {
+  test("uses $HOME/.dark-matter when DARK_MATTER_HOME is not set", async () => {
     const { home } = await tempHome();
     await bootCore({ HOME: home });
 
-    const coreFile = await readCoreFile(join(home, ".backstage"));
+    const coreFile = await readCoreFile(join(home, ".dark-matter"));
     const info = await connect(coreFile).trpc.core.info.query();
-    expect(info.libraryHome).toBe(join(home, ".backstage"));
+    expect(info.libraryHome).toBe(join(home, ".dark-matter"));
   });
 });
 
 describe("stopping the core", () => {
   test("removes core.json, releases core.lock and closes connections", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
     let closed = 0;
     const { trpc } = connect(core, { onClose: () => closed++ });
     await trpc.core.info.query();

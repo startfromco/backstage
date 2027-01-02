@@ -1,4 +1,4 @@
-import type { Inbox } from "@backstage/contracts";
+import type { Inbox } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { openList, openRow } from "@/components/list";

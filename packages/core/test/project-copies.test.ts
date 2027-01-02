@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { lstat, mkdir, readFile, readlink, rm, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId } from "@backstage/contracts";
+import type { AgentId } from "@dark-matter/contracts";
 import { describe, expect, test } from "vitest";
 import { agentHome, gitRepo, snapshotTree } from "./agent-home";
 import { bootCore, connect, tempHome } from "./harness";
@@ -46,7 +46,7 @@ const setup = async (
   const { home, libraryHome } = await tempHome();
   await seedLibrary(libraryHome, skills);
   await before?.(home);
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
   const { trpc } = connect(core);
   /** A git repo confirmed as a Project with these Agents. */
   const project = async (dir: string, agents: AgentId[]) => {
@@ -339,7 +339,7 @@ describe("Vendored Skills and an existing skills-lock.json", () => {
     return app;
   };
 
-  test("committed Skills Backstage didn't create are listed as Vendored, lock entries are offered for fulfilment, and nothing is written", async () => {
+  test("committed Skills Dark Matter didn't create are listed as Vendored, lock entries are offered for fulfilment, and nothing is written", async () => {
     const { home, trpc, fixture } = await setup({
       "acme/skills/pdf": { entry: PDF_ENTRY },
       "acme/skills/missing": { entry: { ...PDF_ENTRY, skillPath: "skills/missing/SKILL.md" } },

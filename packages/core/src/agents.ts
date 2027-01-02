@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import type { AgentId } from "@backstage/contracts";
+import type { AgentId } from "@dark-matter/contracts";
 import { claudeDir, codexDir, opencodeDir } from "./agent-dirs";
 import type { AgentVersionSource } from "./agent-versions";
 import { claudeHistory, codexHistory, cursorHistory, opencodeHistory } from "./history";
@@ -44,7 +44,7 @@ export interface SkillFolder {
 }
 
 /**
- * Everything Backstage knows about one Agent (facts from the Skill discovery
+ * Everything Dark Matter knows about one Agent (facts from the Skill discovery
  * research, #2, checked November 2026). Adding an Agent means adding an adapter.
  *
  * Later tickets add sibling sections here rather than new registries.

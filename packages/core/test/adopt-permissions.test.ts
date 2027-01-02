@@ -1,13 +1,13 @@
 import { lstat, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId } from "@backstage/contracts";
+import type { AgentId } from "@dark-matter/contracts";
 import { describe, expect, test } from "vitest";
 import { agentHome, gitRepo } from "./agent-home";
 import { bootCore, connect, connectAgent, tempHome } from "./harness";
 
 const setup = async () => {
   const { home, libraryHome } = await tempHome();
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
   const { trpc } = connect(core);
   const fixture = agentHome(home);
   /** A git repo confirmed as a Project with these Agents. */
@@ -37,7 +37,7 @@ const allOn = { skills: true, mcp: true };
 describe("Adopt Permissions and the Agent Config Guard (ADR-0007)", () => {
   test("default to off for every Agent but .agents, with the Guard on", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
 
     const { preferences } = await connect(core).trpc.settings.get.query();
 
@@ -58,7 +58,7 @@ describe("Adopt Permissions and the Agent Config Guard (ADR-0007)", () => {
       join(libraryHome, "settings.json"),
       JSON.stringify({ preferences: { scheduledScanTime: "07:30" }, ignoredFindings: [] }),
     );
-    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
 
     const { preferences } = await connect(core).trpc.settings.get.query();
 
@@ -70,7 +70,7 @@ describe("Adopt Permissions and the Agent Config Guard (ADR-0007)", () => {
 
   test("the app turns one Agent's permission or the Guard on and off; the rest stay as they were", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
     const { trpc } = connect(core);
 
     await trpc.settings.setAdoptPermission.mutate({ agent: "claude-code", kind: "skills", allowed: true });
@@ -84,7 +84,7 @@ describe("Adopt Permissions and the Agent Config Guard (ADR-0007)", () => {
 
   test("only the app can change them", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
     const agent = connectAgent(core);
 
     await expect(

@@ -1,4 +1,4 @@
-import type { SuggestedProject } from "@backstage/contracts";
+import type { SuggestedProject } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { FolderPlus, FolderSearch } from "lucide-react";
@@ -69,7 +69,7 @@ function Suggested() {
         <PageHead
           title="Suggested"
           summary={`${plural(list.length, "Suggested Project")}${dismissed ? ` · ${dismissed} dismissed` : ""}`}
-          status="Git repos from each Agent's own history. Backstage only manages the Projects you Onboard."
+          status="Git repos from each Agent's own history. Dark Matter only manages the Projects you Onboard."
         />
         <OnboardFolderButton />
       </div>

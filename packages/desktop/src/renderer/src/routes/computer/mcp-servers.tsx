@@ -1,7 +1,6 @@
 // biome-ignore-all lint/suspicious/noTemplateCurlyInString: shows the MCP reference syntax, not a template.
-
-import { type LibraryMcpServer, McpDefinition } from "@backstage/contracts";
 import { Dialog } from "@base-ui/react/dialog";
+import { type LibraryMcpServer, McpDefinition } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { KeyRound, Server } from "lucide-react";
@@ -199,7 +198,7 @@ function ServerRow({ server }: { server: LibraryMcpServer }) {
   );
 }
 
-/** Library MCP Servers: Agent-neutral definitions under `~/.backstage/mcp/`. */
+/** Library MCP Servers: Agent-neutral definitions under `~/.dark-matter/mcp/`. */
 function McpServers() {
   const trpc = useTRPC();
   const list = useQuery(trpc.mcp.list.queryOptions());
@@ -212,7 +211,7 @@ function McpServers() {
       <PageHead
         title="MCP Servers"
         summary={`${plural(servers.length, "MCP Server")} · ${plural(secrets, "Secret")}`}
-        status="Library definitions in ~/.backstage/mcp, Secrets in the keychain"
+        status="Library definitions in ~/.dark-matter/mcp, Secrets in the keychain"
       />
       {list.isPending ? null : servers.length === 0 ? (
         <section

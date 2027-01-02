@@ -1,4 +1,4 @@
-import type { McpDefinition } from "@backstage/contracts";
+import type { McpDefinition } from "@dark-matter/contracts";
 
 /** A value Adopt moves into the keychain: the env var or header it was in, and the Secret name it gets. */
 export interface InlineSecret {

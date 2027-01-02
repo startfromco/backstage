@@ -1,7 +1,7 @@
 // biome-ignore-all lint/suspicious/noTemplateCurlyInString: `${secret:…}` is an MCP reference, not a template.
 import { lstat, mkdir, readFile, readlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { AgentId } from "@backstage/contracts";
+import type { AgentId } from "@dark-matter/contracts";
 import { describe, expect, test } from "vitest";
 import { memorySecrets } from "../src/index";
 import { agentHome, gitRepo } from "./agent-home";
@@ -43,7 +43,7 @@ const setup = async ({ waitMs = 50, headless = false } = {}) => {
   const notifier = { ...fakeNotifier(), available: () => !headless };
   const secrets = memorySecrets(new Map([["github.TOKEN", SECRET_VALUE]]));
   const core = await bootCore(
-    { HOME: home, BACKSTAGE_HOME: libraryHome },
+    { HOME: home, DARK_MATTER_HOME: libraryHome },
     { clock, notifier, secrets, requestWaitMs: waitMs },
   );
   const app = connect(core).trpc;

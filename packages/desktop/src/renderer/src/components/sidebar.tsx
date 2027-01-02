@@ -1,4 +1,4 @@
-import type { SidebarWidth } from "@backstage/contracts";
+import type { SidebarWidth } from "@dark-matter/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearch } from "@tanstack/react-router";
 import { Boxes, ChevronRight, FolderGit2, Plus, Search, Settings, TriangleAlert } from "lucide-react";

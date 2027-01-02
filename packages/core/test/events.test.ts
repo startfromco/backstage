@@ -1,11 +1,11 @@
-import type { CoreEvent } from "@backstage/contracts";
+import type { CoreEvent } from "@dark-matter/contracts";
 import { describe, expect, test } from "vitest";
 import { bootCore, connect, tempHome } from "./harness";
 
 describe("the events subscription", () => {
   test("pushes core events to every subscribed client", async () => {
     const { home, libraryHome } = await tempHome();
-    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
 
     const received = (client: ReturnType<typeof connect>) =>
       new Promise<CoreEvent>((resolve, reject) => {

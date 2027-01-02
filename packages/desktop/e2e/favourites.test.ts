@@ -10,7 +10,7 @@ test("star a Source at Import and a Skill on its row; new Skills and updates sho
   const github = await startFakeGitHub(join(home, "..", "github"), "acme/skills", {
     "skills/pdf/SKILL.md": "---\nname: pdf\ndescription: Work with PDFs\n---\n# PDF tools\n",
   });
-  fixtureHome.env.BACKSTAGE_GITHUB_API = github.api;
+  fixtureHome.env.DARK_MATTER_GITHUB_API = github.api;
   try {
     const electronApp = await launchApp();
     const window = await electronApp.firstWindow();

@@ -2,7 +2,7 @@
 //
 // Usage (from packages/desktop, after `pnpm build` at the repo root):
 //   cp ../../docs/ui-docs/ui-plans/tools/capture.test.ts.txt e2e/zz-capture.test.ts
-//   SHOT_DIR=/tmp/dm-shots npx playwright test e2e/zz-capture.test.ts
+//   SHOT_DIR=/tmp/darkmatter-shots npx playwright test e2e/zz-capture.test.ts
 //   rm e2e/zz-capture.test.ts
 //
 // It seeds four Global Skills, runs a Scan, and saves light + dark PNGs of the
@@ -11,7 +11,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "./fixtures";
 
-const OUT = process.env.SHOT_DIR ?? "/tmp/dm-shots";
+const OUT = process.env.SHOT_DIR ?? "/tmp/darkmatter-shots";
 const ROUTES = ["/library", "/inbox", "/settings", "/computer/agents", "/get/github", "/library/collections"];
 
 test("capture", async ({ launchApp, fixtureHome }) => {

@@ -1,4 +1,4 @@
-import type { FrontmatterWarning, SkillDetail, SkillFileEntry } from "@backstage/contracts";
+import type { FrontmatterWarning, SkillDetail, SkillFileEntry } from "@dark-matter/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { File, Folder, TriangleAlert } from "lucide-react";
 import { useEffect, useState } from "react";

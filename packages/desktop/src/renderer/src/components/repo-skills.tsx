@@ -75,7 +75,7 @@ export function RepoSkills({ path }: { path: string }) {
             <span className="font-normal text-muted-foreground text-meta tabular-nums">{vendored.length}</span>
           </h2>
           <p className="text-muted-foreground text-meta">
-            Committed in this repo, not by Backstage. Shown here, never changed.
+            Committed in this repo, not by Dark Matter. Shown here, never changed.
           </p>
           <div className={openList}>
             {vendored.map((skill) => (

@@ -1,4 +1,4 @@
-import type { ActivityClient, ActivityEntry, ActivityFilter } from "@backstage/contracts";
+import type { ActivityClient, ActivityEntry, ActivityFilter } from "@dark-matter/contracts";
 
 /** Human labels for Activity Log actions; unknown actions show as recorded. */
 const actionLabels: Record<string, string> = {

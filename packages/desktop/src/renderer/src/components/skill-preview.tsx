@@ -1,4 +1,4 @@
-import type { SkillDetail } from "@backstage/contracts";
+import type { SkillDetail } from "@dark-matter/contracts";
 import { TriangleAlert } from "lucide-react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";

@@ -1,12 +1,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { CoreEvent } from "@backstage/contracts";
+import type { CoreEvent } from "@dark-matter/contracts";
 import { describe, expect, test } from "vitest";
 import { bootCore, connect, tempHome } from "./harness";
 
 const savedSettings = async () => {
   const { home, libraryHome } = await tempHome();
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
   const client = connect(core);
   await client.trpc.settings.updatePreferences.mutate({ scheduledScanTime: "07:30" });
   return { core, libraryHome, trpc: client.trpc, path: join(libraryHome, "settings.json") };
@@ -86,10 +86,10 @@ describe("hand edits to owned files", () => {
   test("an invalid file found at start-up is held rather than overwritten", async () => {
     const { home, libraryHome } = await tempHome();
     const path = join(libraryHome, "settings.json");
-    await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome }).then((core) => core.stop());
+    await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome }).then((core) => core.stop());
     await writeFile(path, '{ "preferences": { "unknownPreference": 1 } }');
 
-    const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+    const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
     const { trpc } = connect(core);
 
     expect(await trpc.ownedFiles.problems.query()).toEqual([

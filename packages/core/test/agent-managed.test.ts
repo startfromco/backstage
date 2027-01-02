@@ -6,7 +6,7 @@ import { allowAdoptEverywhere, bootCore, connect, tempHome } from "./harness";
 
 const setup = async () => {
   const { home, libraryHome } = await tempHome();
-  const core = await bootCore({ HOME: home, BACKSTAGE_HOME: libraryHome });
+  const core = await bootCore({ HOME: home, DARK_MATTER_HOME: libraryHome });
   const { trpc } = connect(core);
   await allowAdoptEverywhere(trpc);
   return { home, libraryHome, fixture: { home, ...agentHome(home) }, trpc };
@@ -129,7 +129,7 @@ describe("Agent-managed Skills", () => {
         ],
       },
     ]);
-    const before = await snapshotTree(home, [".backstage"]);
+    const before = await snapshotTree(home, [".dark-matter"]);
 
     for (const finding of inbox.managedSkills[0]?.findings ?? []) {
       await expect(trpc.managedSkills.turnOff.mutate({ id: finding.id, scope: "skill" })).rejects.toMatchObject({
@@ -137,7 +137,7 @@ describe("Agent-managed Skills", () => {
       });
     }
 
-    expect(await snapshotTree(home, [".backstage"])).toEqual(before);
+    expect(await snapshotTree(home, [".dark-matter"])).toEqual(before);
   });
 
   test("OpenCode: a skill permission deny rule is appended to opencode.jsonc, keeping comments", async () => {
@@ -307,7 +307,7 @@ command = "docs-mcp"
     await fixture.skill(".cache/opencode/skills/3f2a/review", { name: "review" });
     await fixture.skill(".codex/skills/.system/skill-creator", { name: "skill-creator" });
     await fixture.file(".codex/config.toml", codexConfig);
-    const except = [".backstage/state", ".backstage/activity"];
+    const except = [".dark-matter/state", ".dark-matter/activity"];
     const before = await snapshotTree(home, except);
 
     await trpc.scan.run.mutate();

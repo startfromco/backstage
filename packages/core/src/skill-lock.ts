@@ -6,7 +6,7 @@ import { writeFileAtomic } from "./atomic";
 /**
  * The `skills` CLI's global lock (version 3): `~/.agents/.skill-lock.json`, or
  * `~/.local/state/skills/.skill-lock.json` (its `$XDG_STATE_HOME` default).
- * Backstage reads it for Sources and removes entries it Adopts, so
+ * Dark Matter reads it for Sources and removes entries it Adopts, so
  * `npx skills update -g` doesn't bring them back.
  */
 export const globalLockPaths = (home: string) => [

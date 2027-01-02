@@ -39,7 +39,7 @@ test("Adopt moves a Global MCP Server into the Library and out of the Agent's co
     .click();
   const plan = window.getByRole("dialog", { name: "Adopt 1 MCP Server" });
   await expect(plan).toContainText("store Secret linear.Authorization in the keychain");
-  await expect(plan).toContainText("~/.backstage/mcp/linear.json");
+  await expect(plan).toContainText("~/.dark-matter/mcp/linear.json");
   await expect(plan).not.toContainText("lin_secret");
   await plan.getByRole("button", { name: "Adopt", exact: true }).click();
 

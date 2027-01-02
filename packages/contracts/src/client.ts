@@ -20,7 +20,7 @@ export interface CoreClient {
   close(): Promise<void>;
 }
 
-/** The one tRPC client every Backstage surface uses to talk to the core. */
+/** The one tRPC client every Dark Matter surface uses to talk to the core. */
 export const createCoreClient = (options: CoreClientOptions): CoreClient => {
   const resolve =
     typeof options.connection === "function" ? options.connection : async () => options.connection as CoreConnection;
